@@ -1021,4 +1021,4 @@ function buildS34(env) {
   };
 }
 
-module.exports = { buildS23, buildS24, buildS25, buildS26, buildS27, buildS28, buildS29, buildS30, buildS31, buildS32, buildS33, buildS34 };
+module.exports = { buildS23, buildS24, buildS25, buildS26, buildS27, buildS28, buildS29, buildS30, buildS31, buildS32, buildS33, buildS34, helpers: { plate, chip, motes, rain, drawFallen } };

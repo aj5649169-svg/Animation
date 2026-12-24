@@ -1,0 +1,519 @@
+{
+  "minute": "M04",
+  "fps": 60,
+  "shots": [
+    {
+      "shotId": "S35",
+      "startFrame": 10800,
+      "endFrame": 11060,
+      "start": 180,
+      "end": 184.333,
+      "title": "Top-down living raft continues: merged raft of workers, queens safe inside; chip \"turned off their aggression towards their own kind\"",
+      "cues": "\"deeply horrifying to look at. They've essentially turned off their aggression towards\"",
+      "details": {
+        "scene": "S35-m04",
+        "foreground": {
+          "total": 225,
+          "families": {
+            "raft_workers": 137,
+            "queens": 3,
+            "rain_streaks": 46,
+            "splash_rings": 16,
+            "ripple_waves": 12,
+            "drifting_motes": 10,
+            "statement_chips": 1
+          }
+        },
+        "background": {
+          "total": 119,
+          "families": {
+            "water_grain": 1,
+            "depth_bands": 8,
+            "ripple_rings": 26,
+            "water_glints": 34,
+            "foam_flecks": 24,
+            "floating_debris": 14,
+            "depth_contours": 12
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S36",
+      "startFrame": 11060,
+      "endFrame": 11400,
+      "start": 184.333,
+      "end": 190,
+      "title": "Illustrative South America chart: rain over the Parana basin, floodwater rises inside the basin, a small raft with three queens floats on it",
+      "cues": "\"their own kind. And in an isolated river basin, this was a brilliant survival strategy.\"",
+      "details": {
+        "scene": "S36-m04",
+        "foreground": {
+          "total": 170,
+          "families": {
+            "basin_dashes": 14,
+            "river_ticks": 14,
+            "frame_ticks": 24,
+            "survey_crosses": 30,
+            "basin_pins": 10,
+            "compass_rose": 4,
+            "scale_bar": 1,
+            "rain_streaks": 28,
+            "raft_bodies": 16,
+            "raft_queens": 3,
+            "flood_ripples": 12,
+            "basin_wave_marks": 14
+          }
+        },
+        "background": {
+          "total": 120,
+          "families": {
+            "paper_grain": 1,
+            "ocean": 1,
+            "wave_marks": 30,
+            "land_contours": 18,
+            "andes_marks": 12,
+            "continent_outline": 1,
+            "coast_stipple": 32,
+            "forest_glyphs": 24,
+            "basin_fill": 1
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S37",
+      "startFrame": 11400,
+      "endFrame": 11744,
+      "start": 190,
+      "end": 195.733,
+      "title": "Late 1800s: sailing cargo ship follows an illustrative dashed trade route from South America; crates stack at the dock",
+      "cues": "\"But in the late 1800s, humans started building massive trade routes. We've loaded up cargo\"",
+      "details": {
+        "scene": "S37-m04",
+        "foreground": {
+          "total": 103,
+          "families": {
+            "dock_crates": 3,
+            "ship_parts": 12,
+            "route_dashes": 26,
+            "bow_waves": 10,
+            "buoys": 10,
+            "wake_foam": 8,
+            "gulls": 8,
+            "cargo_crates": 6,
+            "smoke_puffs": 8,
+            "wave_crests": 12
+          }
+        },
+        "background": {
+          "total": 129,
+          "families": {
+            "paper_grain": 1,
+            "chart_meridians": 11,
+            "chart_parallels": 11,
+            "frame_corner": 4,
+            "sea_wave_marks": 44,
+            "land_masses": 6,
+            "land_hatching": 30,
+            "port_marks": 6,
+            "harbour_ticks": 8,
+            "compass_rays": 8
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S38",
+      "startFrame": 11744,
+      "endFrame": 12060,
+      "start": 195.733,
+      "end": 201,
+      "title": "Cargo hold: sugar, coffee and produce crates sway while workers crawl up the crates and into the gaps",
+      "cues": "\"ships with sugar, coffee, and produce from South America and inadvertently loaded up\"",
+      "details": {
+        "scene": "S38-m04",
+        "foreground": {
+          "total": 109,
+          "families": {
+            "cargo_crates": 3,
+            "crate_stencils": 3,
+            "crate_bolts": 18,
+            "workers": 8,
+            "straw_foreground": 20,
+            "flying_beans": 10,
+            "crate_dust": 12,
+            "hemp_fibres": 16,
+            "label_chips": 3,
+            "wood_chips": 8,
+            "rope_knots": 8
+          }
+        },
+        "background": {
+          "total": 156,
+          "families": {
+            "paper_grain": 1,
+            "hull_planks": 30,
+            "deck_beams": 12,
+            "plank_nails": 24,
+            "porthole_waves": 8,
+            "porthole_bolts": 10,
+            "cargo_sacks": 6,
+            "upper_crates": 4,
+            "straw_scatter": 26,
+            "coffee_beans": 18,
+            "produce_leaves": 14,
+            "rope_coils": 3
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S39",
+      "startFrame": 12060,
+      "endFrame": 12348,
+      "start": 201,
+      "end": 205.8,
+      "title": "Open crate seen from above: thirty stowaway workers crawl in straw and crumbs; the crate is sealed for the voyage",
+      "cues": "\"thousands of Argentine ants right along with them. The ants were suddenly dropped off in\"",
+      "details": {
+        "scene": "S39-m04",
+        "foreground": {
+          "total": 108,
+          "families": {
+            "cargo_crates": 3,
+            "crate_stencils": 3,
+            "crate_bolts": 18,
+            "stowaway_ants": 30,
+            "nest_straw": 16,
+            "crate_slats": 8,
+            "crumb_specks": 16,
+            "glint_marks": 6,
+            "label_chips": 2,
+            "lid_nails": 6
+          }
+        },
+        "background": {
+          "total": 156,
+          "families": {
+            "paper_grain": 1,
+            "hull_planks": 30,
+            "deck_beams": 12,
+            "plank_nails": 24,
+            "porthole_waves": 8,
+            "porthole_bolts": 10,
+            "cargo_sacks": 6,
+            "upper_crates": 4,
+            "straw_scatter": 26,
+            "coffee_beans": 18,
+            "produce_leaves": 14,
+            "rope_coils": 3
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S40",
+      "startFrame": 12348,
+      "endFrame": 12660,
+      "start": 205.8,
+      "end": 211,
+      "title": "Illustrative world chart: four dashed arcs plant flags and name chips at California, Europe, Japan and South Africa",
+      "cues": "\"places like California, Europe, Japan, and South Africa. And in these new environments,\"",
+      "details": {
+        "scene": "S40-m04",
+        "foreground": {
+          "total": 105,
+          "families": {
+            "dock_crates": 3,
+            "arc_dashes": 24,
+            "dest_pins": 4,
+            "pin_rings": 8,
+            "route_ticks": 20,
+            "gulls": 8,
+            "wave_marks": 12,
+            "flags": 4,
+            "spark_marks": 10,
+            "ship_parts": 8,
+            "label_chips": 4
+          }
+        },
+        "background": {
+          "total": 129,
+          "families": {
+            "paper_grain": 1,
+            "chart_meridians": 11,
+            "chart_parallels": 11,
+            "frame_corner": 4,
+            "sea_wave_marks": 44,
+            "land_masses": 6,
+            "land_hatching": 30,
+            "port_marks": 6,
+            "harbour_ticks": 8,
+            "compass_rays": 8
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S41",
+      "startFrame": 12660,
+      "endFrame": 12960,
+      "start": 211,
+      "end": 216,
+      "title": "Dry sunlit garden: sun with rays, dry soil cracks, heat shimmer; one worker walks across open ground, no rain, no flood",
+      "cues": "\"there were no massive floods. There was literally nothing to actually wipe them out. It was just\"",
+      "details": {
+        "scene": "S41-m04",
+        "foreground": {
+          "total": 137,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "workers": 1,
+            "sun_rays": 12,
+            "heat_shimmer": 8,
+            "soil_cracks": 12,
+            "label_chips": 2
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S42",
+      "startFrame": 12960,
+      "endFrame": 13260,
+      "start": 216,
+      "end": 221,
+      "title": "Sunny garden floor: crumbs, seeds and honeydew at centre; three small native ants hesitate while two larger Argentine workers stride in",
+      "cues": "\"perfect weather, endless food, and native ant species that were completely unprepared for\"",
+      "details": {
+        "scene": "S42-m04",
+        "foreground": {
+          "total": 145,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "food_crumbs": 20,
+            "seeds": 10,
+            "honey_drops": 6,
+            "native_workers": 3,
+            "argentine_workers": 2,
+            "label_chips": 2
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S43",
+      "startFrame": 13260,
+      "endFrame": 13620,
+      "start": 221,
+      "end": 227,
+      "title": "Two Argentine workers from neighbouring nests meet, touch antennae without fighting and stay side by side under a cyan glint",
+      "cues": "\"what was about to happen. Because the Argentine ants didn't fight each other,\"",
+      "details": {
+        "scene": "S43-m04",
+        "foreground": {
+          "total": 106,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "argentine_workers": 2,
+            "contact_glint": 1,
+            "label_chips": 1
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S44",
+      "startFrame": 13620,
+      "endFrame": 13920,
+      "start": 227,
+      "end": 232,
+      "title": "Garden soil top-down: twelve nest entrances joined by twenty-four moving trails; one cyan dashed boundary around the whole network",
+      "cues": "\"they completely bypassed building normal nests and went straight for building supercolonies.\"",
+      "details": {
+        "scene": "S44-m04",
+        "foreground": {
+          "total": 184,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "nest_entrances": 12,
+            "trail_links": 24,
+            "trail_workers": 30,
+            "boundary_dashes": 14,
+            "label_chips": 2
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S45",
+      "startFrame": 13920,
+      "endFrame": 14160,
+      "start": 232,
+      "end": 236,
+      "title": "Queen chamber cross-section: eight large queens over six egg piles, six nurses tending eggs and larvae, warm glow",
+      "cues": "\"Hundreds of thousands of different queens, all living in complete harmony, pumping out billions\"",
+      "details": {
+        "scene": "S45-m04",
+        "foreground": {
+          "total": 103,
+          "families": {
+            "queens": 8,
+            "nurses": 6,
+            "eggs": 50,
+            "larvae": 18,
+            "jelly_drops": 8,
+            "egg_piles": 6,
+            "egg_shimmer": 6,
+            "label_chips": 1
+          }
+        },
+        "background": {
+          "total": 111,
+          "families": {
+            "paper_grain": 1,
+            "soil_strata": 18,
+            "root_fibres": 20,
+            "soil_pebbles": 16,
+            "old_holes": 10,
+            "chamber_rim_stones": 14,
+            "root_hairs": 12,
+            "small_stones": 12,
+            "old_tunnels": 8
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S46",
+      "startFrame": 14160,
+      "endFrame": 14400,
+      "start": 236,
+      "end": 240,
+      "title": "Wide garden ground: forty-six workers march right in one dense column with dust; slow pull-back; \"a single swarm\"",
+      "cues": "\"of workers that acted as a single swarm. They swept across continents completely unchecked.\"",
+      "details": {
+        "scene": "S46-m04",
+        "foreground": {
+          "total": 163,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "swarm_workers": 46,
+            "dust_puffs": 14,
+            "label_chips": 1
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    }
+  ]
+}

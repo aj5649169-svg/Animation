@@ -105,7 +105,33 @@ const M03_SHOTS = [
   { id: 'S34', start: 10260, end: 10800, title: 'Top-down flood: two clusters of linked workers drift together and merge into one floating raft; three queens walk into the protected centre (continues into M04)',
     cues: '"different colonies would actually merge together to build floating rafts out of their own bodies, saving the queens and ensuring the survival of the species. Which is both incredibly genius and"', scene: 'm03_scenes' },
 ];
-const SHOTS_BY_MINUTE = { M01: M01_SHOTS, M02: M02_SHOTS, M03: M03_SHOTS };
+const M04_SHOTS = [
+  { id: 'S35', start: 10800, end: 11060, title: 'Top-down living raft continues: merged raft of workers, queens safe inside; chip "turned off their aggression towards their own kind"',
+    cues: '"deeply horrifying to look at. They\'ve essentially turned off their aggression towards"', scene: 'm04_scenes' },
+  { id: 'S36', start: 11060, end: 11400, title: 'Illustrative South America chart: rain over the Parana basin, floodwater rises inside the basin, a small raft with three queens floats on it',
+    cues: '"their own kind. And in an isolated river basin, this was a brilliant survival strategy."', scene: 'm04_scenes' },
+  { id: 'S37', start: 11400, end: 11744, title: 'Late 1800s: sailing cargo ship follows an illustrative dashed trade route from South America; crates stack at the dock',
+    cues: '"But in the late 1800s, humans started building massive trade routes. We\'ve loaded up cargo"', scene: 'm04_scenes' },
+  { id: 'S38', start: 11744, end: 12060, title: 'Cargo hold: sugar, coffee and produce crates sway while workers crawl up the crates and into the gaps',
+    cues: '"ships with sugar, coffee, and produce from South America and inadvertently loaded up"', scene: 'm04_scenes' },
+  { id: 'S39', start: 12060, end: 12348, title: 'Open crate seen from above: thirty stowaway workers crawl in straw and crumbs; the crate is sealed for the voyage',
+    cues: '"thousands of Argentine ants right along with them. The ants were suddenly dropped off in"', scene: 'm04_scenes' },
+  { id: 'S40', start: 12348, end: 12660, title: 'Illustrative world chart: four dashed arcs plant flags and name chips at California, Europe, Japan and South Africa',
+    cues: '"places like California, Europe, Japan, and South Africa. And in these new environments,"', scene: 'm04_scenes' },
+  { id: 'S41', start: 12660, end: 12960, title: 'Dry sunlit garden: sun with rays, dry soil cracks, heat shimmer; one worker walks across open ground, no rain, no flood',
+    cues: '"there were no massive floods. There was literally nothing to actually wipe them out. It was just"', scene: 'm04_scenes' },
+  { id: 'S42', start: 12960, end: 13260, title: 'Sunny garden floor: crumbs, seeds and honeydew at centre; three small native ants hesitate while two larger Argentine workers stride in',
+    cues: '"perfect weather, endless food, and native ant species that were completely unprepared for"', scene: 'm04_scenes' },
+  { id: 'S43', start: 13260, end: 13620, title: 'Two Argentine workers from neighbouring nests meet, touch antennae without fighting and stay side by side under a cyan glint',
+    cues: '"what was about to happen. Because the Argentine ants didn\'t fight each other,"', scene: 'm04_scenes' },
+  { id: 'S44', start: 13620, end: 13920, title: 'Garden soil top-down: twelve nest entrances joined by twenty-four moving trails; one cyan dashed boundary around the whole network',
+    cues: '"they completely bypassed building normal nests and went straight for building supercolonies."', scene: 'm04_scenes' },
+  { id: 'S45', start: 13920, end: 14160, title: 'Queen chamber cross-section: eight large queens over six egg piles, six nurses tending eggs and larvae, warm glow',
+    cues: '"Hundreds of thousands of different queens, all living in complete harmony, pumping out billions"', scene: 'm04_scenes' },
+  { id: 'S46', start: 14160, end: 14400, title: 'Wide garden ground: forty-six workers march right in one dense column with dust; slow pull-back; "a single swarm"',
+    cues: '"of workers that acted as a single swarm. They swept across continents completely unchecked."', scene: 'm04_scenes' },
+];
+const SHOTS_BY_MINUTE = { M01: M01_SHOTS, M02: M02_SHOTS, M03: M03_SHOTS, M04: M04_SHOTS };
 function shotsForMinute(minute) {
   const s = SHOTS_BY_MINUTE[minute];
   if (!s) throw new Error('minute ' + minute + ' scenes are not built yet');
@@ -181,6 +207,18 @@ class Renderer {
       case 'm03_scenes:S32': scene = mod.buildS32(buildEnv(new DetailTracker('S32-normal-fight'))); break;
       case 'm03_scenes:S33': scene = mod.buildS33(buildEnv(new DetailTracker('S33-cooperate'))); break;
       case 'm03_scenes:S34': scene = mod.buildS34(buildEnv(new DetailTracker('S34-living-raft'))); break;
+      case 'm04_scenes:S35': scene = mod.buildS35(buildEnv(new DetailTracker('S35-m04'))); break;
+      case 'm04_scenes:S36': scene = mod.buildS36(buildEnv(new DetailTracker('S36-m04'))); break;
+      case 'm04_scenes:S37': scene = mod.buildS37(buildEnv(new DetailTracker('S37-m04'))); break;
+      case 'm04_scenes:S38': scene = mod.buildS38(buildEnv(new DetailTracker('S38-m04'))); break;
+      case 'm04_scenes:S39': scene = mod.buildS39(buildEnv(new DetailTracker('S39-m04'))); break;
+      case 'm04_scenes:S40': scene = mod.buildS40(buildEnv(new DetailTracker('S40-m04'))); break;
+      case 'm04_scenes:S41': scene = mod.buildS41(buildEnv(new DetailTracker('S41-m04'))); break;
+      case 'm04_scenes:S42': scene = mod.buildS42(buildEnv(new DetailTracker('S42-m04'))); break;
+      case 'm04_scenes:S43': scene = mod.buildS43(buildEnv(new DetailTracker('S43-m04'))); break;
+      case 'm04_scenes:S44': scene = mod.buildS44(buildEnv(new DetailTracker('S44-m04'))); break;
+      case 'm04_scenes:S45': scene = mod.buildS45(buildEnv(new DetailTracker('S45-m04'))); break;
+      case 'm04_scenes:S46': scene = mod.buildS46(buildEnv(new DetailTracker('S46-m04'))); break;
       default: throw new Error('no builder for ' + shot.scene + ':' + shot.id);
     }
     this.buildCount++;
@@ -234,4 +272,4 @@ class Renderer {
   }
 }
 
-module.exports = { FPS, TOTAL_FRAMES, MINUTES, M01_SHOTS, M02_SHOTS, M03_SHOTS, SHOTS_BY_MINUTE, shotsForMinute, shotForFrame, Renderer };
+module.exports = { FPS, TOTAL_FRAMES, MINUTES, M01_SHOTS, M02_SHOTS, M03_SHOTS, M04_SHOTS, SHOTS_BY_MINUTE, shotsForMinute, shotForFrame, Renderer };

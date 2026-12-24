@@ -1,1 +1,9 @@
-Locked: M04 has no QA record yet. The gate (src/gate.js) refuses work on this minute until the previous minute has a PASS checkpoint, current input hashes, a verified remote commit and no open defects.
+M04 [10800, 14400) = 03:00-04:00 - PASS (evidence gate, commit A; checkpoint commit follows)
+Master: out/M04/M04.mp4 sha256 be9b267852f59d72fa6673eb2d6f647f448bf459428f0ee3fd5c085f146dd005, 85,563,215 bytes, 3600 frames, 60.000 s, 3840x2160 60/1 H.264 High@5.2 yuv420p bt709 + AAC stereo 48 kHz, faststart. Built 2026-12-24T23:12:22Z (chunk 3 re-rendered after a 0.42 s frozen window in S42 was found by QA of the first render; chunks 1, 2, 4 reused as verified).
+Proxy: review/M04_proxy.mp4 sha256 d61a1f0bf2dba6d3c8f9f0ea57848cf059d0db9a7787c62996b1dcf4fc5d35df, 3,660,571 bytes (<4 MB), 1280x720 60/1, no audio stream.
+Automated QA on the final master: AUTOMATED_CHECKS_PASS_REVIEW_PENDING; issues []; frozenRuns []; 0 abrupt unexpected jumps; 36 boundary frames; full decode clean.
+Shots S35-S46, all >=100 fg and >=100 bg (scene_details.json all PASS).
+Report: qa/M04/QA_M04.md. Evidence: qa_automated.json, scene_details.json, contact_00_10..50_60.jpg, frames/ (36), crops/ (4 100% 4K crops).
+Drive QA bundle: qa/M04/drive_bundle.json (16 entries, text/JSON/images only; no video link claimed).
+Audio: UNVERIFIED (not listened to by a person). Visual review: agent frame review only.
+Open defects: 0. Next: M05 [14400, 18000).

@@ -1,0 +1,30 @@
+{
+  "minute": "M04",
+  "path": "review/M04_proxy.mp4",
+  "sha256": "d61a1f0bf2dba6d3c8f9f0ea57848cf059d0db9a7787c62996b1dcf4fc5d35df",
+  "bytes": 3660571,
+  "width": 1280,
+  "height": 720,
+  "fps": "60/1",
+  "avgFps": "60/1",
+  "codec": "h264",
+  "profile": "High",
+  "pixFmt": "yuv420p",
+  "frames": 3600,
+  "expectedFrames": 3600,
+  "durationSeconds": 60,
+  "audioStreams": 0,
+  "limitBytes": 4000000,
+  "sizeUnder4MB": true,
+  "bitrateKbps": 490,
+  "passes": 2,
+  "encoder": "libx264 veryfast",
+  "targetBytes": 3700000,
+  "attempts": [
+    {
+      "kbps": 490,
+      "bytes": 3660571
+    }
+  ],
+  "builtAt": "2026-12-24T23:16:37.786Z"
+}
