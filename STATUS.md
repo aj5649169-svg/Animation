@@ -94,7 +94,7 @@ speed for this renderer.
 
 - Branch `debunker/ant-wars` from `main` f726a50; no push to `main`, no force push.
 - `6891312bc97a251d0bbbcfb200deb4f1d5d5ac3e` — renderer, scenes S01–S12, docs, transcript tooling, gate, tests (66 files; verified on remote).
-- the evidence commit `@@EVIDENCE_COMMIT@@` — M01 QA evidence, `QA_M01.md`, `checkpoint.json` (BLOCKED), final S10b retime in `src/scenes/s09_maps.js`, integration audit, this STATUS.
+- `2e656479292bbb7ea5ecc6c5dd2c6d03b0c76605` — M01 QA evidence, `QA_M01.md`, `checkpoint.json` (BLOCKED), final S10b retime in `src/scenes/s09_maps.js`, integration audit, this STATUS; a follow-up commit only records this SHA as the checkpoint `verifiedCommit`.
 - PR link (not opened): https://github.com/aj5649169-svg/Animation/pull/new/debunker/ant-wars
 - Gate refusal with the real M01 checkpoint: see `qa/M01/gate_refusal_demo.txt` and the terminal run recorded in the final report.
 

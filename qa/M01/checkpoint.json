@@ -100,9 +100,9 @@
     "visual": "agent frame review (contact sheets, boundary frames, 4K crops, previews; not human playback)"
   },
   "openDefects": [],
-  "verifiedCommit": "6891312bc97a251d0bbbcfb200deb4f1d5d5ac3e",
+  "verifiedCommit": "2e656479292bbb7ea5ecc6c5dd2c6d03b0c76605",
   "verifiedRemote": "https://github.com/aj5649169-svg/Animation/tree/debunker/ant-wars",
-  "verifiedAt": "2026-12-24T20:57:26Z",
+  "verifiedAt": "2026-12-24T20:58:03Z",
   "qaAutomatedStatus": "AUTOMATED_CHECKS_PASS_REVIEW_PENDING",
   "blockingIssue": "Private Drive upload of the review MP4 is blocked: GOOGLEDRIVE_UPLOAD_FILE and GOOGLEDRIVE_RESUMABLE_UPLOAD require a platform-staged file_to_upload.s3key (HTTP 403 file key does not belong to this project); GOOGLEDRIVE_UPLOAD_FROM_URL only accepts public HTTPS URLs, and the MP4 carries private narration audio that must not be published. Master exists locally at out/M01/M01.mp4 (sha256 577516ac139740c1007e461fd5c65f9577814fc01c136f0e38d07037888b6c89, 105901366 bytes); all source, QA and evidence are on GitHub branch debunker/ant-wars. Human audio listening also still UNVERIFIED."
 }
