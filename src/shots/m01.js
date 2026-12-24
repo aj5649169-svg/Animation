@@ -131,7 +131,31 @@ const M04_SHOTS = [
   { id: 'S46', start: 14160, end: 14400, title: 'Wide garden ground: forty-six workers march right in one dense column with dust; slow pull-back; "a single swarm"',
     cues: '"of workers that acted as a single swarm. They swept across continents completely unchecked."', scene: 'm04_scenes' },
 ];
-const SHOTS_BY_MINUTE = { M01: M01_SHOTS, M02: M02_SHOTS, M03: M03_SHOTS, M04: M04_SHOTS };
+const M05_SHOTS = [
+  { id: 'S47', start: 14400, end: 14740, title: 'Illustrative world chart: three separate dashed rings around California, Europe and Japan, each named as its own supercolony; plate "a reasonable assumption"',
+    cues: '\"For a long time, scientists just assumed that the Argentine ants in California were a massive\"', scene: 'm05_scenes' },
+  { id: 'S48', start: 14740, end: 15140, title: 'Illustrative world chart: three separate supercolony rings with ocean bands labelled Atlantic and Pacific between them; plate "separated by literal oceans"',
+    cues: '\"super colony. The ones in Europe were a different super colony. And the ones in Japan were another. It made sense. They were separated by literal oceans.\"', scene: 'm05_scenes' },
+  { id: 'S49', start: 15140, end: 15440, title: 'Garden bench with a field tray: three glass sample tubes labelled California, Japan and Europe, one ant inside each; plate "time to test it"',
+    cues: '\"But a few years ago, researchers decided to actually test this.\"', scene: 'm05_scenes' },
+  { id: 'S50', start: 15440, end: 15740, title: 'Sunny garden ground: one worker walks in from the left under drifting cloud shadows; plate "sample 1: California"',
+    cues: '\"They took an Argentine ant from a nest in California,\"', scene: 'm05_scenes' },
+  { id: 'S51', start: 15740, end: 16040, title: 'Sunny garden ground: a worker from California waits at centre while one from Japan walks in from the right and one from Europe from the left; plate "three nests, three continents"',
+    cues: '\"scooped up another one from a nest in Japan, and grabbed a third from the Mediterranean coast in Europe.\"', scene: 'm05_scenes' },
+  { id: 'S52', start: 16040, end: 16300, title: 'Petri dish on garden soil seen from above: three workers walk toward the centre of the agar; plate "all together in a petri dish"',
+    cues: '\"They put them all together in a petri dish to see what would happen.\"', scene: 'm05_scenes' },
+  { id: 'S53', start: 16300, end: 16560, title: 'Petri dish: two workers face each other with open mandibles and raised front legs, red warning sparks; plate "normally: two nests fight"',
+    cues: '\"Normally, if you put ants from two different nests together, they will immediately tear each other apart.\"', scene: 'm05_scenes' },
+  { id: 'S54', start: 16560, end: 16920, title: 'Petri dish: the two workers walk up, tap antennae gently and stay side by side under a cyan contact glint; plate "they did not fight"',
+    cues: '\"But these ants did not. They walked up to each other, tapped their antennas, and just hung out.\"', scene: 'm05_scenes' },
+  { id: 'S55', start: 16920, end: 17280, title: 'Petri dish: three workers stand calmly side by side, antennae touching, no mandibles open, cyan alliance arcs; plate "no biting, no dismemberment"',
+    cues: '\"No biting, no dismemberment, just a casual meet and greet. They recognized each\"', scene: 'm05_scenes' },
+  { id: 'S56', start: 17280, end: 17580, title: 'Garden soil: three old dashed nest borders are crossed out while one cyan boundary grows around all three and their workers meet; plate "allies, not rivals"',
+    cues: '\"other as allies. This completely broke our understanding of how ant colonies work.\"', scene: 'm05_scenes' },
+  { id: 'S57', start: 17580, end: 18000, title: 'Illustrative world chart: seven nodes on six continents linked by dashed cyan arcs with travelling pulses; plate "not isolated supercolonies" / "one interconnected megacolony"',
+    cues: '\"The Argentine ants were not building isolated supercolonies. They had built a single interconnected mega colony. An empire that spans across six continents containing trillions\"', scene: 'm05_scenes' },
+];
+const SHOTS_BY_MINUTE = { M01: M01_SHOTS, M02: M02_SHOTS, M03: M03_SHOTS, M04: M04_SHOTS, M05: M05_SHOTS };
 function shotsForMinute(minute) {
   const s = SHOTS_BY_MINUTE[minute];
   if (!s) throw new Error('minute ' + minute + ' scenes are not built yet');
@@ -219,6 +243,17 @@ class Renderer {
       case 'm04_scenes:S44': scene = mod.buildS44(buildEnv(new DetailTracker('S44-m04'))); break;
       case 'm04_scenes:S45': scene = mod.buildS45(buildEnv(new DetailTracker('S45-m04'))); break;
       case 'm04_scenes:S46': scene = mod.buildS46(buildEnv(new DetailTracker('S46-m04'))); break;
+      case 'm05_scenes:S47': scene = mod.buildS47(buildEnv(new DetailTracker('S47-m05'))); break;
+      case 'm05_scenes:S48': scene = mod.buildS48(buildEnv(new DetailTracker('S48-m05'))); break;
+      case 'm05_scenes:S49': scene = mod.buildS49(buildEnv(new DetailTracker('S49-m05'))); break;
+      case 'm05_scenes:S50': scene = mod.buildS50(buildEnv(new DetailTracker('S50-m05'))); break;
+      case 'm05_scenes:S51': scene = mod.buildS51(buildEnv(new DetailTracker('S51-m05'))); break;
+      case 'm05_scenes:S52': scene = mod.buildS52(buildEnv(new DetailTracker('S52-m05'))); break;
+      case 'm05_scenes:S53': scene = mod.buildS53(buildEnv(new DetailTracker('S53-m05'))); break;
+      case 'm05_scenes:S54': scene = mod.buildS54(buildEnv(new DetailTracker('S54-m05'))); break;
+      case 'm05_scenes:S55': scene = mod.buildS55(buildEnv(new DetailTracker('S55-m05'))); break;
+      case 'm05_scenes:S56': scene = mod.buildS56(buildEnv(new DetailTracker('S56-m05'))); break;
+      case 'm05_scenes:S57': scene = mod.buildS57(buildEnv(new DetailTracker('S57-m05'))); break;
       default: throw new Error('no builder for ' + shot.scene + ':' + shot.id);
     }
     this.buildCount++;
@@ -272,4 +307,4 @@ class Renderer {
   }
 }
 
-module.exports = { FPS, TOTAL_FRAMES, MINUTES, M01_SHOTS, M02_SHOTS, M03_SHOTS, M04_SHOTS, SHOTS_BY_MINUTE, shotsForMinute, shotForFrame, Renderer };
+module.exports = { FPS, TOTAL_FRAMES, MINUTES, M01_SHOTS, M02_SHOTS, M03_SHOTS, M04_SHOTS, M05_SHOTS, SHOTS_BY_MINUTE, shotsForMinute, shotForFrame, Renderer };

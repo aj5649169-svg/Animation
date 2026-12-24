@@ -1,1 +1,21 @@
-Locked: M05 has no QA record yet. The gate (src/gate.js) refuses work on this minute until the previous minute has a PASS checkpoint, current input hashes, a verified remote commit and no open defects.
+M05 [14400, 18000) = 04:00-05:00 - AUTHORED AND PROBED ONLY. NOT RENDERED. NOT QA'd. NOT PASS.
+Gate: M05 is allowed to start (M04 is PASS: checkpoint qa/M04/checkpoint.json, verified commit bb37b82, remote tip e03a9da at hand-off). M06 is LOCKED; the gate refuses M06 until M05 has a PASS checkpoint. No refusal demo was added for M05 because the gate does not refuse M05.
+
+Authored (uncommitted render state = none):
+- src/scenes/m05_scenes.js: S47-S57 (11 shots, 14400-18000): S47 14400-14740 world chart, three separate supercolony rings (California, Europe, Japan); S48 14740-15140 oceans Atlantic/Pacific between them; S49 15140-15440 garden field tray with three sample tubes labelled California, Japan, Europe; S50 15440-15740 worker from California walks in (tag CA); S51 15740-16040 workers from Japan and Europe walk in to meet it; S52 16040-16300 petri dish, three workers walk to centre; S53 16300-16560 expected fight pose, open mandibles, red sparks; S54 16560-16920 they tap antennae, cyan glint, no fight; S55 16920-17280 three workers calm, no biting/dismemberment, alliance arcs; S56 17280-17580 old separate nest borders crossed out, one cyan boundary around all three; S57 17580-18000 world chart, seven nodes on six continents, dashed cyan arcs with travelling pulses.
+- src/shots/m01.js: M05_SHOTS registered in SHOTS_BY_MINUTE, cases m05_scenes:S47..S57, export M05_SHOTS.
+- docs/shots.csv: rows S47-S57 appended.
+- Source entry: the M04 S46 exit state is a wide garden ground with a 46-worker swarm marching right. S47 starts the new narration beat at 241.73 s ("For a long time, scientists just assumed..."), so M05 opens on the illustrative world chart; the swarm state is not re-drawn at 240.0-241.7 s (narration tail "unchecked" finishes 241.29 s). CHECK AND FIX this hand-off before render if continuity requires the march to 241.3 s.
+
+Detail counts (qa/M05/scene_details.json, all PASS; fg/bg):
+S47 111/129, S48 113/129, S49 204/122, S50 209/122, S51 210/122, S52 215/122, S53 227/122, S54 212/122, S55 218/122, S56 216/122, S57 110/129.
+
+Motion probe (node work/motion_probe.js M05 14400 18000):
+frames 3599, ms 19447, frozen runs (>=20 frames below 0.08): [].
+Per-10s min/med luma diff: 240-250 0.105/0.153, 245-250 0.107/0.163, 250-255 0.073/0.134 (9 frames below 0.08, S49, isolated), 255-260 0.106/0.179, 260-270 0.186-0.129, 270-280 0.139-0.113, 280-290 0.101-0.125, 290-295 0.086/0.237, 295-300 0.131/0.194.
+Camera: linear push 1.0->1.04/1.045 on every shot; no easing jumps.
+
+Preview: 7 frames at 960x540 checked (work/prev_m05): S47 chart, S49 tray, S53 fight dish, S57 network render as designed; S57 chip "six continents" was moved off the compass rose to (360,870). Remaining preview frames (S48, S50, S51, S52, S54, S55, S56) NOT yet viewed; S52-S55 dish scenes need a visual check (ant scale 1.5-1.6 inside dish, labels, no clipping).
+
+NOT done yet for M05: native render, ffprobe/decode/PTS, src/qa.js, contact sheets, 100% crops, silent proxy, QA_M05.md, Drive bundle, checkpoint, gate demo for M06, STATUS.md PASS row. Audio: UNVERIFIED. No master, checkpoint or proxy was created for M05.
+Next action: preview remaining frames (S48, S50-S52, S54-S56) and fix hand-off at 240.0-241.7; then render M05 with --force, run QA, proxy, Drive bundle, checkpoint PASS and gate demo for M06.

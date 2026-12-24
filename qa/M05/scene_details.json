@@ -1,0 +1,522 @@
+{
+  "minute": "M05",
+  "fps": 60,
+  "shots": [
+    {
+      "shotId": "S47",
+      "startFrame": 14400,
+      "endFrame": 14740,
+      "start": 240,
+      "end": 245.667,
+      "title": "Illustrative world chart: three separate dashed rings around California, Europe and Japan, each named as its own supercolony; plate \"a reasonable assumption\"",
+      "cues": "\"For a long time, scientists just assumed that the Argentine ants in California were a massive\"",
+      "details": {
+        "scene": "S47-m05",
+        "foreground": {
+          "total": 111,
+          "families": {
+            "dock_crates": 3,
+            "region_rings": 3,
+            "ring_ticks": 24,
+            "route_dashes": 36,
+            "wave_marks": 14,
+            "gulls": 8,
+            "label_chips": 3,
+            "tick_marks": 20
+          }
+        },
+        "background": {
+          "total": 129,
+          "families": {
+            "paper_grain": 1,
+            "chart_meridians": 11,
+            "chart_parallels": 11,
+            "frame_corner": 4,
+            "sea_wave_marks": 44,
+            "land_masses": 6,
+            "land_hatching": 30,
+            "port_marks": 6,
+            "harbour_ticks": 8,
+            "compass_rays": 8
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S48",
+      "startFrame": 14740,
+      "endFrame": 15140,
+      "start": 245.667,
+      "end": 252.333,
+      "title": "Illustrative world chart: three separate supercolony rings with ocean bands labelled Atlantic and Pacific between them; plate \"separated by literal oceans\"",
+      "cues": "\"super colony. The ones in Europe were a different super colony. And the ones in Japan were another. It made sense. They were separated by literal oceans.\"",
+      "details": {
+        "scene": "S48-m05",
+        "foreground": {
+          "total": 113,
+          "families": {
+            "dock_crates": 3,
+            "region_rings": 3,
+            "ring_ticks": 24,
+            "wave_crests": 16,
+            "gulls": 8,
+            "label_chips": 5,
+            "tick_marks": 20,
+            "ocean_bands": 2,
+            "wave_marks": 14,
+            "route_dashes": 18
+          }
+        },
+        "background": {
+          "total": 129,
+          "families": {
+            "paper_grain": 1,
+            "chart_meridians": 11,
+            "chart_parallels": 11,
+            "frame_corner": 4,
+            "sea_wave_marks": 44,
+            "land_masses": 6,
+            "land_hatching": 30,
+            "port_marks": 6,
+            "harbour_ticks": 8,
+            "compass_rays": 8
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S49",
+      "startFrame": 15140,
+      "endFrame": 15440,
+      "start": 252.333,
+      "end": 257.333,
+      "title": "Garden bench with a field tray: three glass sample tubes labelled California, Japan and Europe, one ant inside each; plate \"time to test it\"",
+      "cues": "\"But a few years ago, researchers decided to actually test this.\"",
+      "details": {
+        "scene": "S49-m05",
+        "foreground": {
+          "total": 204,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "sample_tubes": 3,
+            "tube_ants": 3,
+            "tray_stitches": 24,
+            "tray_spots": 16,
+            "pebbles": 20,
+            "crumbs": 14,
+            "motes": 16,
+            "label_chips": 3,
+            "contact_shadows": 3
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S50",
+      "startFrame": 15440,
+      "endFrame": 15740,
+      "start": 257.333,
+      "end": 262.333,
+      "title": "Sunny garden ground: one worker walks in from the left under drifting cloud shadows; plate \"sample 1: California\"",
+      "cues": "\"They took an Argentine ant from a nest in California,\"",
+      "details": {
+        "scene": "S50-m05",
+        "foreground": {
+          "total": 209,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "worker": 1,
+            "cloud_shadows": 2,
+            "pebbles": 20,
+            "crumbs": 16,
+            "motes": 16,
+            "footprints": 12,
+            "label_chips": 2,
+            "dust": 10,
+            "seed_husks": 14,
+            "clover": 12,
+            "sample_tag": 1,
+            "shadow_blobs": 1
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S51",
+      "startFrame": 15740,
+      "endFrame": 16040,
+      "start": 262.333,
+      "end": 267.333,
+      "title": "Sunny garden ground: a worker from California waits at centre while one from Japan walks in from the right and one from Europe from the left; plate \"three nests, three continents\"",
+      "cues": "\"scooped up another one from a nest in Japan, and grabbed a third from the Mediterranean coast in Europe.\"",
+      "details": {
+        "scene": "S51-m05",
+        "foreground": {
+          "total": 210,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "workers": 3,
+            "cloud_shadows": 2,
+            "pebbles": 20,
+            "crumbs": 16,
+            "motes": 16,
+            "footprints": 12,
+            "label_chips": 3,
+            "dust": 8,
+            "seed_husks": 12,
+            "clover": 10,
+            "sample_tags": 3,
+            "contact_shadows": 3
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S52",
+      "startFrame": 16040,
+      "endFrame": 16300,
+      "start": 267.333,
+      "end": 271.667,
+      "title": "Petri dish on garden soil seen from above: three workers walk toward the centre of the agar; plate \"all together in a petri dish\"",
+      "cues": "\"They put them all together in a petri dish to see what would happen.\"",
+      "details": {
+        "scene": "S52-m05",
+        "foreground": {
+          "total": 215,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "petri_rim_ticks": 24,
+            "agar_specks": 20,
+            "petri_glare": 3,
+            "workers": 3,
+            "label_chips": 3,
+            "motes": 14,
+            "pebbles": 16,
+            "crumbs": 12,
+            "cloud_shadows": 2,
+            "clover": 8,
+            "agar_drops": 8
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S53",
+      "startFrame": 16300,
+      "endFrame": 16560,
+      "start": 271.667,
+      "end": 276,
+      "title": "Petri dish: two workers face each other with open mandibles and raised front legs, red warning sparks; plate \"normally: two nests fight\"",
+      "cues": "\"Normally, if you put ants from two different nests together, they will immediately tear each other apart.\"",
+      "details": {
+        "scene": "S53-m05",
+        "foreground": {
+          "total": 227,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "petri_rim_ticks": 24,
+            "agar_specks": 20,
+            "workers": 2,
+            "warning_sparks": 10,
+            "label_chips": 2,
+            "motes": 14,
+            "pebbles": 16,
+            "crumbs": 12,
+            "cloud_shadows": 2,
+            "aggression_ticks": 12,
+            "agar_drops": 8,
+            "petri_glare": 3
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S54",
+      "startFrame": 16560,
+      "endFrame": 16920,
+      "start": 276,
+      "end": 282,
+      "title": "Petri dish: the two workers walk up, tap antennae gently and stay side by side under a cyan contact glint; plate \"they did not fight\"",
+      "cues": "\"But these ants did not. They walked up to each other, tapped their antennas, and just hung out.\"",
+      "details": {
+        "scene": "S54-m05",
+        "foreground": {
+          "total": 212,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "petri_rim_ticks": 24,
+            "agar_specks": 20,
+            "workers": 2,
+            "contact_glint": 1,
+            "motes": 14,
+            "pebbles": 16,
+            "crumbs": 12,
+            "cloud_shadows": 2,
+            "calm_rings": 6,
+            "label_chips": 2,
+            "agar_drops": 8,
+            "petri_glare": 3
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S55",
+      "startFrame": 16920,
+      "endFrame": 17280,
+      "start": 282,
+      "end": 288,
+      "title": "Petri dish: three workers stand calmly side by side, antennae touching, no mandibles open, cyan alliance arcs; plate \"no biting, no dismemberment\"",
+      "cues": "\"No biting, no dismemberment, just a casual meet and greet. They recognized each\"",
+      "details": {
+        "scene": "S55-m05",
+        "foreground": {
+          "total": 218,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "petri_rim_ticks": 24,
+            "agar_specks": 20,
+            "workers": 3,
+            "motes": 14,
+            "pebbles": 16,
+            "crumbs": 12,
+            "cloud_shadows": 2,
+            "calm_rings": 6,
+            "label_chips": 2,
+            "agar_drops": 8,
+            "petri_glare": 3,
+            "alliance_arcs": 6
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S56",
+      "startFrame": 17280,
+      "endFrame": 17580,
+      "start": 288,
+      "end": 293,
+      "title": "Garden soil: three old dashed nest borders are crossed out while one cyan boundary grows around all three and their workers meet; plate \"allies, not rivals\"",
+      "cues": "\"other as allies. This completely broke our understanding of how ant colonies work.\"",
+      "details": {
+        "scene": "S56-m05",
+        "foreground": {
+          "total": 216,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "old_borders": 3,
+            "cross_slashes": 6,
+            "workers": 3,
+            "pebbles": 20,
+            "crumbs": 14,
+            "motes": 16,
+            "cloud_shadows": 2,
+            "label_chips": 2,
+            "calm_rings": 6,
+            "clover": 10,
+            "seed_husks": 14,
+            "unity_dashes": 18
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S57",
+      "startFrame": 17580,
+      "endFrame": 18000,
+      "start": 293,
+      "end": 300,
+      "title": "Illustrative world chart: seven nodes on six continents linked by dashed cyan arcs with travelling pulses; plate \"not isolated supercolonies\" / \"one interconnected megacolony\"",
+      "cues": "\"The Argentine ants were not building isolated supercolonies. They had built a single interconnected mega colony. An empire that spans across six continents containing trillions\"",
+      "details": {
+        "scene": "S57-m05",
+        "foreground": {
+          "total": 110,
+          "families": {
+            "dock_crates": 3,
+            "network_dashes": 48,
+            "nodes": 7,
+            "pulse_rings": 7,
+            "wave_marks": 14,
+            "gulls": 8,
+            "label_chips": 3,
+            "tick_marks": 20
+          }
+        },
+        "background": {
+          "total": 129,
+          "families": {
+            "paper_grain": 1,
+            "chart_meridians": 11,
+            "chart_parallels": 11,
+            "frame_corner": 4,
+            "sea_wave_marks": 44,
+            "land_masses": 6,
+            "land_hatching": 30,
+            "port_marks": 6,
+            "harbour_ticks": 8,
+            "compass_rays": 8
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    }
+  ]
+}
