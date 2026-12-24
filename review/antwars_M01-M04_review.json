@@ -1,0 +1,140 @@
+{
+  "path": "review/antwars_M01-M04_review.mp4",
+  "sha256": "41bf61b699b236bf83dd7bc004f83402c27c9bbd53b51430cf8f639ba2472743",
+  "bytes": 14868685,
+  "megabytes": 14.869,
+  "width": 1280,
+  "height": 720,
+  "fps": "60/1",
+  "avgFps": "60/1",
+  "frames": 14400,
+  "durationSeconds": 240.0,
+  "codec": "h264",
+  "profile": "High",
+  "level": 40,
+  "pixFmt": "yuv420p",
+  "audioStreams": 0,
+  "container": "mp4 (ftyp+moov+mdat, faststart verified: moov before mdat)",
+  "build": "ffmpeg concat demuxer, -c copy (stream copy, no re-encode). All four proxies had identical parameters: H.264 High level 40, 1280x720, yuv420p, 60/1, time_base 1/15360, 3600 frames, AAC-free.",
+  "order": [
+    "M01",
+    "M02",
+    "M03",
+    "M04"
+  ],
+  "sections": [
+    {
+      "minute": "M01",
+      "frames": [
+        0,
+        3600
+      ],
+      "seconds": [
+        0,
+        60
+      ]
+    },
+    {
+      "minute": "M02",
+      "frames": [
+        3600,
+        7200
+      ],
+      "seconds": [
+        60,
+        120
+      ]
+    },
+    {
+      "minute": "M03",
+      "frames": [
+        7200,
+        10800
+      ],
+      "seconds": [
+        120,
+        180
+      ]
+    },
+    {
+      "minute": "M04",
+      "frames": [
+        10800,
+        14400
+      ],
+      "seconds": [
+        180,
+        240
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "minute": "M01",
+      "path": "review/M01_proxy.mp4",
+      "sha256": "11feede98c87e31186d9c51c1db728aebef2e48a4c3856ac5f2b95148be31f1d",
+      "bytes": 3715551
+    },
+    {
+      "minute": "M02",
+      "path": "review/M02_proxy.mp4",
+      "sha256": "219d56b83f499ffa3690b469c77273be3aa7519a4804d40a49ebb622fa5d69ce",
+      "bytes": 3731978
+    },
+    {
+      "minute": "M03",
+      "path": "review/M03_proxy.mp4",
+      "sha256": "aee410f92d417137ccb35c7158004f1437995bb2de4e42ad4a78230dec42c8b5",
+      "bytes": 3761129
+    },
+    {
+      "minute": "M04",
+      "path": "review/M04_proxy.mp4",
+      "sha256": "d61a1f0bf2dba6d3c8f9f0ea57848cf059d0db9a7787c62996b1dcf4fc5d35df",
+      "bytes": 3660571
+    }
+  ],
+  "checks": {
+    "ffprobe": {
+      "streams": 1,
+      "videoStreams": 1,
+      "audioStreams": 0,
+      "nb_frames": 14400,
+      "duration": "240.000000",
+      "r_frame_rate": "60/1",
+      "avg_frame_rate": "60/1"
+    },
+    "fullDecode": {
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "pass": true
+    },
+    "pts": {
+      "frames": 14400,
+      "first": 0.0,
+      "last": 239.983333,
+      "monotonic": true,
+      "minGap": 0.016666,
+      "maxGap": 0.016667,
+      "badGaps": 0,
+      "boundaryPts": {
+        "f3600": 60.0,
+        "f7200": 120.0,
+        "f10800": 180.0
+      }
+    },
+    "blackFrames": {
+      "blackdetect_hits": 0,
+      "params": "d=0.05 pic_th=0.98 pix_th=0.10",
+      "pass": true
+    },
+    "faststart": {
+      "moovOffset": 36,
+      "mdatOffset": 142510,
+      "moovBeforeMdat": true
+    },
+    "sizeUnder16MB": true
+  },
+  "notes": "Review reel assembled only from the four verified silent proxies (M01-M04 PASS). Stream copy: no re-encode, no quality change, no frame interpolation or duplication. Silent by design (no audio track). Audio listening for all four minutes stays UNVERIFIED. Masters, checkpoints and STATUS are untouched; this reel is not a new minute and changes no PASS state.",
+  "builtAt": "2026-12-24T23:20:42Z"
+}
