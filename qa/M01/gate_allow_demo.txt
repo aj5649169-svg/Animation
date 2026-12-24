@@ -1,0 +1,9 @@
+{
+  "minute": "M02",
+  "allowed": true,
+  "reasons": [],
+  "prev": "M01",
+  "status": "PASS",
+  "verifiedCommit": "86be7f3ab400a1310439cdb6636f7d63971ac8c9",
+  "remoteBranchTip": "86be7f3ab400a1310439cdb6636f7d63971ac8c9"
+}

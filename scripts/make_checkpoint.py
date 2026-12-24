@@ -106,9 +106,12 @@ def main():
         }
 
     drive_bundle = []
+    drive_bundle_meta = None
     if a.drive_bundle:
         bp = a.drive_bundle if os.path.isabs(a.drive_bundle) else os.path.join(ROOT, a.drive_bundle)
-        drive_bundle = json.load(open(bp))
+        loaded = json.load(open(bp))
+        drive_bundle = loaded.get("files", loaded) if isinstance(loaded, dict) else loaded
+        drive_bundle_meta = loaded if isinstance(loaded, dict) else None
 
     qa_report_path = a.qa_report or f"qa/{a.minute}/QA_{a.minute}.md"
     qr = os.path.join(ROOT, qa_report_path)
@@ -126,6 +129,7 @@ def main():
         "master": master,
         "reviewProxy": review_proxy,
         "driveBundle": drive_bundle,
+        "driveBundleSource": drive_bundle_meta,
         "qaReport": qa_report,
         "evidenceLinks": a.evidence_link,
         "sceneCounts": qa.get("sceneDetails", []),
