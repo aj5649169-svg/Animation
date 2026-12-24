@@ -1,1 +1,1 @@
-Locked: M03 has no QA record yet. The gate (src/gate.js) refuses work on this minute until the previous minute has a PASS checkpoint, current input hashes, a verified remote commit and no open defects.
+M03 PASS: master out/M03/M03.mp4 sha256 0d61509aa125e341d95f6a30ec5efedb6e4ec5ff78fd2958888a28a4f29c7b68, 76,488,111 B, 3600 frames; review proxy review/M03_proxy.mp4 (1280x720, 60 fps, no audio, 3,761,129 B); QA report qa/M03/QA_M03.md; Drive QA bundle qa/M03/drive_bundle.json (16 entries); checkpoint qa/M03/checkpoint.json PASS; zero open defects; no videoLink.

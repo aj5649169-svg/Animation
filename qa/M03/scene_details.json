@@ -1,0 +1,495 @@
+{
+  "minute": "M03",
+  "fps": 60,
+  "shots": [
+    {
+      "shotId": "S23",
+      "startFrame": 7200,
+      "endFrame": 7380,
+      "start": 120,
+      "end": 123,
+      "title": "Calm garden soil: one ordinary worker walks alone in warm light; drifting pollen",
+      "cues": "\"Obviously, normal insects don't operate like this.\"",
+      "details": {
+        "scene": "S23-ordinary-ant",
+        "foreground": {
+          "total": 115,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "drifting_motes": 12,
+            "walking_worker": 1
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S24",
+      "startFrame": 7380,
+      "endFrame": 7680,
+      "start": 123,
+      "end": 128,
+      "title": "Two ordinary workers walk in, tussle over a dead caterpillar, one drags it away and the other follows",
+      "cues": "\"If a normal ant colony runs into another ant colony, they might fight over a dead caterpillar.\"",
+      "details": {
+        "scene": "S24-caterpillar",
+        "foreground": {
+          "total": 126,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "caterpillar_segments": 12,
+            "walking_workers": 2,
+            "drifting_motes": 10
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S25",
+      "startFrame": 7680,
+      "endFrame": 8040,
+      "start": 128,
+      "end": 134,
+      "title": "Two nest mounds far apart, a small scuffle between neighbours; measuring tape draws across and is struck through: not a 30-mile border",
+      "cues": "\"But they aren't establishing 30 mile militarized borders.\"",
+      "details": {
+        "scene": "S25-local-quarrel",
+        "foreground": {
+          "total": 148,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "nest_mounds": 2,
+            "scuffling_workers": 8,
+            "mound_workers": 6,
+            "tape_ticks": 20,
+            "drifting_motes": 10
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S26",
+      "startFrame": 8040,
+      "endFrame": 8220,
+      "start": 134,
+      "end": 137,
+      "title": "Species card: ant specimen in spotlight; THE COMBATANTS IN THIS ENDLESS WAR / the Argentine ant / Linepithema humile",
+      "cues": "\"The combatants in this endless war are a species called the Argentine ant.\"",
+      "details": {
+        "scene": "S26-argentine-ant",
+        "foreground": {
+          "total": 124,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16,
+            "drifting_motes": 12
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S27",
+      "startFrame": 8220,
+      "endFrame": 8520,
+      "start": 137,
+      "end": 142,
+      "title": "Illustrative South America map: Paraná River draws on through the hatched drainage basin; origin and flood-prone lowlands labels",
+      "cues": "\"Originally, these ants were only found around the Paraná River drainage basin in South America.\"",
+      "details": {
+        "scene": "S27-parana-basin",
+        "foreground": {
+          "total": 103,
+          "families": {
+            "basin_dashes": 14,
+            "river_ticks": 14,
+            "frame_ticks": 24,
+            "survey_crosses": 30,
+            "basin_pins": 6,
+            "compass_rose": 4,
+            "scale_bar": 1,
+            "drifting_motes": 10
+          }
+        },
+        "background": {
+          "total": 120,
+          "families": {
+            "paper_grain": 1,
+            "ocean": 1,
+            "wave_marks": 30,
+            "land_contours": 18,
+            "andes_marks": 12,
+            "continent_outline": 1,
+            "coast_stipple": 32,
+            "forest_glyphs": 24,
+            "basin_fill": 1
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S28",
+      "startFrame": 8520,
+      "endFrame": 8760,
+      "start": 142,
+      "end": 146,
+      "title": "Storm over the riverbank: rain, river rises over the bank edge, chamber workers stir in the soil cross-section",
+      "cues": "\"The environment there is incredibly harsh and prone to severe flooding.\"",
+      "details": {
+        "scene": "S28-storm-bank",
+        "foreground": {
+          "total": 110,
+          "families": {
+            "chamber_workers": 10,
+            "rain_streaks": 46,
+            "splash_rings": 24,
+            "silt_dots": 16,
+            "surface_glints": 14
+          }
+        },
+        "background": {
+          "total": 155,
+          "families": {
+            "storm_grain": 1,
+            "cloud_bands": 8,
+            "far_bank_trees": 10,
+            "river_body": 1,
+            "water_glints": 12,
+            "soil_wall": 1,
+            "turf_tufts": 16,
+            "strata_bands": 8,
+            "embedded_pebbles": 34,
+            "roots": 16,
+            "nest_chambers": 12,
+            "nest_tunnels": 10,
+            "stored_brood": 26
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S29",
+      "startFrame": 8760,
+      "endFrame": 9120,
+      "start": 146,
+      "end": 152,
+      "title": "Same bank: floodwater climbs and submerges the nest chambers; workers climb up through the soil, bubbles rise",
+      "cues": "\"For an ant colony living in the dirt, a massive flood means, well, you're probably all gonna die.\"",
+      "details": {
+        "scene": "S29-flood-nest",
+        "foreground": {
+          "total": 134,
+          "families": {
+            "chamber_workers": 6,
+            "climbing_workers": 8,
+            "rain_streaks": 46,
+            "splash_rings": 24,
+            "bubbles": 20,
+            "silt_dots": 16,
+            "surface_glints": 14
+          }
+        },
+        "background": {
+          "total": 155,
+          "families": {
+            "storm_grain": 1,
+            "cloud_bands": 8,
+            "far_bank_trees": 10,
+            "river_body": 1,
+            "water_glints": 12,
+            "soil_wall": 1,
+            "turf_tufts": 16,
+            "strata_bands": 8,
+            "embedded_pebbles": 34,
+            "roots": 16,
+            "nest_chambers": 12,
+            "nest_tunnels": 10,
+            "stored_brood": 26
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S30",
+      "startFrame": 9120,
+      "endFrame": 9360,
+      "start": 152,
+      "end": 156,
+      "title": "High water: a bobbing FOR SALE sign stands in the flood, bubbles from the drowned mound, workers cling to the last grass tips",
+      "cues": "\"It's not exactly great for real estate.\"",
+      "details": {
+        "scene": "S30-real-estate",
+        "foreground": {
+          "total": 108,
+          "families": {
+            "rain_streaks": 26,
+            "splash_rings": 12,
+            "bubbles": 12,
+            "silt_dots": 16,
+            "surface_glints": 10,
+            "floating_debris": 8,
+            "sign_parts": 5,
+            "clinging_workers": 3,
+            "drifting_motes": 6,
+            "waterline_splashes": 10
+          }
+        },
+        "background": {
+          "total": 155,
+          "families": {
+            "storm_grain": 1,
+            "cloud_bands": 8,
+            "far_bank_trees": 10,
+            "river_body": 1,
+            "water_glints": 12,
+            "soil_wall": 1,
+            "turf_tufts": 16,
+            "strata_bands": 8,
+            "embedded_pebbles": 34,
+            "roots": 16,
+            "nest_chambers": 12,
+            "nest_tunnels": 10,
+            "stored_brood": 26
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S31",
+      "startFrame": 9360,
+      "endFrame": 9540,
+      "start": 156,
+      "end": 159,
+      "title": "Petrol beat: ant specimen rim-lit in amber beside TO SURVIVE / they had to adapt; underline draws on",
+      "cues": "\"So, to survive, the Argentine ants had to adapt.\"",
+      "details": {
+        "scene": "S31-adapt",
+        "foreground": {
+          "total": 144,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16,
+            "drifting_motes": 12,
+            "rain_streaks": 20
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S32",
+      "startFrame": 9540,
+      "endFrame": 9900,
+      "start": 159,
+      "end": 165,
+      "title": "Two ordinary nest mounds: workers rush in, a hero pair locks mandibles, one is killed and falls",
+      "cues": "\"Instead of acting like normal ants, which are highly territorial and will instantly kill any ant from a neighboring nest,\"",
+      "details": {
+        "scene": "S32-normal-fight",
+        "foreground": {
+          "total": 121,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "nest_mounds": 2,
+            "fighting_workers": 6,
+            "fallen_worker": 1,
+            "drifting_motes": 10
+          }
+        },
+        "background": {
+          "total": 122,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S33",
+      "startFrame": 9900,
+      "endFrame": 10260,
+      "start": 165,
+      "end": 171,
+      "title": "Low river: two Argentine workers walk in, tap antennae and stay together; rain starts, water rises, a small living cluster forms",
+      "cues": "\"the Argentine ants learned to cooperate. When the floodwaters rose,\"",
+      "details": {
+        "scene": "S33-cooperate",
+        "foreground": {
+          "total": 118,
+          "families": {
+            "gathering_workers": 2,
+            "raft_workers": 14,
+            "rain_streaks": 38,
+            "splash_rings": 14,
+            "bubbles": 12,
+            "silt_dots": 16,
+            "surface_glints": 14,
+            "floating_debris": 8
+          }
+        },
+        "background": {
+          "total": 155,
+          "families": {
+            "storm_grain": 1,
+            "cloud_bands": 8,
+            "far_bank_trees": 10,
+            "river_body": 1,
+            "water_glints": 12,
+            "soil_wall": 1,
+            "turf_tufts": 16,
+            "strata_bands": 8,
+            "embedded_pebbles": 34,
+            "roots": 16,
+            "nest_chambers": 12,
+            "nest_tunnels": 10,
+            "stored_brood": 26
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S34",
+      "startFrame": 10260,
+      "endFrame": 10800,
+      "start": 171,
+      "end": 180,
+      "title": "Top-down flood: two clusters of linked workers drift together and merge into one floating raft; three queens walk into the protected centre (continues into M04)",
+      "cues": "\"different colonies would actually merge together to build floating rafts out of their own bodies, saving the queens and ensuring the survival of the species. Which is both incredibly genius and\"",
+      "details": {
+        "scene": "S34-living-raft",
+        "foreground": {
+          "total": 224,
+          "families": {
+            "raft_workers": 137,
+            "queens": 3,
+            "rain_streaks": 46,
+            "splash_rings": 16,
+            "ripple_waves": 12,
+            "drifting_motes": 10
+          }
+        },
+        "background": {
+          "total": 119,
+          "families": {
+            "water_grain": 1,
+            "depth_bands": 8,
+            "ripple_rings": 26,
+            "water_glints": 34,
+            "foam_flecks": 24,
+            "floating_debris": 14,
+            "depth_contours": 12
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    }
+  ]
+}

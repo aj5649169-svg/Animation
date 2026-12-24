@@ -136,7 +136,7 @@ function buildS23(env) {
     id: 'S23', layer: world.layer, tracker,
     summary: 'Calm garden soil: one ordinary worker walks alone in warm light; drifting pollen; "ordinary ants" plate',
     draw(ctx, t) {
-      const z = 1 + 0.04 * easeInOut(clamp((t - 120) / 3, 0, 1));
+      const z = 1 + 0.04 * clamp((t - 120) / 3, 0, 1);
       ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(world.layer, 0, 0, W, H);
       const x = 360 + 84 * (t - 120);
@@ -201,7 +201,7 @@ function buildS24(env) {
     id: 'S24', layer: world.layer, tracker,
     summary: 'Garden: two ordinary workers walk in from opposite sides, tussle over a dead caterpillar at centre, then one drags it away and the other follows',
     draw(ctx, t) {
-      const z = 1 + 0.035 * easeInOut(clamp((t - 123) / 5, 0, 1));
+      const z = 1 + 0.035 * clamp((t - 123) / 5, 0, 1);
       ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(world.layer, 0, 0, W, H);
       const catP = cater(ctx, t);
@@ -273,7 +273,7 @@ function buildS25(env) {
     id: 'S25', layer: world.layer, tracker,
     summary: 'Garden: two nest mounds at far left and right; a small scuffle between neighbours in the middle; a measuring tape draws across and is struck through: not a 30-mile border',
     draw(ctx, t) {
-      const z = 1 + 0.03 * easeInOut(clamp((t - 128) / 6, 0, 1));
+      const z = 1 + 0.03 * clamp((t - 128) / 6, 0, 1);
       ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(world.layer, 0, 0, W, H);
       mound(ctx, 290, 806, 1); mound(ctx, 1630, 806, 1);
@@ -301,7 +301,9 @@ function buildS25(env) {
       // measuring tape drawing across the top, then struck through
       const tapeP = clamp((t - 129.9) / 1.1, 0, 1);
       if (tapeP > 0) {
-        const x0 = 290, x1 = 1630, ty = 470, xe = lerp(x0, x1, tapeP);
+        ctx.save(); ctx.globalAlpha = 1 - smoothstep(132.9, 133.75, t);
+        const tapeDrop = 520 * Math.pow(clamp((t - 131.6) / 1.3, 0, 1), 2);
+        const x0 = 290, x1 = 1630, ty = 470 + tapeDrop, xe = lerp(x0, x1, tapeP);
         ctx.strokeStyle = rgba(PAL.ink, 0.55); ctx.lineWidth = 14; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(x0, ty + 5); ctx.lineTo(xe, ty + 5); ctx.stroke();
         ctx.strokeStyle = '#F2DCA8'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(x0, ty); ctx.lineTo(xe, ty); ctx.stroke();
@@ -316,6 +318,17 @@ function buildS25(env) {
           ctx.strokeStyle = rgba(PAL.overlayAmber, 0.95); ctx.lineWidth = 12; ctx.lineCap = 'round';
           ctx.beginPath(); ctx.moveTo(lerp(x0 - 20, 560, 0), ty); const sxEnd = lerp(520, 1420, strike);
           ctx.moveTo(500, ty + 46); ctx.lineTo(sxEnd, ty - 46); ctx.stroke();
+        }
+        ctx.restore();
+      }
+      // dust puffs kicked up by the strike (keeps the tail moving to the cut)
+      { const rngDu = makeRng('m03-s25-dust');
+        for (let i = 0; i < 18; i++) {
+          const x0p = rngDu.range(540, 1400), vx = rngDu.range(-150, 150), vy = rngDu.range(-210, -60), rr = rngDu.range(5, 11), life = rngDu.range(2.2, 2.8);
+          const age = t - 131.45; if (age < 0 || age > life) continue;
+          const px = x0p + vx * age, py = 470 + vy * age + 130 * age * age;
+          const al = 0.8 * Math.min(1, age / 0.08) * Math.min(1, (life - age) / 0.5);
+          ctx.fillStyle = rgba('#E8D2A6', al); ctx.beginPath(); ctx.arc(px, py, rr, 0, TAU); ctx.fill();
         }
       }
       motes(ctx, t, 10, 'm03-s25-motes', 600, 900);
@@ -339,7 +352,7 @@ function buildS26(env) {
     id: 'S26', layer: world.layer, tracker,
     summary: 'Petrol title backdrop with spotlight: large stylised ant specimen; THE COMBATANTS IN THIS ENDLESS WAR / Argentine ant / Linepithema humile',
     draw(ctx, t) {
-      const z = 1 + 0.045 * easeInOut(clamp((t - 134) / 3, 0, 1));
+      const z = 1 + 0.045 * clamp((t - 134) / 3, 0, 1);
       ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(world.layer, 0, 0, W, H);
       // spotlight
@@ -388,14 +401,25 @@ function buildS27(env) {
     id: 'S27', layer: world.layer, tracker,
     summary: 'Illustrative South America map: Paraná River draws on with a flowing glow through the hatched drainage basin; labels for origin and flood-prone lowlands',
     draw(ctx, t) {
-      const z = 1 + 0.06 * easeInOut(clamp((t - 137) / 5, 0, 1));
-      let cx = 960 + 170 * easeInOut(clamp((t - 137) / 5, 0, 1)), cy = 540 + 26 * easeInOut(clamp((t - 137) / 5, 0, 1));
+      const cu = clamp((t - 137) / 5, 0, 1);
+      const z = 1 + 0.06 * cu;
+      let cx = 960 + 170 * cu, cy = 540 + 26 * cu;
       const hw = 960 / z, hh = 540 / z; cx = clamp(cx, hw, W - hw); cy = clamp(cy, hh, H - hh);
       ctx.save(); ctx.translate(960, 540); ctx.scale(z, z); ctx.translate(-cx, -cy);
       ctx.drawImage(world.layer, 0, 0, W, H);
-      const prog = clamp((t - 137.45) / 1.8, 0, 1);
+      // drifting cloud shadows keep the whole shot alive, including head and tail
+      for (let i = 0; i < 2; i++) {
+        const sx = ((t - 137) * 150 + i * 1500) % 3000 - 400, sy = 360 + i * 330;
+        const cg = ctx.createRadialGradient(sx, sy, 30, sx, sy, 360);
+        cg.addColorStop(0, 'rgba(8,22,18,0.22)'); cg.addColorStop(0.6, 'rgba(8,22,18,0.11)'); cg.addColorStop(1, 'rgba(8,22,18,0)');
+        ctx.save(); ctx.translate(sx, sy); ctx.scale(1, 0.6); ctx.translate(-sx, -sy); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(sx, sy, 360, 0, TAU); ctx.fill(); ctx.restore();
+      }
+      // basin target pulse from the first frame
+      const pp = (((t - 137) * 1.5) % 1 + 1) % 1;
+      ctx.save(); ctx.globalAlpha = (1 - pp) * 0.85; ctx.strokeStyle = PAL.overlayCyan; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(1400, 640, 18 + 84 * pp, 0, TAU); ctx.stroke(); ctx.restore();
+      const prog = clamp((t - 137.02) / 2.05, 0, 1);
       if (prog > 0) {
-        const pts = partial(world.RIVER, easeInOut(prog));
+        const pts = partial(world.RIVER, prog);
         ctx.lineCap = 'round'; ctx.lineJoin = 'round';
         ctx.strokeStyle = rgba(PAL.overlayCyan, 0.28 + 0.06 * Math.sin(TAU * 0.8 * t)); ctx.lineWidth = 26;
         ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
@@ -408,7 +432,7 @@ function buildS27(env) {
         }
       }
       // flowing dashes along the river after it is drawn
-      if (t > 139.2) {
+      if (t > 139.05) {
         ctx.save(); ctx.strokeStyle = 'rgba(255,243,210,0.85)'; ctx.lineWidth = 3.4; ctx.setLineDash([10, 26]); ctx.lineDashOffset = -t * 90; ctx.lineCap = 'round';
         ctx.beginPath(); world.RIVER.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore();
       }
@@ -466,7 +490,7 @@ function buildS28(env) {
     id: 'S28', layer: world.layer, tracker,
     summary: 'Storm over the riverbank: diagonal rain, river rises over the bank edge, chamber workers stir in the soil cross-section; "harsh, flood-prone" plates',
     draw(ctx, t) {
-      const z = 1 + 0.035 * easeInOut(clamp((t - 142) / 4, 0, 1));
+      const z = 1 + 0.035 * clamp((t - 142) / 4, 0, 1);
       ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(world.layer, 0, 0, W, H);
       // chamber workers before the water overlay so submerged ones are seen through it
@@ -527,7 +551,7 @@ function buildS29(env) {
     id: 'S29', layer: world.layer, tracker,
     summary: 'Same bank cross-section: floodwater climbs to 930 and submerges the nest chambers; workers climb up through the soil, bubbles rise, rain keeps falling; "a flood means the colony drowns"',
     draw(ctx, t) {
-      const z = 1 + 0.05 * easeInOut(clamp((t - 146) / 6, 0, 1));
+      const z = 1 + 0.05 * clamp((t - 146) / 6, 0, 1);
       ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(world.layer, 0, 0, W, H);
       const rise = easeInOut(clamp((t - 146.0) / 5.2, 0, 1));
@@ -597,7 +621,7 @@ function buildS30(env) {
     id: 'S30', layer: world.layer, tracker,
     summary: 'High water over the drowned bank: a bobbing FOR SALE sign stands in the flood, bubbles rise from the submerged mound, three workers cling to the last grass tips; "not great for real estate"',
     draw(ctx, t) {
-      const z = 1 + 0.035 * easeInOut(clamp((t - 152) / 4, 0, 1));
+      const z = 1 + 0.035 * clamp((t - 152) / 4, 0, 1);
       ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(world.layer, 0, 0, W, H);
       // flood covers the whole lowland: surface at ~436 on the left and on the river
@@ -671,21 +695,25 @@ function buildS31(env) {
   const tracker = env.tracker;
   const world = art.buildTitleBackdrop({ createCanvas, tracker }, 'm03-s31');
   const rig = new AntRig(3261);
-  tracker.add('fg', 'drifting_motes', 12); tracker.add('fg', 'rain_streaks', 20);
+  tracker.add('fg', 'drifting_motes', 12); tracker.add('fg', 'rain_streaks', 34);
   return {
     id: 'S31', layer: world.layer, tracker,
     summary: 'Petrol beat: ant specimen rim-lit in amber beside "TO SURVIVE / they had to adapt"; underline draws on; light rain begins',
     draw(ctx, t) {
-      const z = 1 + 0.04 * easeInOut(clamp((t - 156) / 3, 0, 1));
+      const z = 1 + 0.04 * clamp((t - 156) / 3, 0, 1);
       ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(world.layer, 0, 0, W, H);
       const sp = ctx.createRadialGradient(640, 640, 40, 640, 640, 620);
-      sp.addColorStop(0, 'rgba(255,176,59,0.22)'); sp.addColorStop(0.6, 'rgba(255,176,59,0.06)'); sp.addColorStop(1, 'rgba(255,176,59,0)');
+      sp.addColorStop(0, 'rgba(255,176,59,' + (0.2 + 0.08 * Math.sin(TAU * 0.8 * t)).toFixed(3) + ')'); sp.addColorStop(0.6, 'rgba(255,176,59,0.06)'); sp.addColorStop(1, 'rgba(255,176,59,0)');
       ctx.fillStyle = sp; ctx.fillRect(0, 0, W, H);
       rig.draw(ctx, { x: 620, groundY: 700, scale: 3.7, dir: 1, t, dist: 14, quality: 0, bodyHeight: 33 * 3.7, shadow: true, walk: false,
         pose: { crouch: 1.5, lean: 0.2, mandible: 0.16 + 0.08 * Math.sin(TAU * 1.2 * t), headTilt: 0.03 * Math.sin(TAU * 0.9 * t), antNear: { base: 1.12 + 0.16 * Math.sin(TAU * 1.0 * t), fun: 0.14 + 0.2 * Math.sin(TAU * 1.5 * t), curl: -0.24 }, antFar: { base: 0.98 + 0.14 * Math.sin(TAU * 1.0 * t + 0.5), fun: 0.2 + 0.18 * Math.sin(TAU * 1.4 * t + 1), curl: -0.3 } } });
       motes(ctx, t, 12, 'm03-s31-motes', 240, 900);
-      rain(ctx, t, 20, 'm03-s31-rain', 0.55, H);
+      rain(ctx, t, 34, 'm03-s31-rain', 0.45 + 0.35 * clamp((t - 156) / 3, 0, 1), H);
+      const swx = ((t - 156) * 240) % 3000 - 400;
+      const sw = ctx.createLinearGradient(swx, 0, swx + 320, 160);
+      sw.addColorStop(0, 'rgba(255,214,150,0)'); sw.addColorStop(0.5, 'rgba(255,214,150,0.14)'); sw.addColorStop(1, 'rgba(255,214,150,0)');
+      ctx.fillStyle = sw; ctx.fillRect(0, 0, W, H);
       ctx.restore();
       const a1 = smoothstep(156.1, 156.45, t), a2 = smoothstep(156.6, 156.95, t), a3 = smoothstep(157.2, 157.55, t);
       drawText(ctx, 'TO SURVIVE', 1090, 430, { font: '600 30px "Inter"', fill: rgba(PAL.overlayAmber, a1), tracking: 6 });
@@ -724,13 +752,13 @@ function buildS32(env) {
     id: 'S32', layer: world.layer, tracker,
     summary: 'Two ordinary nest mounds: workers rush in from both sides, a hero pair locks mandibles, one is killed and falls at 163.85; "normal ants: highly territorial"',
     draw(ctx, t) {
-      const z = 1 + 0.04 * easeInOut(clamp((t - 159) / 6, 0, 1));
+      const z = 1 + 0.04 * clamp((t - 159) / 6, 0, 1);
       ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(world.layer, 0, 0, W, H);
       mound(ctx, 260, 808, 1); mound(ctx, 1660, 808, -1);
       // hero pair
       const tMeet = 162.5;
-      const lPos = t < tMeet ? 700 + 80 * (t - 159.0) : 944 + (0.5 - 0.5 * Math.cos(TAU * 1.9 * (t - tMeet))) * 8;
+      const lPos = t < tMeet ? 700 + 80 * (t - 159.0) : 944 + (0.5 - 0.5 * Math.cos(TAU * 1.9 * (t - tMeet))) * 8 + 54 * smoothstep(fallT + 0.1, fallT + 1.15, t);
       const lMoves = t < tMeet + 0.15;
       const rStop = 1004;
       const rArr = 162.45;
@@ -740,7 +768,7 @@ function buildS32(env) {
       const hl = t >= tMeet && t < fallT;
       const poseL = lMoves ? { crouch: 2, lean: 0.34, mandible: 0.2, antNear: { base: 1.05, fun: 0.18, curl: -0.3 }, antFar: { base: 0.92, fun: 0.24, curl: -0.34 } }
         : (hl ? { crouch: 3 + 2 * lunge, lean: 0.45 + 0.12 * lunge, brace: 0.85, mandible: 0.5 + 0.35 * (1 - lunge), headTilt: 0.05 * Math.sin(TAU * 3.4 * t), antNear: { base: 0.76 + 0.05 * lunge, fun: 0.04 + 0.1 * (1 - lunge), curl: -0.22 }, antFar: { base: 0.64, fun: 0.12 + 0.08 * lunge, curl: -0.26 } }
-          : { crouch: 3, lean: 0.5, brace: 0.4, mandible: 0.35, headTilt: -0.04, antNear: { base: 0.86, fun: 0.08, curl: -0.24 }, antFar: { base: 0.72, fun: 0.14, curl: -0.28 } });
+          : { crouch: 3, lean: 0.5 + 0.06 * Math.sin(TAU * 2.2 * t), brace: 0.4, mandible: 0.35 + 0.25 * (0.5 + 0.5 * Math.sin(TAU * 2.6 * t)), headTilt: -0.04 + 0.05 * Math.sin(TAU * 2.2 * t), antNear: { base: 0.86 + 0.08 * Math.sin(TAU * 2.4 * t), fun: 0.1 + 0.16 * Math.sin(TAU * 2.8 * t), curl: -0.24 }, antFar: { base: 0.72, fun: 0.14 + 0.12 * Math.sin(TAU * 2.4 * t + 1), curl: -0.28 } });
       heroL.draw(ctx, { x: lPos, groundY: 842, scale: 2.15, dir: 1, t, dist: Math.abs(lPos - 700) / 2.15 + 8, quality: 0, bodyHeight: 33 * 2.15, shadow: true, pose: poseL, walk: lMoves });
       const fallU = clamp((t - (fallT - 0.3)) / 0.3, 0, 1);
       if (t < fallT) {
@@ -750,6 +778,14 @@ function buildS32(env) {
         heroR.draw(ctx, { x: rX, groundY: 852, scale: 2.08, dir: -1, t, dist: Math.abs(rX - 1240) / 2.08 + 8, quality: 0, bodyHeight: 33 * 2.08, shadow: true, pose: poseR, walk: rMoving });
       } else {
         drawFallen(ctx, rStop - 16, 856, 2.08, 0.22, smoothstep(fallT, fallT + 0.16, t), 1);
+        const rngI = makeRng('m03-s32-impact');
+        for (let i = 0; i < 14; i++) {
+          const vx = rngI.range(-190, 190), vy = rngI.range(-170, -30), rr = rngI.range(5, 12), life = rngI.range(0.8, 1.3);
+          const age = t - fallT; if (age < 0 || age > life) continue;
+          const px = rStop - 16 + vx * age, py = 850 + vy * age + 150 * age * age;
+          const al = 0.85 * Math.min(1, age / 0.06) * Math.min(1, (life - age) / 0.35);
+          ctx.fillStyle = rgba('#E8D2A6', al); ctx.beginPath(); ctx.arc(px, py, rr, 0, TAU); ctx.fill();
+        }
       }
       // support workers: rush in, brace, watch
       for (const s of sup) {
@@ -793,10 +829,17 @@ function buildS33(env) {
     id: 'S33', layer: world.layer, tracker,
     summary: 'Low river at first: two workers from neighbouring Argentine colonies walk in, tap antennae and stay together instead of fighting; rain starts, water rises, a small living cluster forms at the surface',
     draw(ctx, t) {
-      const z = 1 + 0.045 * easeInOut(clamp((t - 165) / 6, 0, 1));
+      const z = 1 + 0.055 * clamp((t - 165) / 6, 0, 1);
       ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(world.layer, 0, 0, W, H);
-      const rainAmt = smoothstep(169.1, 170.0, t);
+      // drifting cloud shadows from the first frame (opening motion before the workers arrive)
+      for (let i = 0; i < 2; i++) {
+        const sx = ((t - 165) * 195 + i * 1500) % 3000 - 400, sy = 340 + i * 330;
+        const cg = ctx.createRadialGradient(sx, sy, 30, sx, sy, 360);
+        cg.addColorStop(0, 'rgba(8,20,18,0.32)'); cg.addColorStop(0.6, 'rgba(8,20,18,0.17)'); cg.addColorStop(1, 'rgba(8,20,18,0)');
+        ctx.save(); ctx.translate(sx, sy); ctx.scale(1, 0.6); ctx.translate(-sx, -sy); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(sx, sy, 360, 0, TAU); ctx.fill(); ctx.restore();
+      }
+      const rainAmt = smoothstep(166.8, 168.0, t);
       const rise = easeInOut(clamp((t - 169.5) / 1.6, 0, 1));
       const yW = lerp(world.riverY, 420, rise);
       // river on the right (surface rises 470 -> 420); land floods from the top down
@@ -806,7 +849,7 @@ function buildS33(env) {
       bubbles(ctx, t, bub, yF, rise);
       const rngD = makeRng('m03-s33-deb');
       for (let i = 0; i < 8; i++) {
-        const dx = ((rngD.range(60, W - 60) + t * 24) % (W - 120)) + 60, dy = 412 + (i % 4) * 24 + Math.sin(TAU * 0.4 * t + i) * 4;
+        const dx = ((rngD.range(60, W - 60) + t * 70) % (W - 120)) + 60, dy = 412 + (i % 4) * 24 + Math.sin(TAU * 0.4 * t + i) * 4;
         ctx.fillStyle = rgba('#6E7A46', 0.8); ctx.save(); ctx.translate(dx, dy); ctx.rotate(i * 0.6 + t * 0.1); ctx.beginPath(); ctx.ellipse(0, 0, 11, 5, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(18,24,14,0.8)'; ctx.lineWidth = 1.4; ctx.stroke(); ctx.restore();
       }
       for (const s of spl) {
@@ -827,20 +870,20 @@ function buildS33(env) {
       }
       // two workers: walk in, antenna-tap, stay together
       const tMeet = 166.85;
-      const lx = t < tMeet ? 762 + 84 * (t - 165.0) : 916 + 10 * easeInOut(clamp((t - 167.4) / 1.2, 0, 1));
-      const rx = t < tMeet ? 1162 - 84 * (t - 165.0) : 1004 - 10 * easeInOut(clamp((t - 167.4) / 1.2, 0, 1));
+      const lx = t < tMeet ? 762 + 84 * (t - 165.0) : 916 + 10 * easeInOut(clamp((t - 166.95) / 1.5, 0, 1));
+      const rx = t < tMeet ? 1162 - 84 * (t - 165.0) : 1004 - 10 * easeInOut(clamp((t - 166.95) / 1.5, 0, 1));
       const arrived = t >= tMeet;
       const tap = Math.sin(TAU * 3.0 * t);
       const lMove = t < tMeet + 0.2;
       const poseL = !arrived
         ? { crouch: 2, lean: 0.34, mandible: 0.12, antNear: { base: 1.04, fun: 0.17, curl: -0.3 }, antFar: { base: 0.9, fun: 0.23, curl: -0.34 } }
         : { crouch: 2.4, lean: 0.24, brace: 0.25, mandible: 0.1, headTilt: 0.05 + 0.03 * tap, antNear: { base: 0.76 + 0.06 * tap, fun: 0.02 + 0.12 * tap, curl: -0.2 }, antFar: { base: 0.64 + 0.04 * Math.sin(TAU * 2.2 * t), fun: 0.1 + 0.12 * tap, curl: -0.24 } };
-      rigL.draw(ctx, { x: lx + (arrived ? 2.5 * Math.sin(TAU * 1.4 * t) : 0), groundY: 396, scale: 1.95, dir: 1, t, dist: Math.abs(lx - 762) / 1.95 + 8, quality: 0, bodyHeight: 33 * 1.95, shadow: true, pose: poseL, walk: lMove });
+      rigL.draw(ctx, { x: lx + (arrived ? 6 * Math.sin(TAU * 1.5 * t) : 0), groundY: 396, scale: 1.95, dir: 1, t, dist: Math.abs(lx - 762) / 1.95 + 8, quality: 0, bodyHeight: 33 * 1.95, shadow: true, pose: poseL, walk: lMove });
       const rMove = t < tMeet + 0.2;
       const poseR = !arrived
         ? { crouch: 2, lean: 0.34, mandible: 0.12, antNear: { base: 1.04, fun: 0.17, curl: -0.3 }, antFar: { base: 0.9, fun: 0.23, curl: -0.34 } }
         : { crouch: 2.4, lean: 0.24, brace: 0.25, mandible: 0.1, headTilt: 0.05 + 0.03 * Math.sin(TAU * 3.0 * t + 0.8), antNear: { base: 0.76 + 0.06 * Math.sin(TAU * 3.0 * t + 0.8), fun: 0.02 + 0.12 * Math.sin(TAU * 3.0 * t + 0.8), curl: -0.2 }, antFar: { base: 0.64 + 0.04 * Math.sin(TAU * 2.2 * t + 0.5), fun: 0.1 + 0.12 * Math.sin(TAU * 3.0 * t + 0.8), curl: -0.24 } };
-      rigR.draw(ctx, { x: rx - (arrived ? 2.5 * Math.sin(TAU * 1.4 * t) : 0), groundY: 402, scale: 1.9, dir: -1, t, dist: Math.abs(rx - 1162) / 1.9 + 8, quality: 0, bodyHeight: 33 * 1.9, shadow: true, pose: poseR, walk: rMove });
+      rigR.draw(ctx, { x: rx - (arrived ? 6 * Math.sin(TAU * 1.5 * t) : 0), groundY: 402, scale: 1.9, dir: -1, t, dist: Math.abs(rx - 1162) / 1.9 + 8, quality: 0, bodyHeight: 33 * 1.9, shadow: true, pose: poseR, walk: rMove });
       // cyan antenna-touch glint at the meeting point
       const gl = smoothstep(tMeet, tMeet + 0.15, t) * (1 - smoothstep(168.2, 168.6, t));
       if (gl > 0.01) {
@@ -890,7 +933,7 @@ function buildS34(env) {
     id: 'S34', layer: world.layer, tracker,
     summary: 'Top-down flood water: two clusters of linked workers drift together and merge into one floating raft of bodies; three queens walk into the protected centre; rain, ripples and paddling motion',
     draw(ctx, t) {
-      const z = 1 + 0.04 * easeInOut(clamp((t - 171) / 9, 0, 1));
+      const z = 1 + 0.04 * clamp((t - 171) / 9, 0, 1);
       ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(world.layer, 0, 0, W, H);
       const u = easeInOut(clamp((t - 171.0) / 2.3, 0, 1)); // halves approach and merge

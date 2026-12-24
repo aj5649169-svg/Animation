@@ -107,7 +107,9 @@ class AntRig {
     // Manual pose offsets (brace / lean / recoil)
     const lean = pose.lean || 0;
     const brace = pose.brace || 0;
-    const groundLocal = G - crouch - bob;
+    // ground in local rig units: G is the body height in screen px, so the local
+    // distance from body to ground is G / scale.
+    const groundLocal = (G - crouch - bob) / scale;
 
     const shadowAlpha = 0.35 * alpha;
     const drawFootShadow = (fx, fy, planted, liftY) => {
