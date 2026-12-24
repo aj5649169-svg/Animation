@@ -1,7 +1,7 @@
 Gate refusal demonstration — REAL M01 checkpoint (not a dummy)
-Run: 2026-12-24T20:59Z, branch debunker/ant-wars at remote SHA 49b351988b207e95fe0157aa0c826faa37e049f7
+Run: 2026-12-24T20:59Z, branch debunker/ant-wars at remote SHA 49b351988b207e95fe0157aa0c826faa37e049f7; re-checked after HEAD moved to d719f7c: same result (allowed=false, M01 status is BLOCKED (must be PASS))
 Command:
-  node -e "const {checkGate}=require('./src/gate'); checkGate('M02',{checkpointDir:'qa',inputs:{'narration.mp3':'private/input/narration.mp3','visual_direction.png':'private/input/visual_direction.png','RULES.txt':'docs/source/RULES.txt','00-START-HERE.txt':'docs/source/00-START-HERE.txt','Freebuff-Launch.txt':'docs/source/Freebuff-Launch.txt'},remoteRef:'refs/heads/debunker/ant-wars'}).then(r=>console.log(JSON.stringify(r)))"
+  node -e "const {checkGate}=require('./src/gate'); const r=checkGate('M02',{checkpointDir:'qa',inputs:{'narration.mp3':'private/input/narration.mp3','visual_direction.png':'private/input/visual_direction.png','RULES.txt':'docs/source/RULES.txt','00-START-HERE.txt':'docs/source/00-START-HERE.txt','Freebuff-Launch.txt':'docs/source/Freebuff-Launch.txt'},remoteRef:'refs/heads/debunker/ant-wars'}); console.log(JSON.stringify(r))"
 
 Result for M02: allowed = False
 Reasons: M01 status is BLOCKED (must be PASS)
