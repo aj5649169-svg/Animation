@@ -1,0 +1,395 @@
+{
+  "minute": "M02",
+  "status": "PASS",
+  "frames": [
+    3600,
+    7200
+  ],
+  "inputHashes": {
+    "narration.mp3": "ec2bdcd0fb0edd76326888655119a6529b9097359e257b16212fc261b19741fa",
+    "visual_direction.png": "66197a47d872c95245e06b3cbb6975fa0edaad583bd3c4e7ba0e735faf953f78",
+    "RULES.txt": "b579839daf17515d870f26fd53496f6f5238d49744f483009b2f5783e4aacb84",
+    "00-START-HERE.txt": "2de42d140a396a378d392c9461e78d0cae6d66d47045511638e2650ef1870035",
+    "Freebuff-Launch.txt": "779f42cbf18032d051e1b90440fdde8fc4aced652ae43f324907e5706dd23f90"
+  },
+  "outputHash": "bb11d0476becb68b11909e150eb02fd8fdcd1473066971a6aa5d51dc482c38f4",
+  "outputBytes": 130143799,
+  "outputFile": "out/M02/M02.mp4",
+  "videoLink": null,
+  "master": {
+    "sha256": "bb11d0476becb68b11909e150eb02fd8fdcd1473066971a6aa5d51dc482c38f4",
+    "bytes": 130143799,
+    "frames": 3600,
+    "durationSeconds": 60.0,
+    "probe": {
+      "video": {
+        "codec_name": "h264",
+        "profile": "High",
+        "level": 52,
+        "width": 3840,
+        "height": 2160,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "60/1",
+        "avg_frame_rate": "60/1",
+        "nb_read_frames": "3600",
+        "duration": "60.000000",
+        "bit_rate": "17141326",
+        "color_space": "bt709",
+        "color_primaries": "bt709",
+        "color_transfer": "bt709"
+      },
+      "audio": {
+        "codec_name": "aac",
+        "profile": "LC",
+        "sample_rate": "48000",
+        "channels": 2,
+        "duration": "60.000000",
+        "bit_rate": "199288"
+      }
+    },
+    "fullDecodeExit": 0,
+    "fullDecodePass": true,
+    "ptsMonotonic": true,
+    "ptsPass": true,
+    "blackFrames": 0,
+    "videoBitrate": 17141326,
+    "audioBitrate": 199288,
+    "avDriftFrames": 0,
+    "qaJson": {
+      "path": "qa/M02/qa_automated.json",
+      "sha256": "80f939e8cc0d1354bc71a2fd42ca2b839e2fc497ddec6e314641c163db16bf32"
+    },
+    "note": "4K master stays local and private (contains private narration audio); its hash and ffprobe/decode evidence are the record. A watchable audio-free proxy is committed at review/."
+  },
+  "reviewProxy": {
+    "path": "review/M02_proxy.mp4",
+    "sha256": "219d56b83f499ffa3690b469c77273be3aa7519a4804d40a49ebb622fa5d69ce",
+    "bytes": 3731978,
+    "width": 1280,
+    "height": 720,
+    "fps": "60/1",
+    "frames": 3600,
+    "codec": "h264",
+    "profile": "High",
+    "pixFmt": "yuv420p",
+    "audioStreams": 0,
+    "sizeUnder4MB": true,
+    "bitrateKbps": 490,
+    "passes": 2,
+    "note": "Audio-free review proxy committed on the branch; watch from GitHub. No video is uploaded to Drive and no Drive video link is claimed."
+  },
+  "driveBundle": [
+    {
+      "kind": "qa_report",
+      "name": "QA_M02.md",
+      "driveId": "1dhnvBeoNTLQrb5shDHX1NBjVv5WZo-mb",
+      "link": "https://drive.google.com/file/d/1dhnvBeoNTLQrb5shDHX1NBjVv5WZo-mb/view",
+      "mime": "text/markdown"
+    },
+    {
+      "kind": "qa_json",
+      "name": "M02_qa_automated.json",
+      "driveId": "1ULWO3neC3Hbov6j5Z-XECMKGvbdAQ-Xk",
+      "link": "https://drive.google.com/file/d/1ULWO3neC3Hbov6j5Z-XECMKGvbdAQ-Xk/view",
+      "mime": "application/json"
+    },
+    {
+      "kind": "qa_json",
+      "name": "M02_scene_details.json",
+      "driveId": "1wjjiYcMgWCmhLxemga96GcKaRFSd_81H",
+      "link": "https://drive.google.com/file/d/1wjjiYcMgWCmhLxemga96GcKaRFSd_81H/view",
+      "mime": "application/json"
+    },
+    {
+      "kind": "contact_sheet",
+      "name": "M02_contact_00_10.jpg",
+      "driveId": "1UuQkhDltJKjJv91TtEfIOACKRtQVb5fi",
+      "link": "https://drive.google.com/file/d/1UuQkhDltJKjJv91TtEfIOACKRtQVb5fi/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "contact_sheet",
+      "name": "M02_contact_10_20.jpg",
+      "driveId": "1tFIEhj69ZoTJJqMiKM-b_ZbJCqqq_GYn",
+      "link": "https://drive.google.com/file/d/1tFIEhj69ZoTJJqMiKM-b_ZbJCqqq_GYn/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "contact_sheet",
+      "name": "M02_contact_20_30.jpg",
+      "driveId": "1PYHTVlA1ruz-t2wSPbAqqc60KmInFUrq",
+      "link": "https://drive.google.com/file/d/1PYHTVlA1ruz-t2wSPbAqqc60KmInFUrq/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "contact_sheet",
+      "name": "M02_contact_30_40.jpg",
+      "driveId": "1C_lFbDaQSJ1FwxX31HaOiNxqZb_y0Rm-",
+      "link": "https://drive.google.com/file/d/1C_lFbDaQSJ1FwxX31HaOiNxqZb_y0Rm-/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "contact_sheet",
+      "name": "M02_contact_40_50.jpg",
+      "driveId": "1hFc-8KoLxDg30C20xmftaqd_tXEMtx6V",
+      "link": "https://drive.google.com/file/d/1hFc-8KoLxDg30C20xmftaqd_tXEMtx6V/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "contact_sheet",
+      "name": "M02_contact_50_60.jpg",
+      "driveId": "1ZbNwFLn7k96eNjGNj6zFbpreECCL-s1_",
+      "link": "https://drive.google.com/file/d/1ZbNwFLn7k96eNjGNj6zFbpreECCL-s1_/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "crop",
+      "name": "M02_crop_S14_frontline_100pct.jpg",
+      "driveId": "1uvth-6KsbrBb9-l2y4gKhha0dQ8YHlrQ",
+      "link": "https://drive.google.com/file/d/1uvth-6KsbrBb9-l2y4gKhha0dQ8YHlrQ/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "crop",
+      "name": "M02_crop_S17_estimate_100pct.jpg",
+      "driveId": "1VPBsmmew6H6Bga-97Sx6RYE-coeMEiDw",
+      "link": "https://drive.google.com/file/d/1VPBsmmew6H6Bga-97Sx6RYE-coeMEiDw/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "crop",
+      "name": "M02_crop_S19_warmap_100pct.jpg",
+      "driveId": "1tdQq_K-o-7dPZel9vcq5-Dp6ZeFSezXC",
+      "link": "https://drive.google.com/file/d/1tdQq_K-o-7dPZel9vcq5-Dp6ZeFSezXC/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "crop",
+      "name": "M02_crop_S22_pile_100pct.jpg",
+      "driveId": "1k7rs4-nxtIiS0S8asJwyWAQMbl7wccZy",
+      "link": "https://drive.google.com/file/d/1k7rs4-nxtIiS0S8asJwyWAQMbl7wccZy/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "image",
+      "name": "M02_frame_S14_first_f003705.jpg",
+      "driveId": "1YccOA7rI6qw7wKLLwByCs6VGR0FrexuD",
+      "link": "https://drive.google.com/file/d/1YccOA7rI6qw7wKLLwByCs6VGR0FrexuD/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "image",
+      "name": "M02_frame_S17_mid_f005160.jpg",
+      "driveId": "1MqibY0Gk6LN_k9gXWqFLOn_C8AWyroYo",
+      "link": "https://drive.google.com/file/d/1MqibY0Gk6LN_k9gXWqFLOn_C8AWyroYo/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "image",
+      "name": "M02_frame_S22_last_f007199.jpg",
+      "driveId": "1Vu3hk2OgG8F3TaJTPpGYjvWX8O0uEU25",
+      "link": "https://drive.google.com/file/d/1Vu3hk2OgG8F3TaJTPpGYjvWX8O0uEU25/view",
+      "mime": "image/jpeg"
+    }
+  ],
+  "driveBundleSource": {
+    "minute": "M02",
+    "account": "googledrive_els-rain",
+    "folder": "Review (1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ)",
+    "folderId": "1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ",
+    "sourceCommit": "3167ecf57f7336834c6dfb1462f203b6db8d6f9f",
+    "noVideoUploaded": true,
+    "note": "QA bundle as text/JSON/images only. The 4K master stays local (Drive connector caps uploads at 5 MB); the public audio-free review proxy is review/M02_proxy.mp4 on the branch. No Drive video link is claimed.",
+    "files": [
+      {
+        "kind": "qa_report",
+        "name": "QA_M02.md",
+        "driveId": "1dhnvBeoNTLQrb5shDHX1NBjVv5WZo-mb",
+        "link": "https://drive.google.com/file/d/1dhnvBeoNTLQrb5shDHX1NBjVv5WZo-mb/view",
+        "mime": "text/markdown"
+      },
+      {
+        "kind": "qa_json",
+        "name": "M02_qa_automated.json",
+        "driveId": "1ULWO3neC3Hbov6j5Z-XECMKGvbdAQ-Xk",
+        "link": "https://drive.google.com/file/d/1ULWO3neC3Hbov6j5Z-XECMKGvbdAQ-Xk/view",
+        "mime": "application/json"
+      },
+      {
+        "kind": "qa_json",
+        "name": "M02_scene_details.json",
+        "driveId": "1wjjiYcMgWCmhLxemga96GcKaRFSd_81H",
+        "link": "https://drive.google.com/file/d/1wjjiYcMgWCmhLxemga96GcKaRFSd_81H/view",
+        "mime": "application/json"
+      },
+      {
+        "kind": "contact_sheet",
+        "name": "M02_contact_00_10.jpg",
+        "driveId": "1UuQkhDltJKjJv91TtEfIOACKRtQVb5fi",
+        "link": "https://drive.google.com/file/d/1UuQkhDltJKjJv91TtEfIOACKRtQVb5fi/view",
+        "mime": "image/jpeg"
+      },
+      {
+        "kind": "contact_sheet",
+        "name": "M02_contact_10_20.jpg",
+        "driveId": "1tFIEhj69ZoTJJqMiKM-b_ZbJCqqq_GYn",
+        "link": "https://drive.google.com/file/d/1tFIEhj69ZoTJJqMiKM-b_ZbJCqqq_GYn/view",
+        "mime": "image/jpeg"
+      },
+      {
+        "kind": "contact_sheet",
+        "name": "M02_contact_20_30.jpg",
+        "driveId": "1PYHTVlA1ruz-t2wSPbAqqc60KmInFUrq",
+        "link": "https://drive.google.com/file/d/1PYHTVlA1ruz-t2wSPbAqqc60KmInFUrq/view",
+        "mime": "image/jpeg"
+      },
+      {
+        "kind": "contact_sheet",
+        "name": "M02_contact_30_40.jpg",
+        "driveId": "1C_lFbDaQSJ1FwxX31HaOiNxqZb_y0Rm-",
+        "link": "https://drive.google.com/file/d/1C_lFbDaQSJ1FwxX31HaOiNxqZb_y0Rm-/view",
+        "mime": "image/jpeg"
+      },
+      {
+        "kind": "contact_sheet",
+        "name": "M02_contact_40_50.jpg",
+        "driveId": "1hFc-8KoLxDg30C20xmftaqd_tXEMtx6V",
+        "link": "https://drive.google.com/file/d/1hFc-8KoLxDg30C20xmftaqd_tXEMtx6V/view",
+        "mime": "image/jpeg"
+      },
+      {
+        "kind": "contact_sheet",
+        "name": "M02_contact_50_60.jpg",
+        "driveId": "1ZbNwFLn7k96eNjGNj6zFbpreECCL-s1_",
+        "link": "https://drive.google.com/file/d/1ZbNwFLn7k96eNjGNj6zFbpreECCL-s1_/view",
+        "mime": "image/jpeg"
+      },
+      {
+        "kind": "crop",
+        "name": "M02_crop_S14_frontline_100pct.jpg",
+        "driveId": "1uvth-6KsbrBb9-l2y4gKhha0dQ8YHlrQ",
+        "link": "https://drive.google.com/file/d/1uvth-6KsbrBb9-l2y4gKhha0dQ8YHlrQ/view",
+        "mime": "image/jpeg"
+      },
+      {
+        "kind": "crop",
+        "name": "M02_crop_S17_estimate_100pct.jpg",
+        "driveId": "1VPBsmmew6H6Bga-97Sx6RYE-coeMEiDw",
+        "link": "https://drive.google.com/file/d/1VPBsmmew6H6Bga-97Sx6RYE-coeMEiDw/view",
+        "mime": "image/jpeg"
+      },
+      {
+        "kind": "crop",
+        "name": "M02_crop_S19_warmap_100pct.jpg",
+        "driveId": "1tdQq_K-o-7dPZel9vcq5-Dp6ZeFSezXC",
+        "link": "https://drive.google.com/file/d/1tdQq_K-o-7dPZel9vcq5-Dp6ZeFSezXC/view",
+        "mime": "image/jpeg"
+      },
+      {
+        "kind": "crop",
+        "name": "M02_crop_S22_pile_100pct.jpg",
+        "driveId": "1k7rs4-nxtIiS0S8asJwyWAQMbl7wccZy",
+        "link": "https://drive.google.com/file/d/1k7rs4-nxtIiS0S8asJwyWAQMbl7wccZy/view",
+        "mime": "image/jpeg"
+      },
+      {
+        "kind": "image",
+        "name": "M02_frame_S14_first_f003705.jpg",
+        "driveId": "1YccOA7rI6qw7wKLLwByCs6VGR0FrexuD",
+        "link": "https://drive.google.com/file/d/1YccOA7rI6qw7wKLLwByCs6VGR0FrexuD/view",
+        "mime": "image/jpeg"
+      },
+      {
+        "kind": "image",
+        "name": "M02_frame_S17_mid_f005160.jpg",
+        "driveId": "1MqibY0Gk6LN_k9gXWqFLOn_C8AWyroYo",
+        "link": "https://drive.google.com/file/d/1MqibY0Gk6LN_k9gXWqFLOn_C8AWyroYo/view",
+        "mime": "image/jpeg"
+      },
+      {
+        "kind": "image",
+        "name": "M02_frame_S22_last_f007199.jpg",
+        "driveId": "1Vu3hk2OgG8F3TaJTPpGYjvWX8O0uEU25",
+        "link": "https://drive.google.com/file/d/1Vu3hk2OgG8F3TaJTPpGYjvWX8O0uEU25/view",
+        "mime": "image/jpeg"
+      }
+    ]
+  },
+  "qaReport": {
+    "path": "qa/M02/QA_M02.md",
+    "bytes": 6790,
+    "sha256": "9390f38487406b3cc1af38d0c7c7cabd888af982877193f07afc339f0491fd3d"
+  },
+  "evidenceLinks": [],
+  "sceneCounts": [
+    {
+      "shotId": "S13",
+      "pass": true,
+      "fg": 109,
+      "bg": 217
+    },
+    {
+      "shotId": "S14",
+      "pass": true,
+      "fg": 125,
+      "bg": 257
+    },
+    {
+      "shotId": "S15",
+      "pass": true,
+      "fg": 153,
+      "bg": 217
+    },
+    {
+      "shotId": "S16",
+      "pass": true,
+      "fg": 179,
+      "bg": 217
+    },
+    {
+      "shotId": "S17",
+      "pass": true,
+      "fg": 118,
+      "bg": 151
+    },
+    {
+      "shotId": "S18",
+      "pass": true,
+      "fg": 127,
+      "bg": 217
+    },
+    {
+      "shotId": "S19",
+      "pass": true,
+      "fg": 100,
+      "bg": 170
+    },
+    {
+      "shotId": "S20",
+      "pass": true,
+      "fg": 133,
+      "bg": 217
+    },
+    {
+      "shotId": "S21",
+      "pass": true,
+      "fg": 176,
+      "bg": 217
+    },
+    {
+      "shotId": "S22",
+      "pass": true,
+      "fg": 181,
+      "bg": 217
+    }
+  ],
+  "reviewers": {
+    "audio": "UNVERIFIED (automated stream/decode checks only; needs a human listen)",
+    "visual": "agent frame review of rendered master (not human playback)"
+  },
+  "openDefects": [],
+  "verifiedCommit": "3167ecf57f7336834c6dfb1462f203b6db8d6f9f",
+  "verifiedRemote": "https://github.com/aj5649169-svg/Animation/tree/debunker/ant-wars",
+  "verifiedAt": "2026-12-24T22:01:20Z",
+  "qaAutomatedStatus": "AUTOMATED_CHECKS_PASS_REVIEW_PENDING"
+}

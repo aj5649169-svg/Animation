@@ -1,0 +1,11 @@
+{
+  "minute": "M02",
+  "gateFor": "M03",
+  "allowed": true,
+  "reasons": [],
+  "prev": "M01",
+  "status": "PASS",
+  "verifiedCommit": "3167ecf57f7336834c6dfb1462f203b6db8d6f9f",
+  "remoteBranchTip": "3167ecf57f7336834c6dfb1462f203b6db8d6f9f",
+  "checkedAt": "2026-12-24T22:01:38.913Z"
+}
