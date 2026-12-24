@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { spawn, spawnSync } = require('child_process');
-const { M01_SHOTS, FPS, MINUTES } = require('./shots/m01');
+const { shotsForMinute, FPS, MINUTES } = require('./shots/m01');
 const { parseArgs, sha256 } = require('./render');
 
 const ROOT = path.join(__dirname, '..');
@@ -133,7 +133,9 @@ async function main() {
   if (flaggedBlack.length) report.issues.push({ severity: 'high', stage: 'picture', detail: `unexpected black frames: ${flaggedBlack.slice(0, 10).join(',')}` });
   if (frozenRuns.length) report.issues.push({ severity: 'medium', stage: 'picture', detail: `frozen runs >=0.33s: ${JSON.stringify(frozenRuns)}` });
   // abrupt jumps at shot cuts are expected; check jumps that are NOT on shot boundaries
-  const cutFrames = new Set(M01_SHOTS.map((s) => s.start));
+  const shots = shotsForMinute(minute);
+  // motion analysis frames are minute-local (0..expectedFrames-1); shot ranges are absolute
+  const cutFrames = new Set(shots.map((s) => s.start - range.start));
   const unexpectedJumps = jumps.filter((j) => !cutFrames.has(j.frame) && Math.abs(j.frame - Math.round(j.frame)) === 0 && !cutFrames.has(j.frame - 1) && !cutFrames.has(j.frame + 1));
   report.checks.motion.unexpectedJumps = unexpectedJumps;
   if (unexpectedJumps.length > 6) report.issues.push({ severity: 'medium', stage: 'picture', detail: `many abrupt jumps off cuts: ${unexpectedJumps.length}` });
@@ -150,11 +152,12 @@ async function main() {
 
   // 6. shot-boundary frames (first, middle, last) from the rendered file
   const boundaryFrames = [];
-  for (const shot of M01_SHOTS) {
+  for (const shot of shots) {
     for (const [label, f] of [['first', shot.start], ['mid', Math.floor((shot.start + shot.end) / 2)], ['last', shot.end - 1]]) {
       const out = path.join(qaDir, 'frames', `${shot.id}_${label}_f${String(f).padStart(6, '0')}.jpg`);
-      const r = run('ffmpeg', ['-y', '-v', 'error', '-ss', Math.max(0, f / FPS - 0.004).toFixed(4), '-i', file, '-vf', 'scale=960:540', '-frames:v', '1', '-q:v', '3', out]);
-      if (r.status === 0) boundaryFrames.push({ shot: shot.id, label, frame: f, time: +(f / FPS).toFixed(3), file: path.relative(ROOT, out) });
+      const localSec = (f - range.start) / FPS;
+      const r = run('ffmpeg', ['-y', '-v', 'error', '-ss', Math.max(0, localSec - 0.004).toFixed(4), '-i', file, '-vf', 'scale=960:540', '-frames:v', '1', '-q:v', '3', out]);
+      if (r.status === 0 && fs.existsSync(out)) boundaryFrames.push({ shot: shot.id, label, frame: f, time: +localSec.toFixed(3), file: path.relative(ROOT, out) });
     }
   }
   report.boundaryFrames = boundaryFrames;

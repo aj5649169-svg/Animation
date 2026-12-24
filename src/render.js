@@ -10,7 +10,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { spawn, spawnSync } = require('child_process');
 const { createCanvas } = require('@napi-rs/canvas');
-const { Renderer, FPS, MINUTES, M01_SHOTS, shotForFrame } = require('./shots/m01');
+const { Renderer, FPS, MINUTES, shotsForMinute, shotForFrame } = require('./shots/m01');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -135,7 +135,7 @@ function ffprobeVideo(file) {
 
 async function renderMinute(opts) {
   const { minute = 'M01', audio, chunkSeconds = 15, encoder = 'libx264', preset, crf, force = false } = opts;
-  if (minute !== 'M01') throw new Error('only M01 scenes exist at this time');
+  shotsForMinute(minute);
   const range = MINUTES[minute];
   const outDir = path.join(ROOT, 'out', minute);
   fs.mkdirSync(outDir, { recursive: true });

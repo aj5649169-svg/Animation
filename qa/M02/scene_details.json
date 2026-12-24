@@ -1,0 +1,455 @@
+{
+  "minute": "M02",
+  "fps": 60,
+  "shots": [
+    {
+      "shotId": "S13",
+      "startFrame": 3600,
+      "endFrame": 3705,
+      "start": 60,
+      "end": 61.75,
+      "title": "Colony border encounter holds (continues M01 S12): braced hero pair; camera keeps pushing in",
+      "cues": "\"getting aggressive. These are actual defined borders.\"",
+      "details": {
+        "scene": "S11b/S12 encounter",
+        "subscenes": {
+          "countyZoom": {
+            "scene": "S11a-countyzoom",
+            "foreground": {
+              "total": 124,
+              "families": {
+                "border_ticks": 15,
+                "front_line_segments": 34,
+                "clash_markers": 12,
+                "focus_rings": 8,
+                "survey_crosses": 18,
+                "route_lines": 12,
+                "frame_ticks": 24,
+                "compass_rose": 1
+              }
+            },
+            "background": {
+              "total": 392,
+              "families": {
+                "ocean_engraving": 40,
+                "bathymetry": 14,
+                "street_blocks": 120,
+                "relief_hatching": 40,
+                "mountain_glyphs": 35,
+                "river_lines": 6,
+                "forest_glyphs": 28,
+                "desert_stipple": 44,
+                "coastal_stipple": 26,
+                "contour_lines": 14,
+                "city_dots": 16,
+                "graticule_lines": 9
+              }
+            },
+            "notes": [],
+            "pass": true
+          },
+          "encounter": {
+            "scene": "S11b-S12-encounter",
+            "foreground": {
+              "total": 109,
+              "families": {
+                "shale_edges": 34,
+                "crack_grass": 21,
+                "seed_husks": 14,
+                "foreground_blades": 8,
+                "gravel_chips": 16,
+                "root_fibres": 16
+              }
+            },
+            "background": {
+              "total": 217,
+              "families": {
+                "fence_slats": 16,
+                "grass_blades_bg": 56,
+                "hedge_leaves": 30,
+                "slab_seams": 4,
+                "concrete_aggregate": 54,
+                "hairline_cracks": 16,
+                "sediment_contours": 18,
+                "distant_workers": 23
+              }
+            },
+            "notes": [],
+            "pass": true
+          }
+        },
+        "foreground": {
+          "total": 109
+        },
+        "background": {
+          "total": 217
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S14",
+      "startFrame": 3705,
+      "endFrame": 4110,
+      "start": 61.75,
+      "end": 68.5,
+      "title": "Territory block map: camera pulls out from crack; illustrative front line draws across the blocks with mile ticks and scale bar",
+      "cues": "\"You'd find a literal front line that stretches over 30 miles long.\"",
+      "details": {
+        "scene": "S14-territory",
+        "foreground": {
+          "total": 125,
+          "families": {
+            "frame_ticks": 24,
+            "lot_corner_marks": 20,
+            "survey_crosses": 36,
+            "locator_pins": 8,
+            "milestone_ticks": 30,
+            "milestone_labels": 5,
+            "line_arrowhead": 1,
+            "scale_bar": 1
+          }
+        },
+        "background": {
+          "total": 257,
+          "families": {
+            "paper_grain": 1,
+            "map_window": 1,
+            "street_dashes": 57,
+            "city_blocks": 24,
+            "lawn_patches": 24,
+            "roofs": 48,
+            "tree_crowns": 36,
+            "garden_rows": 45,
+            "driveways": 11,
+            "parked_cars": 10
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S15",
+      "startFrame": 4110,
+      "endFrame": 4440,
+      "start": 68.5,
+      "end": 74,
+      "title": "Two columns march in from both sides of the dashed invisible line and brace; \"one side: one army\" / \"the other side: the enemy\"",
+      "cues": "\"On one side of this invisible line is one army, and on the other side is the enemy. And right in the middle is a permanent\"",
+      "details": {
+        "scene": "S15-two-sides",
+        "foreground": {
+          "total": 153,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16,
+            "column_workers": 30,
+            "drifting_motes": 14
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S16",
+      "startFrame": 4440,
+      "endFrame": 4860,
+      "start": 74,
+      "end": 81,
+      "title": "No man's land: strip between dashed fronts; fallen workers accumulate as walkers advance from both sides, topple and stay",
+      "cues": "\"no man's land, where millions of soldiers are sent to die. And they really do die.\"",
+      "details": {
+        "scene": "S16-nomansland",
+        "foreground": {
+          "total": 179,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16,
+            "fallen_workers": 34,
+            "advancing_workers": 12,
+            "rear_rank_workers": 10,
+            "drifting_motes": 14
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S17",
+      "startFrame": 4860,
+      "endFrame": 5460,
+      "start": 81,
+      "end": 91,
+      "title": "Survey transect diagram: sweep beam over quadrats and pegs; estimate counter rolls to ~30,000,000 workers a year (estimate badge)",
+      "cues": "\"Researchers who have studied these specific Californian borders estimate that roughly 30 million casualties occur along this single front line every year.\"",
+      "details": {
+        "scene": "S17-survey",
+        "foreground": {
+          "total": 118,
+          "families": {
+            "survey_crosses": 36,
+            "quadrats": 10,
+            "pegs": 14,
+            "scale_ticks": 16,
+            "estimate_badge": 1,
+            "tally_strokes": 28,
+            "tally_sheet": 1,
+            "registration_marks": 12
+          }
+        },
+        "background": {
+          "total": 151,
+          "families": {
+            "diagram_ground": 1,
+            "panel_frames": 1,
+            "strata_lines": 10,
+            "contour_lines": 18,
+            "zone_band": 1,
+            "gravel_chips": 72,
+            "border_dashes": 48
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S18",
+      "startFrame": 5460,
+      "endFrame": 5580,
+      "start": 91,
+      "end": 93,
+      "title": "Locked wide: foragers approach the border marker, tap antennae and hold; light shifts morning to evening, the line stays put",
+      "cues": "\"But the weirdest part about this specific battleground is that the borders never actually move.\"",
+      "details": {
+        "scene": "S18-unmoved-border",
+        "foreground": {
+          "total": 127,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16,
+            "foragers": 6,
+            "drifting_motes": 12
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S19",
+      "startFrame": 5580,
+      "endFrame": 6138,
+      "start": 93,
+      "end": 102.3,
+      "title": "Generic war map: amber push arrow advances the jagged front; territory tiles flip to amber; \"in most wars: the line moves\", \"and takes territory\"",
+      "cues": "\"Usually in a war, one side eventually gains the upper hand, pushes the line forward, and takes territory. But here,\"",
+      "details": {
+        "scene": "S19-warmap",
+        "foreground": {
+          "total": 100,
+          "families": {
+            "survey_crosses": 30,
+            "corner_brackets": 12,
+            "objective_flags": 6,
+            "border_posts": 24,
+            "road_markers": 16,
+            "parcel_stakes": 12
+          }
+        },
+        "background": {
+          "total": 170,
+          "families": {
+            "paper_grain": 1,
+            "map_window": 1,
+            "contour_lines": 24,
+            "grid_ticks": 20,
+            "tree_symbols": 16,
+            "territory_tiles": 32,
+            "field_hatch": 64,
+            "road_dashes": 12
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S20",
+      "startFrame": 6138,
+      "endFrame": 6330,
+      "start": 102.3,
+      "end": 105.5,
+      "title": "\"but here,\": two arrows drive in from both sides and clash at the border in pulses; workers brace; the line does not give",
+      "cues": "\"But here, the combat is so evenly matched\"",
+      "details": {
+        "scene": "S20-collide",
+        "foreground": {
+          "total": 133,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16,
+            "braced_workers": 12,
+            "drifting_motes": 12
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S21",
+      "startFrame": 6330,
+      "endFrame": 6828,
+      "start": 105.5,
+      "end": 113.8,
+      "title": "Endless reinforcements arrive in a steady stream from both sides and brace on the same line; year ticks fill a timeline; \"permanent stalemate\"",
+      "cues": "\"and the reinforcements are so endless, that the front line has remained in the exact same place for years. It's a permanent stalemate.\"",
+      "details": {
+        "scene": "S21-stalemate",
+        "foreground": {
+          "total": 176,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16,
+            "reinforcement_workers": 48,
+            "drifting_motes": 14,
+            "timeline_ticks": 5
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S22",
+      "startFrame": 6828,
+      "endFrame": 7200,
+      "start": 113.8,
+      "end": 120,
+      "title": "Meat grinder: old pile plus fresh waves walk in and fall at the line; light shifts yesterday to today; \"the line has not moved\"",
+      "cues": "\"Millions of bodies are thrown into the meat grinder daily, just to keep the border exactly where it was yesterday.\"",
+      "details": {
+        "scene": "S22-meatgrinder",
+        "foreground": {
+          "total": 181,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16,
+            "fallen_workers": 32,
+            "advancing_workers": 20,
+            "holding_workers": 6,
+            "drifting_motes": 14
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    }
+  ]
+}
