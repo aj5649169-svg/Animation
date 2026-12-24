@@ -1,6 +1,6 @@
 # ANT WARS production status
 
-Last updated: 2026-12-24T22:52Z (session deadline ≈ 23:05–23:10Z).
+Last updated: 2026-12-24T23:19Z (session deadline ≈ 23:05–23:10Z).
 
 ## Bottom line
 
@@ -9,7 +9,8 @@ Last updated: 2026-12-24T22:52Z (session deadline ≈ 23:05–23:10Z).
 | **M01** | [0, 3600) = 00:00–01:00 | **PASS** (new gate rule) | Master `out/M01/M01.mp4` sha256 `577516ac139740c1007e461fd5c65f9577814fc01c136f0e38d07037888b6c89`, 105,901,366 B, 3600 frames (not re-rendered). Proxy `review/M01_proxy.mp4` (1280×720, 60 fps, no audio, 3,715,551 B, sha256 `11feede98c87e31186d9c51c1db728aebef2e48a4c3856ac5f2b95148be31f1d`). Checkpoint commit `113492c` (evidence commit A `86be7f3`). |
 | **M02** | [3600, 7200) = 01:00–02:00 | **PASS** (new gate rule) | Master `out/M02/M02.mp4` sha256 `bb11d0476becb68b11909e150eb02fd8fdcd1473066971a6aa5d51dc482c38f4`, 130,143,799 B, 3600 frames, 60.000 s. Proxy `review/M02_proxy.mp4` (1280×720, 60/1, 0 audio streams, 3,731,978 B, sha256 `219d56b83f499ffa3690b469c77273be3aa7519a4804d40a49ebb622fa5d69ce`). Evidence commit A `3167ecf`; checkpoint + bundle in the following commit B. |
 | **M03** | [7200, 10800) = 02:00–03:00 | **PASS** (new gate rule) | Master `out/M03/M03.mp4` sha256 `0d61509aa125e341d95f6a30ec5efedb6e4ec5ff78fd2958888a28a4f29c7b68`, 76,488,111 B, 3600 frames, 60.000 s. Proxy `review/M03_proxy.mp4` (1280×720, 60/1, 0 audio streams, sha256/bytes in `review/M03_proxy.json`). Evidence commit A; checkpoint + bundle in the following commit B. |
-| M04–M16 | 10800–56,772 | **LOCKED** | Gate refuses each minute until the previous one is PASS. |
+| **M04** | [10800, 14400) = 03:00–04:00 | **PASS** (new gate rule) | Master `out/M04/M04.mp4` sha256 `be9b267852f59d72fa6673eb2d6f647f448bf459428f0ee3fd5c085f146dd005`, 85,563,215 B, 3600 frames, 60.000 s. Proxy `review/M04_proxy.mp4` (1280×720, 60/1, 0 audio streams; hash in `review/M04_proxy.json`). Checkpoint commit below. |
+| M05–M16 | 14400–56,772 | **LOCKED** | Gate refuses each minute until the previous one is PASS. |
 
 ## Gate rule change (owner instruction, 2026-12-24 21:03Z)
 
@@ -66,32 +67,20 @@ year timeline + permanent stalemate, S22 113.80–120.00 meat grinder, yesterday
 
 ## M03 (PASS)
 
-Shots [7200, 10800): S23 7200–7380 ordinary worker, S24 7380–7680 tussle over a dead caterpillar,
-S25 7680–8040 mounds + struck-through measuring tape, S26 8040–8220 species card (Argentine ant /
-Linepithema humile), S27 8220–8520 illustrative South America + Paraná basin, S28 8520–8760 storm
-and rising river, S29 8760–9120 flood fills the nest chambers, S30 9120–9360 FOR SALE sign in high
-water, S31 9360–9540 "to survive / they had to adapt", S32 9540–9900 normal ants kill a neighbour,
-S33 9900–10260 Argentine workers meet + rain + spill + floating cluster, S34 10260–10800 raft
-merges + queens (continues into M04).
+Master `out/M03/M03.mp4` sha256 `0d61509a…c7b68`, 76,488,111 B, 3600 frames; proxy `review/M03_proxy.mp4` 3,761,129 B sha256 `aee410f9…c8b5`; evidence commit `4679328`; checkpoint `41cd448`; QA `qa/M03/QA_M03.md`; 16-entry Drive bundle; defects M3-D1…D7 fixed (see QA_M03.md); gate demo `qa/M03/gate_allow_demo.txt` → M04 allowed.
 
-- Detail counts: S23 115/122, S24 126/122, S25 148/122, S26 124/101, S27 103/120, S28 110/155,
-  S29 134/155, S30 108/155, S31 144/101, S32 121/122, S33 118/155, S34 224/119.
-- Render: first full render 22:18:51–22:29:01 (chunks 124/132/129/103 s, 7.3/6.8/7.0/8.4 fps) had
-  stilt legs in S26/S31; fixed `src/rig/ant.js` ground line (`(G−crouch−bob)/scale`) and re-rendered
-  all four chunks 22:20–22:29. Real-master QA then found a 0.78 s frozen window in S33 (167.00–167.77);
-  S33 motion boosted (cloud shadows 0.32 alpha at 195 px/s, rain 166.8–168.0, fidget 6 px) and only
-  chunk 4 re-rendered + re-muxed at 22:37:43 using verified chunk reuse (chunks 1–3 unchanged).
-- QA of final master: `AUTOMATED_CHECKS_PASS_REVIEW_PENDING`, issues [], frozenRuns [],
-  unexpectedJumps [], 0 black frames, 0 PTS drift, decode exit 0, 30+6 boundary frames, 6 contact
-  sheets, 4 native 4K crops (S26, S28, S30, S34), `QA_M03.md`.
-- Defects found/fixed: flood physics (`landFlood`), S30 dry hump + sign, S33 bank placement + S27
-  compass/polygon (preview); 7 model-probe frozen runs (linear cameras + S25 dust + S27 clouds/ring,
-  S31 rain/sweep, S32 advance+dust, S33 clouds); stilt legs in S26/S31 (`ant.js`); S33 real-master
-  frozen window (M3-D7).
-- Drive QA bundle `qa/M03/drive_bundle.json`: 16 real entries (QA report, 2 JSON, 6 sheets, 4 crops,
-  3 boundary frames). No video uploaded.
-- Checkpoint `qa/M03/checkpoint.json` PASS, verifiedCommit 46793289c759096e18da989010bacf2ccdfbc4c9, videoLink null, openDefects 0.
-  Gate demo `qa/M03/gate_allow_demo.txt` → M04 allowed.
+## M04 (PASS)
+
+Shots [10800, 14400): S35 10800–11060 raft continuation (S34 builder at absolute time) + chip "turned off their aggression towards their own kind"; S36 11060–11400 illustrative basin flood + raft (SA chart); S37 11400–11744 late-1800s sailing trade route chart; S38 11744–12060 cargo hold with SUGAR/COFFEE/PRODUCE crates + 8 workers; S39 12060–12348 open crate with 30 stowaways, then sealed; S40 12348–12660 four destinations flagged (California, Europe, Japan, South Africa); S41 12660–12960 dry sunny garden, one worker; S42 12960–13260 food pile, 3 native ants vs 2 Argentine workers; S43 13260–13620 two workers meet without fighting; S44 13620–13920 12 nests / 24 trails / 30 workers in one supercolony boundary; S45 13920–14160 queen chamber (8 queens, 6 nurses, 50 eggs, 18 larvae); S46 14160–14400 46-worker swarm marching right (hands to M05).
+
+- Detail counts: S35 225/119, S36 170/120, S37 103/129, S38 109/156, S39 108/156, S40 105/129, S41 137/122, S42 145/122, S43 106/122, S44 184/122, S45 103/111, S46 163/122.
+- New sources: `src/art/m04art.js` (buildTradeMap, buildHold), `src/scenes/m04_scenes.js` (S35–S46), `m03_scenes` exports helpers, registry M04 in `src/shots/m01.js`.
+- Preview fixes: S38 stencil labels blank on layer → drawn live via drawText; S40 California chip overlapped plate → moved; S38 workers clumped → spread. Details fixes: added real drawn families to S37/S38/S39/S40/S45 to clear 100/100.
+- Motion: model probe frozen runs []; every camera linear over its full shot.
+- First native render 23:03:26 found a 0.42 s frozen window in S42 (220.28–220.68 s); added drifting cloud shadows to S42, re-rendered only chunk 3 (12600–13500) with verified reuse of chunks 1, 2 and 4, re-muxed 23:12:22.
+- QA of final master: `AUTOMATED_CHECKS_PASS_REVIEW_PENDING`, issues [], frozenRuns [], 0 black frames, PTS monotonic, 36 boundary frames (see `qa/M04/qa_automated.json`, `qa/M04/QA_M04.md`).
+- Drive QA bundle `qa/M04/drive_bundle.json`: 16 real entries. No video uploaded.
+- Checkpoint `qa/M04/checkpoint.json` PASS, verifiedCommit bb37b82674cd49986f4fea265671dd602479a892, videoLink null, openDefects 0. Gate demo `qa/M04/gate_allow_demo.txt` → M05 allowed.
 
 ## What exists
 
@@ -138,8 +127,9 @@ merges + queens (continues into M04).
 - 46793289c759096e18da989010bacf2ccdfbc4c9 — M03 sources fix (`src/rig/ant.js`, `src/scenes/m03_scenes.js`), `qa/M03/*` (QA JSON,
   scene details, 6 sheets, 36 frames, 4 crops, `QA_M03.md`), `review/M03_proxy.mp4/.json`,
   `docs/shots.csv` S23–S34, `qa/M02/STATUS.txt`.
-- Next commit (this one) — `qa/M03/checkpoint.json` PASS, `qa/M03/drive_bundle.json`,
-  `qa/M03/gate_allow_demo.txt`, `STATUS.md`.
+- `41cd448` — M03 checkpoint PASS, `qa/M03/drive_bundle.json`, `qa/M03/gate_allow_demo.txt`, `STATUS.md`.
+- bb37b82674cd49986f4fea265671dd602479a892 — M04 sources (`src/art/m04art.js`, `src/scenes/m04_scenes.js`, `src/shots/m01.js`, `src/scenes/m03_scenes.js` helper exports), `qa/M04/*` (QA JSON, scene details, 6 sheets, 36 frames, 4 crops, `QA_M04.md`), `review/M04_proxy.mp4/.json`, `docs/shots.csv` S35–S46.
+- Next commit (this one) — `qa/M04/checkpoint.json` PASS, `qa/M04/drive_bundle.json`, `qa/M04/gate_allow_demo.txt`, `STATUS.md`.
 - PR link (not opened): https://github.com/aj5649169-svg/Animation/pull/new/debunker/ant-wars
 
 ## Unverified / limitations
