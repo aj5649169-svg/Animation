@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ant-wars-checkpoint.schema.json",
+  "title": "DEBUNKER / ANT WARS minute checkpoint manifest",
+  "description": "One manifest per minute (M01..M16). Status must be PASS before the gate unlocks the next minute. Status BLOCKED is used when private Drive upload cannot be completed; local + GitHub evidence is still recorded.",
+  "type": "object",
+  "required": ["minute", "status", "frames", "inputHashes", "outputHash", "verifiedCommit", "openDefects"],
+  "properties": {
+    "minute": { "type": "string", "pattern": "^M(0[1-9]|1[0-6])$" },
+    "status": { "type": "string", "enum": ["PASS", "FAIL", "BLOCKED"] },
+    "frames": {
+      "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0 },
+      "description": "Half-open [start, end) frame range on the 60 fps timeline."
+    },
+    "inputHashes": {
+      "type": "object",
+      "description": "Map of input name -> sha256 of the exact bytes used for this minute.",
+      "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+    },
+    "outputHash": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "outputBytes": { "type": "integer" },
+    "videoLink": { "type": ["string", "null"] },
+    "evidenceLinks": { "type": "array", "items": { "type": "string" } },
+    "sceneCounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["shotId", "pass", "fg", "bg"],
+        "properties": {
+          "shotId": { "type": "string" },
+          "pass": { "type": "boolean" },
+          "fg": { "type": "integer" },
+          "bg": { "type": "integer" }
+        }
+      }
+    },
+    "reviewers": {
+      "type": "object",
+      "properties": {
+        "audio": { "type": "string", "description": "Human reviewer name, or UNVERIFIED." },
+        "visual": { "type": "string" }
+      }
+    },
+    "openDefects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "severity", "detail"],
+        "properties": {
+          "id": { "type": "string" },
+          "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+          "frames": { "type": "array", "items": { "type": "integer" } },
+          "cause": { "type": "string" },
+          "correction": { "type": "string" },
+          "retest": { "type": "string" },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "verifiedCommit": { "type": ["string", "null"], "description": "Full SHA of the pushed commit verified on origin." },
+    "verifiedRemote": { "type": "string" },
+    "verifiedAt": { "type": "string" }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "debunker-ant-wars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Procedural vector renderer for DEBUNKER / ANT WARS (native 3840x2160 at 60 fps).",
+  "type": "commonjs",
+  "scripts": {
+    "preview": "node src/preview.js",
+    "render": "node src/render.js",
+    "qa": "node src/qa.js",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.80"
+  }
+}

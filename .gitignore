@@ -1,0 +1,25 @@
+# private inputs and media never belong in this public repository
+private/
+work/
+node_modules/
+.venv/
+*.mp3
+*.wav
+*.mp4
+*.mkv
+*.mov
+*.png
+*.jpg
+*.jpeg
+*.webp
+out/
+renders/
+chunks/
+__pycache__/
+*.pyc
+.DS_Store
+
+# QA evidence sheets/frames are tracked (everything else image-like stays ignored)
+!qa/**/*.jpg
+!qa/**/*.jpeg
+!qa/**/*.png

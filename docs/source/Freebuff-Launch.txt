@@ -1,0 +1,8 @@
+DEBUNKER / ANT WARS — EXECUTE IN CODE MODE
+
+Open https://drive.google.com/drive/folders/1qb6D2rlI2JsQdYnmQeqK3C6xDDD6K_cW
+Read RULES.txt first, then the complete 00 - START HERE - Freebuff-Ant-Wars.txt. Apply RULES.txt to conflicts, especially the schedule, art references and sequential approval. Read both before coding. Record both file IDs, lengths and the gate you must pass. Read the source audio. Do not fetch the original video.
+
+Use GitHub for real work at https://github.com/aj5649169-svg/Animation. Establish the branch, commit the rules, reproducible renderer, tests and status, push and verify remotely. Use every relevant integration according to its actual capabilities. Test Kaggle acceleration and storage before relying on it. No laptop is available. Work autonomously with a five-hour active budget and existing free quotas.
+
+Build minute 01 now. Finish the native 4K60 render, inspect every shot and listen to the entire minute. Repair failures, rerender, retest, upload evidence and verify the GitHub checkpoint before advancing. Continue automatically one minute at a time through the 46.2-second tail. No waiting for my approval between passing minutes. If a gate cannot pass, preserve work and report the exact blocker. Never skip ahead to meet the time limit. Leave a precise resume command. Do not stop at a plan.

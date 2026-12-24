@@ -1,0 +1,13 @@
+# Pinned Python dependencies for the private tooling only (transcription, analysis).
+# The renderer itself is Node.js; see package.json + package-lock.json for the JS pins.
+# Python 3.11 venv at .venv (not committed). System ffmpeg/ffprobe: 7.0.2-static.
+faster-whisper==1.2.1
+ctranslate2==4.9.4
+tokenizers==0.23.3
+huggingface_hub==2.8.0
+onnxruntime==1.32.0
+av==19.1.0
+numpy==2.5.5
+pillow==13.0.0
+# Optional experiments that were NOT used for the final renderer:
+skia-python==144.1   # failed here: libEGL.so.1 missing

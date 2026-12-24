@@ -1,0 +1,1 @@
+Locked: M06 has no QA record yet. The gate (src/gate.js) refuses work on this minute until the previous minute has a PASS checkpoint, current input hashes, a verified remote commit and no open defects.
