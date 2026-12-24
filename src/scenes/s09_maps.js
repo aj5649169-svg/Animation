@@ -132,8 +132,8 @@ function buildS10() {
   function drawCorridor(ctx, t, startT, speed = 1) {
     // animated combat-zone overlay along the urban corridor(s), in the county map's coordinates
     const P = county.P;
-    const p1 = clamp((t - startT) / (1.4 * speed), 0, 1);
-    const p2 = clamp((t - startT - 0.55 * speed) / (1.5 * speed), 0, 1);
+    const p1 = clamp((t - startT) / (1.7 * speed), 0, 1);
+    const p2 = clamp((t - startT - 0.55 * speed) / (1.7 * speed), 0, 1);
     const drawLine = (pts, prog, phase) => {
       if (prog <= 0.01) return;
       ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -171,14 +171,21 @@ function buildS10() {
     };
     drawLine(county.corridor, p1, 0);
     drawLine(county.corridor2, p2, 1.3);
-    // focus rings around the two busiest hubs
-    const rings = [[county.corridor[3], 0.3], [county.corridor[5], 1.1], [county.corridor2[2], 2.0]];
-    rings.forEach(([pt, ph], i) => {
-      if (p1 <= 0.35 && i < 2) return;
-      if (p2 <= 0.3 && i === 2) return;
-      const r = 26 + 12 * Math.sin(TAU * 0.8 * t + ph);
-      ctx.strokeStyle = rgba(PAL.overlayCyan, 0.55 + 0.3 * Math.sin(TAU * 0.8 * t + ph)); ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(pt[0], pt[1], r, 0, TAU); ctx.stroke();
+    // pulsing hotspot ripples along the corridor hubs: continuous local motion for the whole plate
+    // (replaces the static hold that existed before the corridor draw-on started)
+    const hubs = [county.corridor[1], county.corridor[3], county.corridor[4], county.corridor[5], county.corridor2[2]];
+    const pulseIn = smoothstep(startT, startT + 0.06, t);
+    hubs.forEach((pt, i) => {
+      for (let j = 0; j < 3; j++) {
+        const cyc = 0.5;
+        const age = ((((t - startT + i * 0.09 + j * 0.1667) % cyc) + cyc) % cyc) / cyc;
+        const a = Math.max(0, 1 - age) * 0.78 * pulseIn;
+        if (a <= 0.01) continue;
+        ctx.strokeStyle = rgba(PAL.overlayCyan, a); ctx.lineWidth = 12;
+        ctx.beginPath(); ctx.arc(pt[0], pt[1], 12 + 122 * age, 0, TAU); ctx.stroke();
+      }
+      ctx.fillStyle = rgba(PAL.overlayAmber, 0.9 * pulseIn);
+      ctx.beginPath(); ctx.arc(pt[0], pt[1], 9, 0, TAU); ctx.fill();
     });
   }
 
@@ -190,7 +197,7 @@ function buildS10() {
     ctx.translate(960, 540); ctx.scale(z, z); ctx.translate(-cx, -cy);
     ctx.drawImage(county.layer, 0, 0, W, H);
     // combat zone overlay draws 49.75-51.25, timed to "massive combat zones"
-    drawCorridor(ctx, t, 49.55, 1);
+    drawCorridor(ctx, t, 48.12, 1);
     // label "combat zones"
     const la = smoothstep(50.35, 50.75, t) * (1 - smoothstep(51.85, 52.25, t));
     if (la > 0.01) {

@@ -1,0 +1,108 @@
+{
+  "minute": "M01",
+  "status": "BLOCKED",
+  "frames": [
+    0,
+    3600
+  ],
+  "inputHashes": {
+    "narration.mp3": "ec2bdcd0fb0edd76326888655119a6529b9097359e257b16212fc261b19741fa",
+    "visual_direction.png": "66197a47d872c95245e06b3cbb6975fa0edaad583bd3c4e7ba0e735faf953f78",
+    "RULES.txt": "b579839daf17515d870f26fd53496f6f5238d49744f483009b2f5783e4aacb84",
+    "00-START-HERE.txt": "2de42d140a396a378d392c9461e78d0cae6d66d47045511638e2650ef1870035",
+    "Freebuff-Launch.txt": "779f42cbf18032d051e1b90440fdde8fc4aced652ae43f324907e5706dd23f90"
+  },
+  "outputHash": "577516ac139740c1007e461fd5c65f9577814fc01c136f0e38d07037888b6c89",
+  "outputBytes": 105901366,
+  "outputFile": "out/M01/M01.mp4",
+  "videoLink": null,
+  "evidenceLinks": [
+    "https://github.com/aj5649169-svg/Animation/blob/debunker/ant-wars/qa/M01/QA_M01.md",
+    "https://github.com/aj5649169-svg/Animation/tree/debunker/ant-wars/qa/M01",
+    "https://www.kaggle.com/code/anujjaiswal654555/ant-wars-renderer-cpu-vs-nvenc-bench"
+  ],
+  "sceneCounts": [
+    {
+      "shotId": "S01",
+      "pass": true,
+      "fg": 150,
+      "bg": 187
+    },
+    {
+      "shotId": "S02",
+      "pass": true,
+      "fg": 265,
+      "bg": 327
+    },
+    {
+      "shotId": "S03",
+      "pass": true,
+      "fg": 273,
+      "bg": 421
+    },
+    {
+      "shotId": "S04",
+      "pass": true,
+      "fg": 109,
+      "bg": 217
+    },
+    {
+      "shotId": "S05",
+      "pass": true,
+      "fg": 109,
+      "bg": 217
+    },
+    {
+      "shotId": "S06",
+      "pass": true,
+      "fg": 109,
+      "bg": 217
+    },
+    {
+      "shotId": "S07",
+      "pass": true,
+      "fg": 109,
+      "bg": 217
+    },
+    {
+      "shotId": "S08",
+      "pass": true,
+      "fg": 150,
+      "bg": 392
+    },
+    {
+      "shotId": "S09",
+      "pass": true,
+      "fg": 129,
+      "bg": 332
+    },
+    {
+      "shotId": "S10",
+      "pass": true,
+      "fg": 124,
+      "bg": 206
+    },
+    {
+      "shotId": "S11",
+      "pass": true,
+      "fg": 109,
+      "bg": 217
+    },
+    {
+      "shotId": "S12",
+      "pass": true,
+      "fg": 109,
+      "bg": 217
+    }
+  ],
+  "reviewers": {
+    "audio": "UNVERIFIED (automated stream/decode/drift checks only; needs a human listen)",
+    "visual": "agent frame review (contact sheets, boundary frames, 4K crops, previews; not human playback)"
+  },
+  "openDefects": [],
+  "verifiedCommit": "6891312bc97a251d0bbbcfb200deb4f1d5d5ac3e",
+  "verifiedRemote": "https://github.com/aj5649169-svg/Animation/tree/debunker/ant-wars",
+  "verifiedAt": "2026-12-24T20:57:26Z",
+  "qaAutomatedStatus": "AUTOMATED_CHECKS_PASS_REVIEW_PENDING",
+  "blockingIssue": "Private Drive upload of the review MP4 is blocked: GOOGLEDRIVE_UPLOAD_FILE and GOOGLEDRIVE_RESUMABLE_UPLOAD require a platform-staged file_to_upload.s3key (HTTP 403 file key does not belong to this project); GOOGLEDRIVE_UPLOAD_FROM_URL only accepts public HTTPS URLs, and the MP4 carries private narration audio that must not be published. Master exists locally at out/M01/M01.mp4 (sha256 577516ac139740c1007e461fd5c65f9577814fc01c136f0e38d07037888b6c89, 105901366 bytes); all source, QA and evidence are on GitHub branch debunker/ant-wars. Human audio listening also still UNVERIFIED."
+}

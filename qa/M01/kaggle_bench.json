@@ -1,0 +1,158 @@
+{
+  "status": "ok",
+  "steps": [
+    {
+      "cmd": "nvidia-smi; nvidia-smi --query-gpu=name,driver_version,memory.total,utilization.gpu,utilization.encoder --format=csv",
+      "code": 0,
+      "seconds": 0.44,
+      "stdout": "Thu Dec 24 20:23:59 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n| N/A   34C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n| N/A   42C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\nname, driver_version, memory.total [MiB], utilization.gpu [%], utilization.encoder [%]\nTesla T4, 580.178.04, 15360 MiB, 0 %, 0 %\nTesla T4, 580.178.04, 15360 MiB, 0 %, 0 %\n",
+      "stderr": "",
+      "step": "nvidia-smi"
+    },
+    {
+      "cmd": "nproc; free -g | head -2; df -h /kaggle/working | tail -1; ffmpeg -hide_banner -encoders 2>/dev/null | grep -E 'nvenc|libx264'",
+      "code": 0,
+      "seconds": 0.66,
+      "stdout": "4\n               total        used        free      shared  buff/cache   available\nMem:              31           1          25           0           4          30\n/dev/loop2       20G  112K   20G   1% /kaggle/working\n V....D av1_nvenc            NVIDIA NVENC av1 encoder (codec av1)\n V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)\n V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)\n V....D h264_nvenc           NVIDIA NVENC H.264 encoder (codec h264)\n V....D hevc_nvenc           NVIDIA NVENC hevc encoder (codec hevc)\n",
+      "stderr": "",
+      "step": "lscpu"
+    },
+    {
+      "cmd": "git clone --branch debunker/ant-wars --depth 1 https://github.com/aj5649169-svg/Animation.git /kaggle/working/Animation",
+      "code": 0,
+      "seconds": 0.89,
+      "stdout": "",
+      "stderr": "Cloning into '/kaggle/working/Animation'...\n",
+      "step": "clone"
+    },
+    {
+      "cmd": "git rev-parse HEAD",
+      "code": 0,
+      "seconds": 0.0,
+      "stdout": "6891312bc97a251d0bbbcfb200deb4f1d5d5ac3e\n",
+      "stderr": "",
+      "step": "commit"
+    },
+    {
+      "cmd": "node -v; npm -v",
+      "code": 0,
+      "seconds": 0.61,
+      "stdout": "v22.23.4\n10.8.2\n",
+      "stderr": "",
+      "step": "node-version"
+    },
+    {
+      "cmd": "npm ci --no-audit --no-fund",
+      "code": 0,
+      "seconds": 1.55,
+      "stdout": "\nadded 2 packages in 1s\n",
+      "stderr": "npm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+      "step": "npm-ci"
+    },
+    {
+      "cmd": "node src/render.js range --minute M01 --start 0 --end 180 --out /kaggle/working/bench_cpu_180.mp4 --preset veryfast --crf 17",
+      "code": 0,
+      "seconds": 24.02,
+      "stdout": "frame 60/180 7.32 fps rss 175MB\nframe 120/180 7.66 fps rss 176MB\nframe 180/180 7.80 fps rss 176MB\n{\n  \"outFile\": \"/kaggle/working/bench_cpu_180.mp4\",\n  \"frames\": 180,\n  \"sourceRange\": [\n    0,\n    180\n  ],\n  \"frameStep\": 1,\n  \"width\": 3840,\n  \"height\": 2160,\n  \"fps\": 60,\n  \"encoder\": \"libx264(veryfast, crf 17)\",\n  \"elapsedSeconds\": 23.64,\n  \"fpsSustained\": 7.614,\n  \"drawMsPerFrame\": 108.93,\n  \"writeMsPerFrame\": 19.24,\n  \"peakRssMB\": 176,\n  \"buildCount\": 1,\n  \"sha256\": \"e402d329848eb5af0849511ef467c615eadf02979d4f900e607f87d72fc4f1c7\",\n  \"bytes\": 3878382\n}\n",
+      "stderr": "",
+      "step": "bench-cpu"
+    },
+    {
+      "cmd": "node src/render.js range --minute M01 --start 0 --end 180 --out /kaggle/working/bench_nvenc_180.mp4 --encoder h264_nvenc --preset p5 --crf 20",
+      "code": 0,
+      "seconds": 22.9,
+      "stdout": "frame 60/180 7.24 fps rss 178MB\nframe 120/180 7.85 fps rss 178MB\nframe 180/180 8.11 fps rss 178MB\n{\n  \"outFile\": \"/kaggle/working/bench_nvenc_180.mp4\",\n  \"frames\": 180,\n  \"sourceRange\": [\n    0,\n    180\n  ],\n  \"frameStep\": 1,\n  \"width\": 3840,\n  \"height\": 2160,\n  \"fps\": 60,\n  \"encoder\": \"h264_nvenc(p5)\",\n  \"elapsedSeconds\": 22.66,\n  \"fpsSustained\": 7.942,\n  \"drawMsPerFrame\": 99.99,\n  \"writeMsPerFrame\": 23.33,\n  \"peakRssMB\": 178,\n  \"buildCount\": 1,\n  \"sha256\": \"3cd07cbfb5c65e9d2db32c99991c367abb8981ccb6024ad85e0e2e24ec602e0f\",\n  \"bytes\": 9832508\n}\n",
+      "stderr": "",
+      "step": "bench-nvenc"
+    },
+    {
+      "cmd": "ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,profile,level,width,height,pix_fmt,r_frame_rate,nb_frames -of json /kaggle/working/bench_cpu_180.mp4",
+      "code": 0,
+      "seconds": 0.25,
+      "stdout": "{\n    \"programs\": [\n\n    ],\n    \"streams\": [\n        {\n            \"codec_name\": \"h264\",\n            \"profile\": \"High\",\n            \"width\": 3840,\n            \"height\": 2160,\n            \"pix_fmt\": \"yuv420p\",\n            \"level\": 52,\n            \"r_frame_rate\": \"60/1\",\n            \"nb_frames\": \"180\"\n        }\n    ]\n}\n",
+      "stderr": "",
+      "step": "cpuProbe"
+    },
+    {
+      "cmd": "ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,profile,level,width,height,pix_fmt,r_frame_rate,nb_frames -of json /kaggle/working/bench_nvenc_180.mp4",
+      "code": 0,
+      "seconds": 0.22,
+      "stdout": "{\n    \"programs\": [\n\n    ],\n    \"streams\": [\n        {\n            \"codec_name\": \"h264\",\n            \"profile\": \"High\",\n            \"width\": 3840,\n            \"height\": 2160,\n            \"pix_fmt\": \"yuv420p\",\n            \"level\": 52,\n            \"r_frame_rate\": \"60/1\",\n            \"nb_frames\": \"180\"\n        }\n    ]\n}\n",
+      "stderr": "",
+      "step": "gpuProbe"
+    }
+  ],
+  "startedAt": "2026-12-24T20:23:59Z",
+  "gpuListing": "Thu Dec 24 20:23:59 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n| N/A   34C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n| N/A   42C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\nname, driver_version, memory.total [MiB], utilization.gpu [%], utilization.encoder [%]\nTesla T4, 580.178.04, 15360 MiB, 0 %, 0 %\nTesla T4, 580.178.04, 15360 MiB, 0 %, 0 %\n",
+  "env": "4\n               total        used        free      shared  buff/cache   available\nMem:              31           1          25           0           4          30\n/dev/loop2       20G  112K   20G   1% /kaggle/working\n V....D av1_nvenc            NVIDIA NVENC av1 encoder (codec av1)\n V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)\n V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)\n V....D h264_nvenc           NVIDIA NVENC H.264 encoder (codec h264)\n V....D hevc_nvenc           NVIDIA NVENC hevc encoder (codec hevc)\n",
+  "repoCommit": "6891312bc97a251d0bbbcfb200deb4f1d5d5ac3e",
+  "node": "v22.23.4\n10.8.2",
+  "cpu": {
+    "outFile": "/kaggle/working/bench_cpu_180.mp4",
+    "frames": 180,
+    "sourceRange": [
+      0,
+      180
+    ],
+    "frameStep": 1,
+    "width": 3840,
+    "height": 2160,
+    "fps": 60,
+    "encoder": "libx264(veryfast, crf 17)",
+    "elapsedSeconds": 23.64,
+    "fpsSustained": 7.614,
+    "drawMsPerFrame": 108.93,
+    "writeMsPerFrame": 19.24,
+    "peakRssMB": 176,
+    "buildCount": 1,
+    "sha256": "e402d329848eb5af0849511ef467c615eadf02979d4f900e607f87d72fc4f1c7",
+    "bytes": 3878382
+  },
+  "cpuSteps": {
+    "cmd": "node src/render.js range --minute M01 --start 0 --end 180 --out /kaggle/working/bench_cpu_180.mp4 --preset veryfast --crf 17",
+    "code": 0,
+    "seconds": 24.02,
+    "stdout": "frame 60/180 7.32 fps rss 175MB\nframe 120/180 7.66 fps rss 176MB\nframe 180/180 7.80 fps rss 176MB\n{\n  \"outFile\": \"/kaggle/working/bench_cpu_180.mp4\",\n  \"frames\": 180,\n  \"sourceRange\": [\n    0,\n    180\n  ],\n  \"frameStep\": 1,\n  \"width\": 3840,\n  \"height\": 2160,\n  \"fps\": 60,\n  \"encoder\": \"libx264(veryfast, crf 17)\",\n  \"elapsedSeconds\": 23.64,\n  \"fpsSustained\": 7.614,\n  \"drawMsPerFrame\": 108.93,\n  \"writeMsPerFrame\": 19.24,\n  \"peakRssMB\": 176,\n  \"buildCount\": 1,\n  \"sha256\": \"e402d329848eb5af0849511ef467c615eadf02979d4f900e607f87d72fc4f1c7\",\n  \"bytes\": 3878382\n}\n",
+    "stderr": "",
+    "step": "bench-cpu"
+  },
+  "gpu": {
+    "outFile": "/kaggle/working/bench_nvenc_180.mp4",
+    "frames": 180,
+    "sourceRange": [
+      0,
+      180
+    ],
+    "frameStep": 1,
+    "width": 3840,
+    "height": 2160,
+    "fps": 60,
+    "encoder": "h264_nvenc(p5)",
+    "elapsedSeconds": 22.66,
+    "fpsSustained": 7.942,
+    "drawMsPerFrame": 99.99,
+    "writeMsPerFrame": 23.33,
+    "peakRssMB": 178,
+    "buildCount": 1,
+    "sha256": "3cd07cbfb5c65e9d2db32c99991c367abb8981ccb6024ad85e0e2e24ec602e0f",
+    "bytes": 9832508
+  },
+  "gpuSteps": {
+    "cmd": "node src/render.js range --minute M01 --start 0 --end 180 --out /kaggle/working/bench_nvenc_180.mp4 --encoder h264_nvenc --preset p5 --crf 20",
+    "code": 0,
+    "seconds": 22.9,
+    "stdout": "frame 60/180 7.24 fps rss 178MB\nframe 120/180 7.85 fps rss 178MB\nframe 180/180 8.11 fps rss 178MB\n{\n  \"outFile\": \"/kaggle/working/bench_nvenc_180.mp4\",\n  \"frames\": 180,\n  \"sourceRange\": [\n    0,\n    180\n  ],\n  \"frameStep\": 1,\n  \"width\": 3840,\n  \"height\": 2160,\n  \"fps\": 60,\n  \"encoder\": \"h264_nvenc(p5)\",\n  \"elapsedSeconds\": 22.66,\n  \"fpsSustained\": 7.942,\n  \"drawMsPerFrame\": 99.99,\n  \"writeMsPerFrame\": 23.33,\n  \"peakRssMB\": 178,\n  \"buildCount\": 1,\n  \"sha256\": \"3cd07cbfb5c65e9d2db32c99991c367abb8981ccb6024ad85e0e2e24ec602e0f\",\n  \"bytes\": 9832508\n}\n",
+    "stderr": "",
+    "step": "bench-nvenc"
+  },
+  "nvidiaSmiDuringNvenc": {
+    "samples": 52,
+    "gpuUtilMax": 12.0,
+    "gpuUtilAvg": 1.2,
+    "encUtilMax": 53.0,
+    "encUtilAvg": 25.4,
+    "memUsedMaxMiB": 566.0
+  },
+  "cpuProbe": "{\n    \"programs\": [\n\n    ],\n    \"streams\": [\n        {\n            \"codec_name\": \"h264\",\n            \"profile\": \"High\",\n            \"width\": 3840,\n            \"height\": 2160,\n            \"pix_fmt\": \"yuv420p\",\n            \"level\": 52,\n            \"r_frame_rate\": \"60/1\",\n            \"nb_frames\": \"180\"\n        }\n    ]\n}\n",
+  "gpuProbe": "{\n    \"programs\": [\n\n    ],\n    \"streams\": [\n        {\n            \"codec_name\": \"h264\",\n            \"profile\": \"High\",\n            \"width\": 3840,\n            \"height\": 2160,\n            \"pix_fmt\": \"yuv420p\",\n            \"level\": 52,\n            \"r_frame_rate\": \"60/1\",\n            \"nb_frames\": \"180\"\n        }\n    ]\n}\n"
+}

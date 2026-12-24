@@ -1,0 +1,657 @@
+{
+  "minute": "M01",
+  "fps": 60,
+  "shots": [
+    {
+      "shotId": "S01",
+      "startFrame": 0,
+      "endFrame": 345,
+      "start": 0,
+      "end": 5.75,
+      "title": "Backyard at hose height: dew drop slides down the blade",
+      "cues": "\"Picture this... backyard. The grass is still. The neighborhood is quiet.\"",
+      "details": {
+        "scene": "S01-backyard",
+        "foreground": {
+          "total": 150,
+          "families": {
+            "water_beads": 1,
+            "gravel_chips": 18,
+            "seed_husks": 10,
+            "foreground_grass": 18,
+            "root_fibres": 16,
+            "leaf_veins": 40,
+            "leaf_rim_teeth": 26,
+            "dew_beads": 21
+          }
+        },
+        "background": {
+          "total": 187,
+          "families": {
+            "fence_boards": 19,
+            "hedge_leaves": 46,
+            "grass_blades": 62,
+            "grass_plumes": 18,
+            "clover_leaflets": 20,
+            "mulch_chips": 22
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S02",
+      "startFrame": 345,
+      "endFrame": 675,
+      "start": 5.75,
+      "end": 11.25,
+      "title": "Drop falls, breaks the puddle surface, view sinks to ant height: two worker files under the viewer",
+      "cues": "\"...perfectly peaceful. But right beneath your feet, there is\"",
+      "details": {
+        "scene": "S02-drop-reveal",
+        "foreground": {
+          "total": 265,
+          "families": {
+            "gravel_chips": 33,
+            "seed_husks": 26,
+            "foreground_grass": 7,
+            "root_fibres": 28,
+            "leaf_veins": 28,
+            "leaf_rim_teeth": 20,
+            "dew_beads": 14,
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "foreground_blades": 8,
+            "water_beads": 22,
+            "moss_tufts": 24
+          }
+        },
+        "background": {
+          "total": 327,
+          "families": {
+            "fence_slats": 30,
+            "hedge_leaves": 52,
+            "grass_blades": 46,
+            "clover_leaflets": 16,
+            "grass_plumes": 12,
+            "grass_blades_bg": 56,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S03",
+      "startFrame": 675,
+      "endFrame": 990,
+      "start": 11.25,
+      "end": 16.5,
+      "title": "First clash on the pavement, then world map with illustrative spread routes",
+      "cues": "\"a war going on. This is a global conflict spanning every single continent on Earth.\"",
+      "details": {
+        "scene": "S03",
+        "subscenes": {
+          "clash": {
+            "scene": "S03a-clash",
+            "foreground": {
+              "total": 155,
+              "families": {
+                "shale_edges": 34,
+                "crack_grass": 21,
+                "seed_husks": 14,
+                "foreground_blades": 8,
+                "gravel_chips": 16,
+                "water_beads": 22,
+                "moss_tufts": 24,
+                "root_fibres": 16
+              }
+            },
+            "background": {
+              "total": 217,
+              "families": {
+                "fence_slats": 16,
+                "grass_blades_bg": 56,
+                "hedge_leaves": 30,
+                "slab_seams": 4,
+                "concrete_aggregate": 54,
+                "hairline_cracks": 16,
+                "sediment_contours": 18,
+                "distant_workers": 23
+              }
+            },
+            "notes": [],
+            "pass": true
+          },
+          "worldMap": {
+            "scene": "S03b-worldmap",
+            "foreground": {
+              "total": 118,
+              "families": {
+                "route_arcs": 35,
+                "port_nodes": 36,
+                "traveling_worker_glyphs": 20,
+                "frame_ticks": 24,
+                "compass_rose": 1,
+                "legend_symbols": 2
+              }
+            },
+            "background": {
+              "total": 204,
+              "families": {
+                "ocean_wave_hatches": 26,
+                "continent_hatches": 54,
+                "coastal_stipple": 36,
+                "mountain_glyphs": 36,
+                "forest_glyphs": 24,
+                "river_lines": 12,
+                "graticule_lines": 16
+              }
+            },
+            "notes": [],
+            "pass": true
+          }
+        },
+        "foreground": {
+          "total": 273
+        },
+        "background": {
+          "total": 421
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S04",
+      "startFrame": 990,
+      "endFrame": 1140,
+      "start": 16.5,
+      "end": 19,
+      "title": "Ant-height fight: mandibles lock, nobody backs down",
+      "cues": "\"There are no peace treaties.\"",
+      "details": {
+        "scene": "S04-no-treaty",
+        "foreground": {
+          "total": 109,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S05",
+      "startFrame": 1140,
+      "endFrame": 1345,
+      "start": 19,
+      "end": 22.417,
+      "title": "A fallen worker rights itself and walks back into the fight",
+      "cues": "\"There are no surrenders. There is only absolute,\"",
+      "details": {
+        "scene": "S05-no-surrender",
+        "foreground": {
+          "total": 109,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S06",
+      "startFrame": 1345,
+      "endFrame": 1800,
+      "start": 22.417,
+      "end": 30,
+      "title": "Tracking along the front line: fighting pairs, carriers adding to the body heap",
+      "cues": "\"unyielding extermination. Millions of bodies are piled up every single day with absolutely zero hesitation.\"",
+      "details": {
+        "scene": "S06-extermination",
+        "foreground": {
+          "total": 109,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S07",
+      "startFrame": 1800,
+      "endFrame": 1975,
+      "start": 30,
+      "end": 32.917,
+      "title": "Wide backlit front line with converging columns",
+      "cues": "\"It is a true world war.\"",
+      "details": {
+        "scene": "S07-worldwar",
+        "foreground": {
+          "total": 109,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S08",
+      "startFrame": 1975,
+      "endFrame": 2250,
+      "start": 32.917,
+      "end": 37.5,
+      "title": "Top-down suburban sidewalk: two tiny streams at the crack; scale label",
+      "cues": "\"But entirely by ants.\"",
+      "details": {
+        "scene": "S08-sidewalk",
+        "foreground": {
+          "total": 150,
+          "families": {
+            "concrete_aggregate": 52,
+            "hairline_cracks": 16,
+            "shale_chips": 28,
+            "dew_beads": 1,
+            "pot_leaves": 9,
+            "pebbles": 16,
+            "seed_husks": 14,
+            "leaf_veins": 14
+          }
+        },
+        "background": {
+          "total": 392,
+          "families": {
+            "soil_speckles": 24,
+            "slab_stains": 18,
+            "expansion_joint_ticks": 14,
+            "grass_blades": 188,
+            "clover_leaflets": 16,
+            "hose_ribs": 120,
+            "pot_rim_engraving": 12
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S09",
+      "startFrame": 2250,
+      "endFrame": 2755,
+      "start": 37.5,
+      "end": 45.917,
+      "title": "Western North America map; Amazon inset recedes; California focus",
+      "cues": "\"To actually understand the scale... where the fighting is the heaviest. And you don't have to go to some remote jungle in the Amazon to find it.\"",
+      "details": {
+        "scene": "S09-regionmap",
+        "foreground": {
+          "total": 129,
+          "families": {
+            "route_lines": 14,
+            "survey_crosses": 34,
+            "border_ticks": 18,
+            "frame_ticks": 24,
+            "route_nodes": 14,
+            "frame_ticks_bottom": 24,
+            "compass_rose": 1
+          }
+        },
+        "background": {
+          "total": 332,
+          "families": {
+            "ocean_engraving": 30,
+            "relief_hatching": 52,
+            "mountain_glyphs": 70,
+            "river_lines": 13,
+            "forest_glyphs": 45,
+            "contour_lines": 39,
+            "coastal_stipple": 65,
+            "city_dots": 18
+          }
+        },
+        "notes": [],
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S10",
+      "startFrame": 2755,
+      "endFrame": 3090,
+      "start": 45.917,
+      "end": 51.5,
+      "title": "California plate -> San Diego County plate; combat-zone corridor draws on",
+      "cues": "\"You just have to go to California. In San Diego County alone, there are massive combat zones\"",
+      "details": {
+        "scene": "S10",
+        "subscenes": {
+          "california": {
+            "scene": "S10a-california",
+            "foreground": {
+              "total": 128,
+              "families": {
+                "route_lines": 15,
+                "survey_crosses": 32,
+                "border_ticks": 18,
+                "frame_ticks": 24,
+                "route_nodes": 14,
+                "frame_ticks_bottom": 24,
+                "compass_rose": 1
+              }
+            },
+            "background": {
+              "total": 206,
+              "families": {
+                "ocean_engraving": 34,
+                "relief_hatching": 34,
+                "mountain_glyphs": 40,
+                "river_lines": 6,
+                "forest_glyphs": 24,
+                "desert_stipple": 36,
+                "county_lines": 12,
+                "city_dots": 20
+              }
+            },
+            "notes": [],
+            "pass": true
+          },
+          "county": {
+            "scene": "S10b-county",
+            "foreground": {
+              "total": 124,
+              "families": {
+                "border_ticks": 15,
+                "front_line_segments": 34,
+                "clash_markers": 12,
+                "focus_rings": 8,
+                "survey_crosses": 18,
+                "route_lines": 12,
+                "frame_ticks": 24,
+                "compass_rose": 1
+              }
+            },
+            "background": {
+              "total": 392,
+              "families": {
+                "ocean_engraving": 40,
+                "bathymetry": 14,
+                "street_blocks": 120,
+                "relief_hatching": 40,
+                "mountain_glyphs": 35,
+                "river_lines": 6,
+                "forest_glyphs": 28,
+                "desert_stipple": 44,
+                "coastal_stipple": 26,
+                "contour_lines": 14,
+                "city_dots": 16,
+                "graticule_lines": 9
+              }
+            },
+            "notes": [],
+            "pass": true
+          }
+        },
+        "foreground": {
+          "total": 124
+        },
+        "background": {
+          "total": 206
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S11",
+      "startFrame": 3090,
+      "endFrame": 3420,
+      "start": 51.5,
+      "end": 57,
+      "title": "County corridor zooms in, then cuts to two workers approaching on the crack",
+      "cues": "\"stretching for miles. We are talking about a few bugs bumping into each other on the sidewalk and\"",
+      "details": {
+        "scene": "S11b/S12 encounter",
+        "subscenes": {
+          "countyZoom": {
+            "scene": "S11a-countyzoom",
+            "foreground": {
+              "total": 124,
+              "families": {
+                "border_ticks": 15,
+                "front_line_segments": 34,
+                "clash_markers": 12,
+                "focus_rings": 8,
+                "survey_crosses": 18,
+                "route_lines": 12,
+                "frame_ticks": 24,
+                "compass_rose": 1
+              }
+            },
+            "background": {
+              "total": 392,
+              "families": {
+                "ocean_engraving": 40,
+                "bathymetry": 14,
+                "street_blocks": 120,
+                "relief_hatching": 40,
+                "mountain_glyphs": 35,
+                "river_lines": 6,
+                "forest_glyphs": 28,
+                "desert_stipple": 44,
+                "coastal_stipple": 26,
+                "contour_lines": 14,
+                "city_dots": 16,
+                "graticule_lines": 9
+              }
+            },
+            "notes": [],
+            "pass": true
+          },
+          "encounter": {
+            "scene": "S11b-S12-encounter",
+            "foreground": {
+              "total": 109,
+              "families": {
+                "shale_edges": 34,
+                "crack_grass": 21,
+                "seed_husks": 14,
+                "foreground_blades": 8,
+                "gravel_chips": 16,
+                "root_fibres": 16
+              }
+            },
+            "background": {
+              "total": 217,
+              "families": {
+                "fence_slats": 16,
+                "grass_blades_bg": 56,
+                "hedge_leaves": 30,
+                "slab_seams": 4,
+                "concrete_aggregate": 54,
+                "hairline_cracks": 16,
+                "sediment_contours": 18,
+                "distant_workers": 23
+              }
+            },
+            "notes": [],
+            "pass": true
+          }
+        },
+        "foreground": {
+          "total": 109
+        },
+        "background": {
+          "total": 217
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S12",
+      "startFrame": 3420,
+      "endFrame": 3600,
+      "start": 57,
+      "end": 60,
+      "title": "Antennae touch; mandibles open, legs brace; colony-border line draws along the crack (continues into M02)",
+      "cues": "\"getting aggressive. These are actual defined borders.\"",
+      "details": {
+        "scene": "S11b/S12 encounter",
+        "subscenes": {
+          "countyZoom": {
+            "scene": "S11a-countyzoom",
+            "foreground": {
+              "total": 124,
+              "families": {
+                "border_ticks": 15,
+                "front_line_segments": 34,
+                "clash_markers": 12,
+                "focus_rings": 8,
+                "survey_crosses": 18,
+                "route_lines": 12,
+                "frame_ticks": 24,
+                "compass_rose": 1
+              }
+            },
+            "background": {
+              "total": 392,
+              "families": {
+                "ocean_engraving": 40,
+                "bathymetry": 14,
+                "street_blocks": 120,
+                "relief_hatching": 40,
+                "mountain_glyphs": 35,
+                "river_lines": 6,
+                "forest_glyphs": 28,
+                "desert_stipple": 44,
+                "coastal_stipple": 26,
+                "contour_lines": 14,
+                "city_dots": 16,
+                "graticule_lines": 9
+              }
+            },
+            "notes": [],
+            "pass": true
+          },
+          "encounter": {
+            "scene": "S11b-S12-encounter",
+            "foreground": {
+              "total": 109,
+              "families": {
+                "shale_edges": 34,
+                "crack_grass": 21,
+                "seed_husks": 14,
+                "foreground_blades": 8,
+                "gravel_chips": 16,
+                "root_fibres": 16
+              }
+            },
+            "background": {
+              "total": 217,
+              "families": {
+                "fence_slats": 16,
+                "grass_blades_bg": 56,
+                "hedge_leaves": 30,
+                "slab_seams": 4,
+                "concrete_aggregate": 54,
+                "hairline_cracks": 16,
+                "sediment_contours": 18,
+                "distant_workers": 23
+              }
+            },
+            "notes": [],
+            "pass": true
+          }
+        },
+        "foreground": {
+          "total": 109
+        },
+        "background": {
+          "total": 217
+        },
+        "pass": true
+      }
+    }
+  ]
+}

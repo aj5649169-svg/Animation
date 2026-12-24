@@ -1,0 +1,12 @@
+{
+  "demo": "dummy manifest refusal",
+  "previous": "M01",
+  "allowed": false,
+  "reasons": [
+    "M01 status is AUTOMATED_CHECKS_PASS_REVIEW_PENDING (must be PASS)",
+    "M01 has no output hash",
+    "M01 recorded no input hashes",
+    "M01 has no verified remote commit SHA",
+    "M01 has 1 open defects"
+  ]
+}
