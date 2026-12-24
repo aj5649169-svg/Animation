@@ -1,12 +1,15 @@
-{
-  "demo": "dummy manifest refusal",
-  "previous": "M01",
-  "allowed": false,
-  "reasons": [
-    "M01 status is AUTOMATED_CHECKS_PASS_REVIEW_PENDING (must be PASS)",
-    "M01 has no output hash",
-    "M01 recorded no input hashes",
-    "M01 has no verified remote commit SHA",
-    "M01 has 1 open defects"
-  ]
-}
+Gate refusal demonstration — REAL M01 checkpoint (not a dummy)
+Run: 2026-12-24T20:59Z, branch debunker/ant-wars at remote SHA 49b351988b207e95fe0157aa0c826faa37e049f7
+Command:
+  node -e "const {checkGate}=require('./src/gate'); checkGate('M02',{checkpointDir:'qa',inputs:{'narration.mp3':'private/input/narration.mp3','visual_direction.png':'private/input/visual_direction.png','RULES.txt':'docs/source/RULES.txt','00-START-HERE.txt':'docs/source/00-START-HERE.txt','Freebuff-Launch.txt':'docs/source/Freebuff-Launch.txt'},remoteRef:'refs/heads/debunker/ant-wars'}).then(r=>console.log(JSON.stringify(r)))"
+
+Result for M02: allowed = False
+Reasons: M01 status is BLOCKED (must be PASS)
+Previous checkpoint: minute=M01 status=BLOCKED frames=[0, 3600] outputHash=577516ac139740c1007e461fd5c65f9577814fc01c136f0e38d07037888b6c89 verifiedCommit=2e656479292bbb7ea5ecc6c5dd2c6d03b0c76605 openDefects=[]
+Blocking issue: Private Drive upload of the review MP4 is blocked: GOOGLEDRIVE_UPLOAD_FILE and GOOGLEDRIVE_RESUMABLE_UPLOAD require a platform-staged file_to_upload.s3key (HTTP 403 file key does not belong to this project); GOOGLEDRIVE_UPLOAD_FROM_URL only accepts public HTTPS URLs, and the MP4 carries private narration audio that must not be published. Master exists locally at out/M01/M01.mp4 (sha256 577516ac139740c1007e461fd5c65f9577814fc01c136f0e38d07037888b6c89, 105901366 bytes); all source, QA and evidence are on GitHub branch debunker/ant-wars. Human audio listening also still UNVERIFIED.
+
+M03 result (also refused): missing checkpoint for M02: qa/M02/checkpoint.json
+
+The input hashes in the checkpoint match the current files and verifiedCommit 2e65647 is on the remote branch,
+so the ONLY reason for refusal is status BLOCKED (Drive upload of the private review MP4).
+The dummy-manifest variant of this test is covered by tests/gate.test.mjs (8/8 pass).
