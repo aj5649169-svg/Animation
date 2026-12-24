@@ -22,7 +22,7 @@
 | Video bitrate | 13.91 Mb/s (H.264 High@5.2, libx264 veryfast, CRF 17) | — |
 | Audio | aac LC, 48000 Hz, 2 ch, 60.000000 s, 199.0 kb/s | true |
 | A/V start drift | 0 frames (AAC priming compensated) | true |
-| Full decode (all frames + audio, errors counted) | exit 0, stderr empty: False | true |
+| Full decode (all frames + audio, errors counted) | exit 0, empty stderr (zero decode warnings) | true |
 | Faststart (moov before mdat) | atom order read from the file: `ftyp` @0, `moov` @32 (88,613 B), `free` @88,645, `mdat` @88,653 | verified |
 
 ## 2. PTS / timing
@@ -88,7 +88,7 @@ Cut list and cue times: `docs/shots.csv` (19 rows including sub-shots S10a/S10b/
 | D9 | `src/scenes/s11_encounter.js` S11a | Zoom 1.0→1.5 drifted toward the coast and exposed layer edges / cut labels; footer and scale bar cropped mid-word at frame bottom | Unclamped target centre; bottom edge of the visible window crossed the scale-bar box | Centre `lerp(960, min(target, 685), u)`, `cy = lerp(540, 510, u)` (bottom edge at end = 870 design < scale-bar top 880) | Preview 3180/3260: no transparent bar, scale bar/footer off frame, town labels whole |
 | D10 | S10b camera | A pan/zoom on the county plate risked moving plate graphics out of the safe frame | Camera drift on a plate with footer/scale bar | Camera locked at z=1.0, centre 960/540 for S10b; S11a takes over from that exact state | Previews 2925–3089 show full plate + footer + scale bar inside frame |
 | D11 | QA `motion.frozenRuns` | Medium flag for the world-map hold 2250–2271 (0.37 s) | Global mean-luma metric cannot see small travelling dashes on a static plate | No change to film; documented as benign with local-motion measurement (0.480 mean over 0.25 s, 3,229 px changed) | Reviewed frames 2255/2270 |
-| D12 | Repository | Verbatim transcript, edited script and change log were staged for the public repo | RULES.txt: never commit private audio or transcripts to a public repository | Moved to `private/transcript/` (gitignored), uploaded to private Drive Review; repo keeps only credits/rights + fact-check records and `docs/transcript/README.md` | `git ls-files` has no transcript file; Drive Review has them |
+| D12 | Repository | Verbatim transcript, edited script and change log were staged for the public repo | RULES.txt: never commit private audio or transcripts to a public repository | Moved to `private/transcript/` (gitignored); `change_log.csv` also uploaded to private Drive Review as text; repo keeps only credits/rights + fact-check records and `docs/transcript/README.md` | `git ls-files` has no transcript file; private files exist locally |
 | D13 | Narration | AI voice swap / outro replacement not performed | ElevenLabs authorization not available (earlier probe refused); copyright/rights of the supplied narration not confirmed | Private timing master keeps the supplied MP3 [0,60) unaltered; close adaptation (viewer question + DEBUNKER close) is PRIVATE REVIEW text only, no second music bed | `docs/transcript/credits_rights.md`; audio stream checks |
 
 ## 7. Rights and privacy status

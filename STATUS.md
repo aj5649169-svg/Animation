@@ -45,12 +45,11 @@ copy has not reached the private Drive Review folder, so the sequence stops at M
 ## M01 verification summary
 
 - Format: H.264 High@5.2, yuv420p, bt709, 3840×2160, 60/1 fps (r and avg), 3600 frames counted,
-  60.000 s, video ≈ 14.1 Mb/s; AAC LC stereo 48 kHz, 60.000 s, ≈ 199 kb/s; A/V drift 0 frames;
+  60.000 s, video 13.91 Mb/s; AAC LC stereo 48 kHz, 60.000 s, ≈ 199 kb/s; A/V drift 0 frames;
   full decode exit 0; faststart atom order ftyp→moov→mdat.
 - PTS: 3600 frames, strictly monotonic, gaps 0.016666–0.016667 s, max deviation 1e-6 s.
 - Motion: 0 black frames; 6 abrupt jumps, all intentional cuts (762, 990, 1975, 2250, 2755, 3207);
-  frozen-run flags: only the world-map hold 2250–2271 (0.37 s) — benign (see below). World-map hold 2250–2271 is benign (0.25 s sample: mean |Δluma| 0.480,
-  3,229 px changed). The S10b static-hold defect (D8) was fixed by retiming the corridor draw-on
+  frozen-run flags: only the world-map hold 2250–2271 (0.37 s) — benign (0.25 s sample: mean |Δluma| 0.480, 3,229 px changed). The S10b static-hold defect (D8) was fixed by retiming the corridor draw-on
   and adding hotspot ripples: QA 192×108 per-frame diff median 0.198 through S10b, no 20-frame run.
 - Detail counts: every shot ≥100 designed foreground and ≥100 designed background elements
   (S01 150/187, S02 265/327, S03 273/421, S04–S07 109/217, S08 150/392, S09 129/332,
