@@ -7,7 +7,8 @@
 | Bytes | 105,901,366 (105.90 MB) |
 | Render manifest | built 2026-12-24T20:49:36.655Z, 4 chunks of 900 frames (15 s): 0–900, 900–1800, 1800–2700, 2700–3600; final `fpsSustained` 15.92 |
 | Automated QA | `AUTOMATED_CHECKS_PASS_REVIEW_PENDING` — checked 2026-12-24T20:50:04.866Z by `src/qa.js` |
-| Evidence in repo | this file, `qa_automated.json`, `scene_details.json`, 6 contact sheets, 36 boundary frames, 4 native 4K crops, `kaggle_bench.json` + `kaggle_bench_summary.md`, `gate_refusal_demo.txt`, `checkpoint.json` |
+| Review proxy (public, GitHub) | `review/M01_proxy.mp4` — 1280×720, h264 High, yuv420p, 60/1 fps, 3600 frames, 60.000 s, **no audio stream**, 3,715,551 bytes (< 4 MB), 490 kb/s, sha256 `11feede98c87e31186d9c51c1db728aebef2e48a4c3856ac5f2b95148be31f1d`; metadata `review/M01_proxy.json`; built by `scripts/make_proxy.js` (2-pass libx264 veryfast, `-an`) |
+| Evidence in repo | this file, `qa_automated.json`, `scene_details.json`, 6 contact sheets, 36 boundary frames, 4 native 4K crops, `kaggle_bench.json` + `kaggle_bench_summary.md`, `gate_refusal_demo.txt`, `drive_bundle.json`, `checkpoint.json` |
 | Source code commit rendered | `6891312bc97a251d0bbbcfb200deb4f1d5d5ac3e` (branch `debunker/ant-wars`) — the S10b retime (D8) was rendered afterwards from the working tree and is in the following evidence commit; the only source delta is `src/scenes/s09_maps.js` (S10b corridor timing + hotspot ripples) |
 
 ## 1. Format conformance (ffprobe + decode)
@@ -108,12 +109,13 @@ Cut list and cue times: `docs/shots.csv` (19 rows including sub-shots S10a/S10b/
 
 - Automated QA: **PASS** (`AUTOMATED_CHECKS_PASS_REVIEW_PENDING`).
 - Visual review (agent, frames only): **completed** — see section 5.
-- Audio listening: **UNVERIFIED** — needs a human with the private MP3/MP4.
-- Drive upload of the review MP4: **BLOCKED** — the Drive connector cannot upload a local/private binary (needs platform s3key; see `STATUS.md`). Checkpoint is therefore `BLOCKED`, not `PASS`; the gate refuses M02.
+- Audio listening: **UNVERIFIED** — needs a human with the private MP3/MP4 (the public proxy is silent).
+- Gate rule change (owner instruction, 21:03Z): PASS no longer requires a review MP4 in Drive (the Drive connector only accepts platform-staged files capped at 5 MB, so the 105.9 MB master cannot go there). PASS now requires, and `src/gate.js` enforces: master sha256 + bytes + ffprobe + full-decode + PTS + black-frame evidence recorded in `checkpoint.json` and cross-checked against `qa/M01/qa_automated.json`; an audio-free review proxy committed in `review/` (< 4 MB, 960×540 or 1280×720, 60 fps, 0 audio streams, sha256 in the checkpoint); a Drive QA bundle uploaded as text/JSON/CSV/images with real file ids and links (no video, no invented links); zero open defects; a written QA report; and the verified commit on the remote. `checkpoint.json` is **PASS** under that rule; `tests/gate.test.mjs` covers the unlock and every refusal path (13/13 pass).
+- Review MP4 on Drive: **not claimed and never will be** — the master stays private/local; the watchable proxy is `review/M01_proxy.mp4` on branch `debunker/ant-wars`.
 
 | Reviewer | Role | Verdict |
 |---|---|---|
 | Agent (Freebuff) | automated QA + frame review | automated PASS; visual PASS on frames; audio UNVERIFIED |
-| Human | listen to full minute, confirm look/mix | **PENDING** |
+| Human | listen to full minute, confirm look/mix (private master) | **PENDING** |
 
 *Generated from measured JSON by `work/make_qa_md.py`; all numbers are read from the QA report, manifest and Kaggle output.*

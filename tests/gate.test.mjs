@@ -4,12 +4,91 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { spawnSync, execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { checkGate } = require('../src/gate.js');
+const { checkGate, PROXY_MAX_BYTES } = require('../src/gate.js');
 
 function tmpdir() { return fs.mkdtempSync(path.join(os.tmpdir(), 'gate-test-')); }
 function sha(file) { return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'); }
+
+// One real tiny 1280x720 60/1 h264 mp4 with 3600 frames (no audio) for proxy tests (made once).
+let FIXTURE_PROXY = null;
+function fixtureProxy() {
+  if (FIXTURE_PROXY) return FIXTURE_PROXY;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-proxy-fixture-'));
+  const file = path.join(dir, 'proxy.mp4');
+  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=1280x720:r=60', '-frames:v', '3600',
+    '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '51', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', file], { encoding: 'utf8' });
+  assert.equal(r.status, 0, 'ffmpeg fixture failed: ' + r.stderr);
+  FIXTURE_PROXY = file;
+  return file;
+}
+
+// Build a complete, valid PASS checkpoint directory (repoRoot/qa/M01 + repoRoot/review/M01_proxy.mp4).
+function validPass(overrides = {}) {
+  const repoRoot = tmpdir();
+  const qaDir = path.join(repoRoot, 'qa');
+  fs.mkdirSync(path.join(qaDir, 'M01'), { recursive: true });
+  fs.mkdirSync(path.join(repoRoot, 'review'), { recursive: true });
+  const audio = path.join(repoRoot, 'narration.mp3');
+  fs.writeFileSync(audio, 'restored audio bytes');
+  const proxyFile = path.join(repoRoot, 'review', 'M01_proxy.mp4');
+  fs.copyFileSync(fixtureProxy(), proxyFile);
+  const outHash = 'a'.repeat(64);
+  const outBytes = 105901366;
+  const qa = {
+    minute: 'M01', file: 'out/M01/M01.mp4', sha256: outHash, bytes: outBytes, status: 'AUTOMATED_CHECKS_PASS_REVIEW_PENDING',
+    checks: {
+      stream: { codec_h264: true, profile_high: true, level_5_2: true, width_3840: true, height_2160: true, pix_fmt_yuv420p: true,
+        r_frame_rate_60: true, avg_frame_rate_60: true, frame_count: true, duration: true, color_bt709: true, codec_aac: true,
+        sample_rate_48000: true, stereo: true, av_drift_frames: 0, av_drift_within_one_frame: true },
+      full_decode: { exitCode: 0, stderr: '', pass: true },
+      pts: { frames: 3600, monotonic: true, pass: true },
+      motion: { blackFrames: 0, framesAnalyzed: 3600 },
+    },
+    probe: {
+      video: { codec_name: 'h264', profile: 'High', level: 52, width: 3840, height: 2160, pix_fmt: 'yuv420p', r_frame_rate: '60/1', avg_frame_rate: '60/1', nb_read_frames: '3600', duration: '60.000000', bit_rate: '13909290', color_space: 'bt709', color_primaries: 'bt709', color_transfer: 'bt709' },
+      audio: { codec_name: 'aac', profile: 'LC', sample_rate: '48000', channels: 2, duration: '60.000000', bit_rate: '198989' },
+    },
+    sceneDetails: [],
+  };
+  fs.writeFileSync(path.join(qaDir, 'M01', 'qa_automated.json'), JSON.stringify(qa));
+  const report = path.join(qaDir, 'M01', 'QA_M01.md');
+  fs.writeFileSync(report, '# QA report\n' + 'Measured evidence line.\n'.repeat(80));
+  const cp = {
+    minute: 'M01', status: 'PASS', frames: [0, 3600], inputHashes: { 'narration.mp3': sha(audio) },
+    outputHash: outHash, outputBytes: outBytes, outputFile: 'out/M01/M01.mp4', videoLink: null,
+    master: {
+      sha256: outHash, bytes: outBytes, frames: 3600, durationSeconds: 60, fullDecodeExit: 0, ptsMonotonic: true, blackFrames: 0,
+      probe: { video: qa.probe.video, audio: qa.probe.audio },
+      qaJson: { path: 'qa/M01/qa_automated.json', sha256: sha(path.join(qaDir, 'M01', 'qa_automated.json')) },
+    },
+    reviewProxy: { path: 'review/M01_proxy.mp4', sha256: sha(proxyFile), bytes: fs.statSync(proxyFile).size, width: 1280, height: 720, fps: '60/1', frames: 3600, audioStreams: 0, sizeUnder4MB: true },
+    driveBundle: [
+      { kind: 'qa_report', name: 'M01_QA_M01.md', driveId: '1ucPLHbObe-Vuub9WU9agLrB-zZ7WtAS2', link: 'https://drive.google.com/file/d/1ucPLHbObe-Vuub9WU9agLrB-zZ7WtAS2/view', mime: 'text/plain' },
+      { kind: 'qa_json', name: 'M01_qa_automated.json', driveId: '1AbCdEfGhIjKlMnOpQrStUvWxYz012345', link: 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view', mime: 'application/json' },
+      { kind: 'contact_sheet', name: 'M01_contact_00_10.jpg', driveId: '1ContactSheetId0123456789', link: 'https://drive.google.com/file/d/1ContactSheetId0123456789/view', mime: 'image/jpeg' },
+    ],
+    qaReport: { path: 'qa/M01/QA_M01.md', bytes: fs.statSync(report).size },
+    reviewers: { audio: 'UNVERIFIED (automated checks only)', visual: 'agent frame review' },
+    openDefects: [], verifiedCommit: 'remote-sha-1', verifiedAt: '2026-12-24T21:00:00Z',
+    qaAutomatedStatus: 'AUTOMATED_CHECKS_PASS_REVIEW_PENDING',
+  };
+  deepMerge(cp, overrides);
+  fs.writeFileSync(path.join(qaDir, 'M01', 'checkpoint.json'), JSON.stringify(cp, null, 2));
+  return { repoRoot, qaDir, audio, cp, proxyFile, outHash, outBytes };
+}
+function deepMerge(dst, src) {
+  for (const [k, v] of Object.entries(src)) {
+    if (v && typeof v === 'object' && !Array.isArray(v) && dst[k] && typeof dst[k] === 'object' && !Array.isArray(dst[k])) deepMerge(dst[k], v);
+    else if (v === undefined) delete dst[k];
+    else dst[k] = v;
+  }
+}
+function gate(fx, extra = {}) {
+  return checkGate('M02', { repoRoot: fx.repoRoot, checkpointDir: fx.qaDir, inputs: { 'narration.mp3': fx.audio }, remoteCheck: (s) => s === 'remote-sha-1', ...extra });
+}
 function writeCheckpoint(dir, minute, cp) {
   fs.mkdirSync(path.join(dir, minute), { recursive: true });
   fs.writeFileSync(path.join(dir, minute, 'checkpoint.json'), JSON.stringify(cp, null, 2));
@@ -24,54 +103,144 @@ test('gate refuses M02 when M01 checkpoint is missing', () => {
 
 test('gate refuses M02 when M01 status is not PASS (FAIL / BLOCKED)', () => {
   const dir = tmpdir();
-  writeCheckpoint(dir, 'M01', { minute: 'M01', status: 'FAIL', frames: [0, 3600], outputHash: 'abc', inputHashes: { narration: 'h' }, verifiedCommit: 'deadbeef', openDefects: [] });
+  writeCheckpoint(dir, 'M01', { minute: 'M01', status: 'BLOCKED', frames: [0, 3600], outputHash: 'abc', inputHashes: { narration: 'h' }, verifiedCommit: 'deadbeef', openDefects: [] });
   const res = checkGate('M02', { checkpointDir: dir, inputs: {}, remoteCheck: () => true });
   assert.equal(res.allowed, false);
-  assert.match(res.reasons.join(' '), /status is FAIL/);
+  assert.match(res.reasons.join(' '), /status is BLOCKED/);
 });
 
 test('gate refuses M02 when input hash is stale', () => {
-  const dir = tmpdir();
-  const audio = path.join(dir, 'narration.mp3');
-  fs.writeFileSync(audio, 'original audio bytes');
-  const good = sha(audio);
-  writeCheckpoint(dir, 'M01', { minute: 'M01', status: 'PASS', frames: [0, 3600], outputHash: 'abc', inputHashes: { narration: 'stale-hash' }, verifiedCommit: 'cafe', openDefects: [] });
-  const res = checkGate('M02', { checkpointDir: dir, inputs: { narration: audio }, remoteCheck: () => true });
+  const fx = validPass({ inputHashes: { 'narration.mp3': 'stale-hash' } });
+  const res = gate(fx);
   assert.equal(res.allowed, false);
   assert.match(res.reasons.join(' '), /input hash changed/);
-  fs.writeFileSync(audio, 'different audio bytes');
-  writeCheckpoint(dir, 'M01', { minute: 'M01', status: 'PASS', frames: [0, 3600], outputHash: 'abc', inputHashes: { narration: good }, verifiedCommit: 'cafe', openDefects: [] });
-  const res2 = checkGate('M02', { checkpointDir: dir, inputs: { narration: audio }, remoteCheck: () => true });
-  assert.equal(res2.allowed, false);
-  assert.match(res2.reasons.join(' '), /input hash changed/);
 });
 
 test('gate refuses M02 when the recorded commit is not on the remote', () => {
-  const dir = tmpdir();
-  writeCheckpoint(dir, 'M01', { minute: 'M01', status: 'PASS', frames: [0, 3600], outputHash: 'abc', inputHashes: { narration: 'h' }, verifiedCommit: 'abc123', openDefects: [] });
-  const res = checkGate('M02', { checkpointDir: dir, inputs: {}, remoteCheck: () => false });
+  const fx = validPass();
+  const res = gate(fx, { remoteCheck: () => false });
   assert.equal(res.allowed, false);
   assert.match(res.reasons.join(' '), /not found on remote/);
 });
 
 test('gate refuses M02 when M01 has open defects or wrong frame interval', () => {
-  const dir = tmpdir();
-  writeCheckpoint(dir, 'M01', { minute: 'M01', status: 'PASS', frames: [0, 3599], outputHash: 'abc', inputHashes: { narration: 'h' }, verifiedCommit: 'abc123', openDefects: [{ id: 1 }] });
-  const res = checkGate('M02', { checkpointDir: dir, inputs: {}, remoteCheck: () => true });
+  const fx = validPass({ frames: [0, 3599], openDefects: [{ id: 1 }] });
+  const res = gate(fx);
   assert.equal(res.allowed, false);
   assert.match(res.reasons.join(' '), /frame interval/);
   assert.match(res.reasons.join(' '), /open defects/);
 });
 
-test('gate unlocks M02 only when M01 passed, hashes current, commit on remote, no defects', () => {
-  const dir = tmpdir();
-  const audio = path.join(dir, 'narration.mp3');
-  fs.writeFileSync(audio, 'restored audio bytes');
-  writeCheckpoint(dir, 'M01', { minute: 'M01', status: 'PASS', frames: [0, 3600], outputHash: 'abc', inputHashes: { narration: sha(audio) }, verifiedCommit: 'remote-sha-1', openDefects: [] });
-  const res = checkGate('M02', { checkpointDir: dir, inputs: { narration: audio }, remoteCheck: (s) => s === 'remote-sha-1' });
+test('gate unlocks M02 when the PASS evidence is complete (hash + ffprobe + decode, proxy, Drive bundle, QA report)', () => {
+  const fx = validPass();
+  const res = gate(fx);
   assert.equal(res.allowed, true, res.reasons.join('; '));
   // M01 itself is always allowed (no predecessor)
-  assert.equal(checkGate('M01', { checkpointDir: dir }).allowed, true);
+  assert.equal(checkGate('M01', { checkpointDir: fx.qaDir }).allowed, true);
+});
+
+test('gate refuses PASS when master ffprobe/decode evidence is missing or fails', () => {
+  let fx = validPass({ master: undefined });
+  let res = gate(fx);
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /no master ffprobe\/decode evidence/);
+  fx = validPass({ master: { fullDecodeExit: 1, ptsMonotonic: false, blackFrames: 3 } });
+  res = gate(fx);
+  assert.equal(res.allowed, false);
+  const r = res.reasons.join(' ');
+  assert.match(r, /full decode exit is 1/);
+  assert.match(r, /PTS check is not recorded as monotonic/);
+  assert.match(r, /3 black frames/);
+  fx = validPass({ master: { probe: { video: { width: 1920 } } } });
+  res = gate(fx);
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /master video width=1920 \(expected 3840\)/);
+});
+
+test('gate refuses PASS when the stored QA report does not match the master hash', () => {
+  const fx = validPass();
+  const qaPath = path.join(fx.qaDir, 'M01', 'qa_automated.json');
+  const qa = JSON.parse(fs.readFileSync(qaPath, 'utf8'));
+  qa.sha256 = 'b'.repeat(64);
+  fs.writeFileSync(qaPath, JSON.stringify(qa));
+  const res = gate(fx);
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /stored QA JSON hash does not match outputHash/);
+});
+
+test('gate refuses PASS when the review proxy is missing, tampered, has audio or is too big', () => {
+  let fx = validPass();
+  fs.unlinkSync(path.join(fx.repoRoot, 'review', 'M01_proxy.mp4'));
+  let res = gate(fx);
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /review proxy missing in repo/);
+
+  fx = validPass();
+  fs.appendFileSync(path.join(fx.repoRoot, 'review', 'M01_proxy.mp4'), Buffer.from([0]));
+  res = gate(fx);
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /review proxy sha256 mismatch/);
+
+  fx = validPass({ reviewProxy: { audioStreams: 1 } });
+  res = gate(fx);
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /must have 0 audio streams/);
+
+  fx = validPass({ reviewProxy: { bytes: PROXY_MAX_BYTES + 1 } });
+  res = gate(fx);
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /not under 4 MB/);
+
+  fx = validPass({ reviewProxy: { width: 1920, height: 1080 } });
+  res = gate(fx);
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /must be 960x540 or 1280x720/);
+
+  fx = validPass({ reviewProxy: { path: 'qa/M01_proxy.mp4' } });
+  res = gate(fx);
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /must be under review\//);
+});
+
+test('gate refuses PASS when the Drive QA bundle is missing, has fake ids/links, no images, or video entries', () => {
+  let fx = validPass({ driveBundle: [] });
+  let res = gate(fx);
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /no Drive QA bundle/);
+
+  fx = validPass({ driveBundle: [{ kind: 'qa_report', name: 'M01_QA_M01.md', driveId: 'not-an-id', link: 'https://example.com/x' }] });
+  res = gate(fx);
+  assert.equal(res.allowed, false);
+  const r1 = res.reasons.join(' ');
+  assert.match(r1, /no valid Drive file id/);
+  assert.match(r1, /no Drive link/);
+  assert.match(r1, /lacks a qa_json entry/);
+  assert.match(r1, /lacks contact sheet\/crop images/);
+
+  fx = validPass({ driveBundle: [
+    { kind: 'qa_report', name: 'M01_QA_M01.md', driveId: '1ucPLHbObe-Vuub9WU9agLrB-zZ7WtAS2', link: 'https://drive.google.com/file/d/1ucPLHbObe-Vuub9WU9agLrB-zZ7WtAS2/view' },
+    { kind: 'qa_json', name: 'M01_qa.json', driveId: '1AbCdEfGhIjKlMnOpQrStUvWxYz012345', link: 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view' },
+    { kind: 'contact_sheet', name: 'M01_proxy.mp4', driveId: '1ContactSheetId0123456789', link: 'https://drive.google.com/file/d/1ContactSheetId0123456789/view' },
+    { kind: 'master_video', name: 'M01.mp4', driveId: '1MasterVideoId0123456789', link: 'https://drive.google.com/file/d/1MasterVideoId0123456789/view' },
+  ] });
+  res = gate(fx);
+  assert.equal(res.allowed, false);
+  const r2 = res.reasons.join(' ');
+  assert.match(r2, /must not contain video files/);
+  assert.match(r2, /kind "master_video" not allowed/);
+});
+
+test('gate refuses PASS when the QA report is missing or a videoLink is claimed', () => {
+  let fx = validPass();
+  fs.unlinkSync(path.join(fx.qaDir, 'M01', 'QA_M01.md'));
+  let res = gate(fx);
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /QA report missing or empty/);
+
+  fx = validPass({ videoLink: 'https://drive.google.com/file/d/fake/view' });
+  res = gate(fx);
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /records a videoLink/);
 });
 
 test('dummy manifest refusal demonstration (fixture)', () => {
@@ -84,14 +253,12 @@ test('dummy manifest refusal demonstration (fixture)', () => {
   assert.ok(res.reasons.length >= 3, 'expected multiple refusal reasons, got: ' + res.reasons.join('; '));
 });
 
-test('remoteRefContains accepts a recorded commit that is an ancestor of the remote tip', async () => {
+test('remoteRefContains accepts a recorded commit that is an ancestor of the remote tip', () => {
   const { remoteRefContains } = require('../src/gate.js');
-  const os2 = await import('node:os');
-  const cp = await import('node:child_process');
-  const base = fs.mkdtempSync(path.join(os2.tmpdir(), 'gate-git-'));
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-git-'));
   const work = path.join(base, 'work'); const bare = path.join(base, 'bare.git');
   fs.mkdirSync(work); fs.mkdirSync(bare);
-  const git = (args, cwd) => cp.spawnSync('git', args, { cwd, encoding: 'utf8', env: { ...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' } });
+  const git = (args, cwd) => spawnSync('git', args, { cwd, encoding: 'utf8', env: { ...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' } });
   git(['init', '--bare', '-q', bare], base);
   git(['init', '-q', '-b', 'work'], work);
   fs.writeFileSync(path.join(work, 'a.txt'), 'a');
