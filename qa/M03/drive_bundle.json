@@ -1,0 +1,123 @@
+{
+  "minute": "M03",
+  "account": "googledrive_els-rain",
+  "folder": "Review (1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ)",
+  "folderId": "1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ",
+  "sourceCommit": "46793289c759096e18da989010bacf2ccdfbc4c9",
+  "noVideoUploaded": true,
+  "note": "QA bundle as text/JSON/images only. The 4K master stays local (Drive connector caps uploads at 5 MB); the public audio-free review proxy is review/M03_proxy.mp4 on the branch. No Drive video link is claimed.",
+  "files": [
+    {
+      "kind": "qa_report",
+      "name": "QA_M03.md",
+      "driveId": "1HJwcsOB01TJL4W1qDvR5O-PzCP3QMMkA",
+      "link": "https://drive.google.com/file/d/1HJwcsOB01TJL4W1qDvR5O-PzCP3QMMkA/view",
+      "mime": "text/markdown"
+    },
+    {
+      "kind": "qa_json",
+      "name": "M03_qa_automated.json",
+      "driveId": "1v51DiZmEsUQ5CllmxiTQy_lr0U0R-1kK",
+      "link": "https://drive.google.com/file/d/1v51DiZmEsUQ5CllmxiTQy_lr0U0R-1kK/view",
+      "mime": "application/json"
+    },
+    {
+      "kind": "qa_json",
+      "name": "M03_scene_details.json",
+      "driveId": "1HReew61sHdHkSxkDSJQZcOeZQsZdOhxQ",
+      "link": "https://drive.google.com/file/d/1HReew61sHdHkSxkDSJQZcOeZQsZdOhxQ/view",
+      "mime": "application/json"
+    },
+    {
+      "kind": "contact_sheet",
+      "name": "M03_contact_00_10.jpg",
+      "driveId": "1d0aSaT0gpRgOqcAOCamDkGgIHzZeDtiK",
+      "link": "https://drive.google.com/file/d/1d0aSaT0gpRgOqcAOCamDkGgIHzZeDtiK/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "contact_sheet",
+      "name": "M03_contact_10_20.jpg",
+      "driveId": "1-UUyLH49H2UnGR5IdB40T8lB__KZ8BUL",
+      "link": "https://drive.google.com/file/d/1-UUyLH49H2UnGR5IdB40T8lB__KZ8BUL/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "contact_sheet",
+      "name": "M03_contact_20_30.jpg",
+      "driveId": "1Q_4BCfWhq0KT0xywY0Y6r4JRZG0gVC3z",
+      "link": "https://drive.google.com/file/d/1Q_4BCfWhq0KT0xywY0Y6r4JRZG0gVC3z/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "contact_sheet",
+      "name": "M03_contact_30_40.jpg",
+      "driveId": "1sioRApBhuo7DA47iTpCunSiQo-hZ-hzb",
+      "link": "https://drive.google.com/file/d/1sioRApBhuo7DA47iTpCunSiQo-hZ-hzb/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "contact_sheet",
+      "name": "M03_contact_40_50.jpg",
+      "driveId": "1iTUlE5TmDBynNd90GQXUWc3ubASNL_90",
+      "link": "https://drive.google.com/file/d/1iTUlE5TmDBynNd90GQXUWc3ubASNL_90/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "contact_sheet",
+      "name": "M03_contact_50_60.jpg",
+      "driveId": "1TElOVjVUyjrblEDYBOcP_L-omA-DUwHq",
+      "link": "https://drive.google.com/file/d/1TElOVjVUyjrblEDYBOcP_L-omA-DUwHq/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "crop",
+      "name": "M03_crop_S26_species_100pct.jpg",
+      "driveId": "1CtytAwOEJVaMel-PUO6g6sNLQHL-cKFT",
+      "link": "https://drive.google.com/file/d/1CtytAwOEJVaMel-PUO6g6sNLQHL-cKFT/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "crop",
+      "name": "M03_crop_S28_flood_100pct.jpg",
+      "driveId": "1rpX9RlysdM54junYnIJZ2jDXf9lV_V1V",
+      "link": "https://drive.google.com/file/d/1rpX9RlysdM54junYnIJZ2jDXf9lV_V1V/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "crop",
+      "name": "M03_crop_S30_forsale_100pct.jpg",
+      "driveId": "1z1f_V6GimNGYVSFIWn0yUX3az9Z7OBJl",
+      "link": "https://drive.google.com/file/d/1z1f_V6GimNGYVSFIWn0yUX3az9Z7OBJl/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "crop",
+      "name": "M03_crop_S34_raft_100pct.jpg",
+      "driveId": "1yjscVmGuGEVAtSAfUJl53Lq3pd9-Kacu",
+      "link": "https://drive.google.com/file/d/1yjscVmGuGEVAtSAfUJl53Lq3pd9-Kacu/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "image",
+      "name": "M03_frame_S26_mid_f008130.jpg",
+      "driveId": "100x264XgvgVrCZsdGmVFc27IY2xY_3KW",
+      "link": "https://drive.google.com/file/d/100x264XgvgVrCZsdGmVFc27IY2xY_3KW/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "image",
+      "name": "M03_frame_S31_mid_f009450.jpg",
+      "driveId": "1nvkjcsClahh5k6BBT5o_ynzMN1FdRLUM",
+      "link": "https://drive.google.com/file/d/1nvkjcsClahh5k6BBT5o_ynzMN1FdRLUM/view",
+      "mime": "image/jpeg"
+    },
+    {
+      "kind": "image",
+      "name": "M03_frame_S34_last_f010799.jpg",
+      "driveId": "1SaPFX8fwT5opPbpdEKdWspPnv7ZMd1ck",
+      "link": "https://drive.google.com/file/d/1SaPFX8fwT5opPbpdEKdWspPnv7ZMd1ck/view",
+      "mime": "image/jpeg"
+    }
+  ]
+}
