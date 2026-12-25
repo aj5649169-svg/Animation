@@ -1,0 +1,80 @@
+{
+  "minute": "M08",
+  "repoPath": null,
+  "fileName": "M08_review_1280x720_30fps.mp4",
+  "bytes": 12576247,
+  "sha256": "bc30a0dc7835ebcad02a3ab60490ffea39343b9320577ea61083022dea74cacb",
+  "durationSeconds": 60,
+  "width": 1280,
+  "height": 720,
+  "fps": "30/1",
+  "avgFps": "30/1",
+  "frames": 1800,
+  "video": {
+    "index": 0,
+    "codec_name": "h264",
+    "profile": "High",
+    "codec_type": "video",
+    "width": 1280,
+    "height": 720,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "avg_frame_rate": "30/1",
+    "duration": "60.000000",
+    "bit_rate": "1674304",
+    "nb_read_frames": "1800"
+  },
+  "audio": [],
+  "audioStreams": 0,
+  "decode": {
+    "cmd": "ffmpeg -v error -xerror -i FILE -f null -",
+    "exitCode": 0,
+    "stderr": "",
+    "pass": true
+  },
+  "localPath": "/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M08_review_1280x720_30fps.mp4",
+  "driveFolderId": "1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ",
+  "driveFolderName": "Review",
+  "note": "Audio-free review proxy. The video stays on the build machine and in Drive; it is not committed to the public repository.",
+  "fixedRangePreviews": [
+    {
+      "item": 10,
+      "label": "S78 planned shot: icon list labels clear and 56 px minimum, camera push moves the frame",
+      "startSeconds": 421,
+      "endSeconds": 423.6,
+      "fileName": "M08_01_item10_421.0-423.6s_1280x720_30fps.mp4",
+      "localPath": "/workspace/chats/edbb036182061c99e74f92f1/work/fix_previews/M08_01_item10_421.0-423.6s_1280x720_30fps.mp4",
+      "bytes": 670034,
+      "sha256": "941c1e4738e019daf2eac50dc97ea879a268d9a278156ab2483df7db4d2aa5fe",
+      "durationSeconds": 2.6,
+      "width": 1280,
+      "height": 720,
+      "fps": "30/1",
+      "avgFps": "30/1",
+      "frames": 78,
+      "video": {
+        "index": 0,
+        "codec_name": "h264",
+        "profile": "High",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "2.600000",
+        "bit_rate": "2056676",
+        "nb_read_frames": "78"
+      },
+      "audio": [],
+      "audioStreams": 0,
+      "decode": {
+        "cmd": "ffmpeg -v error -xerror -i FILE -f null -",
+        "exitCode": 0,
+        "stderr": "",
+        "pass": true
+      }
+    }
+  ],
+  "recordedAt": "2026-12-25T22:55:39.460Z"
+}

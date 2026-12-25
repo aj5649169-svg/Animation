@@ -58,6 +58,9 @@ const FIXES = {
     'Planned shots S68–S77 rendered at 4K60 through the planned-shot bridge with the template camera fix (`t0`/`t1` forwarded so push, pull, pan and track moves animate).',
     'Label-layout pass (56 px minimum): S70 barcode strips moved to y 350 so their labels clear the title plate. 0 overflow or overlap on all 30 audited frames.',
   ],
+  M08: [
+    'Planned shots S78–S87 rendered at 4K60 through the planned-shot bridge. Label-layout audit before render: 30 frames, 87 labels, 0 overflow, 0 overlap. Recorded labels stay >= 56 px; micro-text under 32 px is map/art detail.',
+  ],
 };
 
 // What the medium frozen-run findings mean, per minute and shot. Agent frame check 2026-12-26:
@@ -69,6 +72,9 @@ const FROZEN_NOTES = {
   },
   M07: {
     S70: 'deliberate hold: still split-screen barcode comparison (two idle workers, main vs shifted barcode strips, title plate); no action move is intended in this 5.4 s shot.',
+  },
+  M08: {
+    S86: 'short 0.4 s lull inside the logistics diagram (handheld drift plus the carrying worker near the end of its path); the shot itself moves and is not a static hold.',
   },
 };
 

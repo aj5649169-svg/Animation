@@ -52,6 +52,17 @@ const PREVIEWS = {
   M07: [
     { item: 10, label: 'S70 split compare: main and shifted barcode strips clear of the title plate', startSeconds: 371.0, endSeconds: 374.0 },
   ],
+  M08: [
+    { item: 10, label: 'S78 planned shot: icon list labels clear and 56 px minimum, camera push moves the frame', startSeconds: 421.0, endSeconds: 423.6 },
+  ],
+  M09: [
+    { item: 10, label: 'S91 map plate moved top-right so its title clears the map label; camera push moves', startSeconds: 496.8, endSeconds: 499.8 },
+  ],
+  M10: [
+    { item: 10, label: 'S99 plate moved bottom-left clear of the annotation label', startSeconds: 562.5, endSeconds: 565.5 },
+    { item: 10, label: 'S103 plate moved bottom-left clear of the annotation label', startSeconds: 589.7, endSeconds: 592.5 },
+    { item: 10, label: 'S104 volume chart labels scaled explicitly and inside the frame', startSeconds: 595.5, endSeconds: 598.5 },
+  ],
 };
 
 function sha256(file) { return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'); }
