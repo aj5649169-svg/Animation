@@ -150,7 +150,7 @@ async function main() {
   try {
     const fixRes = fix.runMinuteChecks(minute, file, shots);
     report.checks.fixChecks = fixRes;
-    for (const k of ['partialBlackBand', 'crowdLayout', 'labelSize', 'emptySky']) {
+    for (const k of ['partialBlackBand', 'crowdLayout', 'labelSize', 'labelLayout', 'emptySky']) {
       if (fixRes[k] && fixRes[k].pass === false) report.issues.push({ severity: 'high', stage: 'fixcheck', check: k, detail: JSON.stringify(fixRes[k]).slice(0, 900) });
     }
   } catch (e) {

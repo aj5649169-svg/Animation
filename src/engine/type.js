@@ -32,17 +32,48 @@ function clampFont(font, min = MIN_LABEL_PX) {
 
 function fontSizePx(font) { return parseFont(font).size; }
 
-function recordLabel(text, font) {
+function recordLabel(text, font, box) {
   if (!capture) return;
   const size = fontSizePx(font);
-  capture.push({
+  const rec = {
     text: String(text),
     font: String(font),
     designPx: size,
     at360EmPx: +(size * 360 / DESIGN_WIDTH).toFixed(2),
     at360CapPx: +(size * 0.72 * 360 / DESIGN_WIDTH).toFixed(2),
     at1080Px: size,
-  });
+  };
+  if (box) rec.box = { x: +box.x.toFixed(1), y: +box.y.toFixed(1), w: +box.w.toFixed(1), h: +box.h.toFixed(1) };
+  capture.push(rec);
+}
+
+// Planned-shot label layout check (M06-M16): every drawn label box must stay inside the
+// 1920x1080 frame (5 px margin) and must not overlap another label box by more than 25%
+// of the smaller box. Labels recorded without a box (legacy scene label capture) are skipped.
+function checkLabelLayout(labels) {
+  const W = DESIGN_WIDTH, H = 1080, M = 5;
+  const items = (labels || []).filter((l) => l && l.box && l.text && String(l.text).trim());
+  const overflow = [];
+  for (const l of items) {
+    const b = l.box;
+    if (b.x < M || b.y < M || b.x + b.w > W - M || b.y + b.h > H - M) {
+      overflow.push({ text: String(l.text).slice(0, 40), box: b });
+    }
+  }
+  const overlaps = [];
+  for (let i = 0; i < items.length; i++) {
+    for (let j = i + 1; j < items.length; j++) {
+      const a = items[i].box, b = items[j].box;
+      const ix = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+      const iy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+      if (ix <= 0 || iy <= 0) continue;
+      const inter = ix * iy, small = Math.min(a.w * a.h, b.w * b.h);
+      if (small > 0 && inter / small > 0.25) {
+        overlaps.push({ a: String(items[i].text).slice(0, 28), b: String(items[j].text).slice(0, 28), frac: +(inter / small).toFixed(2) });
+      }
+    }
+  }
+  return { pass: items.length > 0 && overflow.length === 0 && overlaps.length === 0, checked: items.length, overflow: overflow.slice(0, 8), overlaps: overlaps.slice(0, 8), overflowCount: overflow.length, overlapCount: overlaps.length };
 }
 
 // Break a long label into at most `maxLines` lines that fit maxWidth at the given font.
@@ -143,5 +174,5 @@ function drawPlate(ctx, x, y, w, h, title, sub, accent, alpha, align = 'left') {
 module.exports = {
   MIN_LABEL_PX, DESIGN_WIDTH, CHECK_360_MIN_EM_PX, CHECK_1080_MIN_PX,
   clampFont, fontSizePx, recordLabel, beginLabelCapture, endLabelCapture, isCapturing,
-  drawChip, drawPlate, wrapLines,
+  drawChip, drawPlate, wrapLines, checkLabelLayout,
 };

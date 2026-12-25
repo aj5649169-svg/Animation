@@ -3,7 +3,7 @@ const path = require('path');
 const { GlobalFonts } = require('@napi-rs/canvas');
 const { PAL, rgba } = require('../art/palette');
 const { makeRng, clamp, TAU } = require('./util');
-const { clampFont, recordLabel } = require('./type');
+const { clampFont, recordLabel, fontSizePx } = require('./type');
 
 let fontsReady = false;
 function registerFonts() {
@@ -81,11 +81,22 @@ function drawText(ctx, text, x, y, opt = {}) {
   }
   const { font = '400 32px "EB Garamond"', fill = PAL.ink, alpha = 1, align = 'left', baseline = 'alphabetic',
     tracking = 0, stroke = null, strokeWidth = 2, shadow = null, rotate = 0 } = opt;
-  const baseFont = opt.min === 0 ? font : clampFont(font, opt.min || undefined);
+  // Artist/map micro-text (opt.artText, min 0, or a font under 32 px) is drawn at its designed
+  // size and is not counted as a label; every label >= 32 px is clamped to MIN_LABEL_PX and recorded.
+  const rawSize = fontSizePx(font);
+  const artText = opt.artText === true || opt.min === 0 || rawSize < 32;
+  const baseFont = artText ? font : clampFont(font, opt.min || undefined);
+  const sizePx = fontSizePx(baseFont);
   ctx.save();
   ctx.globalAlpha *= alpha;
   ctx.font = baseFont;
-  recordLabel(text, baseFont);
+  if (!artText) {
+    const tw = ctx.measureText(String(text)).width + (tracking ? tracking * Math.max(0, String(text).length - 1) : 0);
+    let bx = x;
+    if (align === 'center') bx = x - tw / 2; else if (align === 'right') bx = x - tw;
+    const by = baseline === 'middle' ? y - sizePx * 0.62 : baseline === 'top' ? y - sizePx * 0.18 : y - sizePx * 0.88;
+    recordLabel(text, baseFont, { x: bx, y: by, w: tw, h: sizePx * 1.14 });
+  }
   ctx.textBaseline = baseline;
   ctx.textAlign = tracking ? 'left' : align;
   ctx.translate(x, y);

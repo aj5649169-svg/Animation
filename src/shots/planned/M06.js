@@ -37,9 +37,9 @@ module.exports = [
     template: 'template.splitCompare', shot: {
       t0: 329.8, t1: 335.8,
       left: [L('set.title.backdrop', { overscan: 1.02 }), L('action.idle', { x: 480, groundY: 790, scale: 2.2, seed: 2 }),
-        OV('overlay.barcode', { x: 150, y: 280, w: 640, h: 120, pattern: 'main', label: 'worker A · barcode' })],
+        OV('overlay.barcode', { x: 150, y: 350, w: 640, h: 120, pattern: 'main', label: 'worker A · barcode' })],
       right: [L('set.title.backdrop', { overscan: 1.02 }), L('action.idle', { x: 1440, groundY: 790, scale: 2.2, dir: -1, seed: 8 }),
-        OV('overlay.barcode', { x: 1130, y: 280, w: 640, h: 120, pattern: 'main', label: 'worker B · barcode' })],
+        OV('overlay.barcode', { x: 1130, y: 350, w: 640, h: 120, pattern: 'main', label: 'worker B · barcode' })],
       overlays: [plate('they scan the barcode', 'conceptual overlay'), OV('overlay.arrow', { x1: 850, y1: 620, x2: 1080, y2: 620, color: CYAN, progressFrom: true }), foot('conceptual explanation · chemical barcode')] } },
   { id: 'S64', minute: 'M06', start: 20150, end: 20490, title: 'Barcode match: two workers tap antennae and pass without fighting',
     template: 'template.closeUp', shot: {

@@ -20,9 +20,9 @@ module.exports = [
     template: 'template.splitCompare', shot: {
       t0: 370.4, t1: 375.8,
       left: [L('set.title.backdrop', { overscan: 1.02 }), L('action.idle', { x: 480, groundY: 780, scale: 2.2, seed: 3 }),
-        OV('overlay.barcode', { x: 140, y: 280, w: 660, h: 130, pattern: 'main', label: 'main empire' })],
+        OV('overlay.barcode', { x: 140, y: 350, w: 660, h: 130, pattern: 'main', label: 'main empire' })],
       right: [L('set.title.backdrop', { overscan: 1.02 }), L('action.idle', { x: 1440, groundY: 780, scale: 2.2, dir: -1, seed: 9 }),
-        OV('overlay.barcode', { x: 1120, y: 280, w: 660, h: 130, pattern: 'shifted', shift: 0.16, label: 'Lake Hodges' })],
+        OV('overlay.barcode', { x: 1120, y: 350, w: 660, h: 130, pattern: 'shifted', shift: 0.16, label: 'Lake Hodges' })],
       overlays: [plate('slightly different barcode', 'conceptual overlay'), foot('conceptual · barcode pattern is illustrative')] } },
   { id: 'S71', minute: 'M07', start: 22550, end: 22900, title: 'Shifted scent reads as enemy: target reticle and fracture line on the county map',
     template: 'template.mapPlate', shot: {

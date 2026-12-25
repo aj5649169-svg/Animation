@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { overlaps: crowdOverlaps, minPitch, ROW_MIN_GAP } = require('./engine/crowd');
-const { MIN_LABEL_PX, CHECK_360_MIN_EM_PX, CHECK_1080_MIN_PX, beginLabelCapture, endLabelCapture } = require('./engine/type');
+const { MIN_LABEL_PX, CHECK_360_MIN_EM_PX, CHECK_1080_MIN_PX, beginLabelCapture, endLabelCapture, checkLabelLayout } = require('./engine/type');
 
 // Shot ids per check, keyed by minute. Ranges are resolved from the minute's shot table.
 const CAMERA_MOVE_SHOTS = {
@@ -279,6 +279,7 @@ function sampleMinuteAudit(minute) {
   const ctx = canvas.getContext('2d');
   const seen = new Map();
   const crowds = [];
+  const framesAudit = [];
   let framesDrawn = 0;
   for (const shot of shotsForMinute(minute)) {
     const span = shot.end - shot.start;
@@ -302,13 +303,14 @@ function sampleMinuteAudit(minute) {
       const labels = endLabelCapture();
       ctx.restore();
       framesDrawn++;
+      framesAudit.push({ shot: shot.id, t: +(f / FPS).toFixed(2), labels });
       for (const l of labels) {
         const key = l.text + '|' + l.designPx;
         if (!seen.has(key)) seen.set(key, Object.assign({ shot: shot.id }, l));
       }
     }
   }
-  return { labels: Array.from(seen.values()), crowds, framesDrawn };
+  return { labels: Array.from(seen.values()), crowds, frames: framesAudit, framesDrawn };
 }
 
 function runMinuteChecks(minute, file, shots, opt = {}) {
@@ -364,8 +366,31 @@ function runMinuteChecks(minute, file, shots, opt = {}) {
   if (audit) {
     out.labelSize = checkLabelSizes(audit.labels, opt);
     out.labelSize.framesDrawn = audit.framesDrawn;
+    // Planned minutes (M06-M16): labels must also stay inside the frame and not overlap.
+    if (!CROWD_SHOTS[minute] && minute !== 'M05') {
+      const overflow = [], overlaps = [];
+      let checked = 0, framesWith = 0;
+      for (const fr of audit.frames || []) {
+        const r = checkLabelLayout(fr.labels);
+        checked += r.checked;
+        if (r.checked > 0) framesWith++;
+        for (const o of r.overflow) overflow.push(Object.assign({ shot: fr.shot, t: fr.t }, o));
+        for (const o of r.overlaps) overlaps.push(Object.assign({ shot: fr.shot, t: fr.t }, o));
+      }
+      out.labelLayout = {
+        pass: framesWith > 0 && overflow.length === 0 && overlaps.length === 0,
+        checked, framesChecked: framesWith,
+        overflowCount: overflow.length, overlapCount: overlaps.length,
+        overflow: overflow.slice(0, 8), overlaps: overlaps.slice(0, 10),
+        note: 'Per sampled frame: every label box stays inside 1920x1080 (5 px margin) and no two labels overlap by more than 25% of the smaller box.',
+      };
+      out.labelLayout.framesDrawn = audit.framesDrawn;
+    } else {
+      out.labelLayout = { pass: true, skipped: true, reason: 'label layout check applies to planned minutes M06-M16' };
+    }
   } else {
     out.labelSize = { pass: false, error: auditError };
+    out.labelLayout = { pass: false, error: auditError };
   }
 
   // 4. empty sky
@@ -378,7 +403,7 @@ function runMinuteChecks(minute, file, shots, opt = {}) {
   } else {
     out.emptySky = { pass: true, skipped: true, reason: 'no item-11 times in this minute' };
   }
-  out.pass = !!(out.partialBlackBand.pass && out.crowdLayout.pass && out.labelSize.pass && out.emptySky.pass);
+  out.pass = !!(out.partialBlackBand.pass && out.crowdLayout.pass && out.labelSize.pass && out.emptySky.pass && out.labelLayout.pass);
   return out;
 }
 
