@@ -313,13 +313,16 @@ function sampleMinuteAudit(minute) {
 
 function runMinuteChecks(minute, file, shots, opt = {}) {
   const out = { thresholds: DEFAULTS };
+  // Master files are minute-local (0..60 s); shot tables use absolute timeline seconds.
+  const { MINUTES } = require('./shots/m01');
+  const minuteStart = MINUTES[minute].start / 60;
   // 1. camera-move black band
   const camRanges = (CAMERA_MOVE_SHOTS[minute] || []).map((id) => shotRange(shots, id)).filter(Boolean);
   // S47 hand-off range is checked explicitly at 240.0-241.7
   if (minute === 'M05') camRanges.push({ id: 'S47-handoff', start: 240.0, end: 241.7 });
   const camSamples = [];
   for (const rg of camRanges) {
-    for (const s of sampleGrayRange(file, rg.start, rg.end, { fps: 2 })) camSamples.push(Object.assign({ range: rg.id }, s));
+    for (const s of sampleGrayRange(file, rg.start - minuteStart, rg.end - minuteStart, { fps: 2 })) camSamples.push(Object.assign({ range: rg.id }, s));
   }
   out.partialBlackBand = evaluatePartialBlackBand(camSamples, opt);
   out.partialBlackBand.ranges = camRanges.map((r) => `${r.id} ${r.start.toFixed(2)}-${r.end.toFixed(2)}`);
@@ -361,7 +364,7 @@ function runMinuteChecks(minute, file, shots, opt = {}) {
   // 4. empty sky
   const skyRanges = EMPTY_SKY_RANGES[minute] || [];
   const skySamples = [];
-  for (const rg of skyRanges) for (const s of sampleGrayRange(file, rg.start, rg.end, { fps: 1, width: 480, height: 270 })) skySamples.push(s);
+  for (const rg of skyRanges) for (const s of sampleGrayRange(file, rg.start - minuteStart, rg.end - minuteStart, { fps: 1, width: 480, height: 270 })) skySamples.push(s);
   if (skyRanges.length) {
     out.emptySky = evaluateEmptySky(skySamples, opt);
     out.emptySky.ranges = skyRanges.map((r) => `${r.start.toFixed(2)}-${r.end.toFixed(2)}`);

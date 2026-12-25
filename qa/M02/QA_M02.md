@@ -1,83 +1,60 @@
-# QA report — Minute 02 (S13–S22, [3600, 7200) = 01:00.000–02:00.000)
+# QA report — Minute M02 (S13–S22, [3600, 7200) = 01:00.000–02:00.000)
+
+RULES v4 re-pass after the FIXES-M01-M04 pass (supervisor Buffy, 2026-12-26 IST).
 
 | Field | Value |
 |---|---|
 | Deliverable | `out/M02/M02.mp4` (private 4K60 master; not stored in the public repo) |
-| SHA-256 | `bb11d0476becb68b11909e150eb02fd8fdcd1473066971a6aa5d51dc482c38f4` |
-| Bytes | 130,143,799 (130.14 MB) |
-| Render manifest | built 2026-12-24T21:43:20.156Z, 4 chunks of 900 frames (15 s): 3600–4500 (177.1 s, 5.08 fps), 4500–5400 (138.1 s, 6.52 fps), 5400–6300 (152.1 s, 5.92 fps), 6300–7200 (270.2 s, 3.33 fps); final `fpsSustained` 4.405 |
-| Automated QA | `AUTOMATED_CHECKS_PASS_REVIEW_PENDING` — checked 2026-12-24T21:51:21.076Z by `src/qa.js` |
-| Review proxy (public, GitHub) | `review/M02_proxy.mp4` — 1280×720, h264 High, yuv420p, 60/1 fps, 3600 frames, 60.000 s, **no audio stream**, 3,731,978 bytes (< 4 MB), 490 kb/s, sha256 `219d56b83f499ffa3690b469c77273be3aa7519a4804d40a49ebb622fa5d69ce`; metadata `review/M02_proxy.json` |
-| Evidence in repo | this file, `qa_automated.json`, `scene_details.json`, 6 contact sheets, 30 boundary frames (`frames/`), 4 native 4K crops (`crops/`), `drive_bundle.json`, `checkpoint.json` |
+| SHA-256 | `f9d45383cdc9605db2093b8b07611c2c249f57f40f669aabe7823cc5c98617b3` |
+| Bytes | 131,992,277 |
+| Render manifest | built 2026-12-25T21:08:52.603Z; 4 chunks of 900 frames; fpsSustained 8.095 |
+| Audio muxed | yes — private/input/narration.mp3, AAC 48 kHz stereo |
+| Automated QA | `AUTOMATED_CHECKS_PASS_REVIEW_PENDING` — checked 2026-12-25T21:23:20.530Z by `src/qa.js` |
+| Proxy evidence (committed JSON) | `review/M02_proxy.json` — file `M02_review_1280x720_30fps.mp4` (off-repo: build machine `/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M02_review_1280x720_30fps.mp4` + Drive folder `1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ`), 1280×720, 30/1 fps, 1800 frames, 60 s, 17,409,181 B, sha256 `aa75fb513c721058c47bcfb6d2d95686245daf3eb776050b3dab495b39613355`, audio streams 0, decode pass true |
+| Review proxy video | Not in the public repo (repoPath null). Build machine path: `/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M02_review_1280x720_30fps.mp4`. Drive folder: Review (`1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ`). |
+| Scene detail counts | S13 109/217, S14 125/257, S15 153/217, S16 179/217, S17 118/151, S18 127/217, S19 100/170, S20 133/217, S21 176/217, S22 181/217 |
 
 ## 1. Format conformance (ffprobe + decode)
 
 | Check | Measured | Result |
 |---|---|---|
-| Video codec / profile / level | h264 / High / 52 (High@5.2) | true |
-| Resolution | 3840×2160 (native 3840×2160) | true |
-| Pixel format / colour | yuv420p, bt709/bt709/bt709 | true |
-| Frame rate | r_frame_rate 60/1, avg_frame_rate 60/1 | true |
-| Frame count / duration | 3600 frames counted, 60.000000 s (expected 3600 / 60.000) | true |
-| Video bitrate | 17.14 Mb/s (H.264 High@5.2, libx264 veryfast, CRF 17) | — |
-| Audio | aac LC, 48000 Hz, 2 ch, 60.000000 s, 199.3 kb/s | true |
-| A/V start drift | 0 frames | true |
-| Full decode (all frames + audio) | exit 0, stderr empty: True | true |
+| Video | h264 High@52, 3840×2160, yuv420p, bt709 | true |
+| Frame rate / frames / duration | 60/1 / 60/1, 3600 frames, 60.000000 s | true |
+| Audio | aac 48000 Hz 2 ch 60.000000 s | true |
+| A/V drift | 0 frames | true |
+| Full decode | exit 0, stderr "" | true |
+| PTS | monotonic true, min gap 0.016666, max gap 0.016667, max deviation 0.000001 | true |
+| Motion | mean luma 48.66–179.88; black frames 0; diff median 0.337; frozen runs []; abrupt jumps >28: 6 | ok |
+| Automated issues | none | PASS |
 
-## 2. PTS / timing
+## 2. New RULES v4 fix regression checks (src/qa_fixchecks.js)
 
-- frames with PTS: 3600; strictly monotonic: True; min gap 0.016666 s, max gap 0.016667 s; max deviation from 1/60 s: 1e-06 s. Pass: **true**. Every frame is rendered from the scene model at its own time f/60; no duplicated or interpolated frames.
+- **Partial black band on camera moves**: ranges ["S20 102.30-105.50","S21 105.50-113.80","S22 113.80-120.00"]; 35 frames sampled at 2 fps (320×180 gray); edge-band threshold < 16 luma with centre >= 50; hits: **0** → PASS.
+- **Crowd overlap/blob**: shots ["S20","S21","S22"]; 9 live scene layout samples (scene.crowdAt), up to 48 workers each; minPitch inside each depth row and ROW_MIN_GAP (24 px) between rows sharing horizontal space; hits: **0** → PASS.
+- **Label size at 360 px wide and 1080p**: 42 unique labels captured from live scene draws (30 frames); minimum design size 56 px → 10.5 px em at 360 px wide (min 10) and 56 px at 1080p (min 56); violations: **0** → PASS.
+- **Empty-sky check** on the FIXES item 11 times ["118.00-120.00"]: 2 frames; upper-right sky band (x 0.46–0.98, y 0.01–0.17) needs edge fraction >= 0.012 or std >= 18; worst frame {"t":58,"mean":70.27,"std":20.88,"edgeFraction":0.088}; flagged: **0** → PASS.
 
-## 3. Picture scan (192×108 luma, every frame)
+## 3. Fixed-range 1280×720 30 fps previews (build machine, hashed in review/M02_proxy.json)
 
-- Frames analysed: 3600; mean luma 44.85–182.64; frame-diff median 0.357, min 0, max 98.674.
-- Black frames: 0.
-- Frozen runs (≥20 frames below 0.08): **0** [].
-- Abrupt jumps over 28: 6 — all on intentional cut frames (minute-local frames 105, 510, 1260, 1860, 1980, 2538 = 61.75 s, 68.50 s, 81.00 s, 91.00 s, 93.00 s, 102.30 s); unexpected jumps off cuts: 0.
-- Automated issues list: [].
+| Item | Range | File (work/fix_previews) | Frames | Seconds | Bytes | SHA-256 | Decode |
+|---|---|---|---|---|---|---|---|
+| 3 | 102.4–105.4 s | `M02_01_item3_102.4-105.4s_1280x720_30fps.mp4` | 90 | 3 | 1,035,072 | `5ca0aff78e6c52c08e03b37c47c5c89dc85177292106205bfa0cdddef9df99c2` | pass |
+| 3 | 105.6–113.7 s | `M02_02_item3_105.6-113.7s_1280x720_30fps.mp4` | 243 | 8.1 | 4,177,327 | `397e262e413228f04e34ee348cc577e46fd1871b4113e32e0e117bd5cb538680` | pass |
+| 3 | 113.9–119.95 s | `M02_03_item3_113.9-120.0s_1280x720_30fps.mp4` | 182 | 6.067 | 1,694,900 | `401084e97969a7d8b2d9c5dadba5da8335a55784444c550144135b912bd819f8` | pass |
 
-## 4. Scene detail counts (designed foreground / background elements, excluding main subject)
+## 4. FIXES-M01-M04 changes applied in this minute
 
-| Shot | Range (frames) | fg | bg | Pass |
-|---|---|---|---|---|
-| S13 | 3600–3705 | 109 | 217 | PASS |
-| S14 | 3705–4110 | 125 | 257 | PASS |
-| S15 | 4110–4440 | 153 | 217 | PASS |
-| S16 | 4440–4860 | 179 | 217 | PASS |
-| S17 | 4860–5460 | 118 | 151 | PASS |
-| S18 | 5460–5580 | 127 | 217 | PASS |
-| S19 | 5580–6138 | 100 | 170 | PASS |
-| S20 | 6138–6330 | 133 | 217 | PASS |
-| S21 | 6330–6828 | 176 | 217 | PASS |
-| S22 | 6828–7200 | 181 | 217 | PASS |
+- Item 3 — S20/S21/S22 dense rows: `src/scenes/m02_side.js` — S20 3 depth rows re-pitched (min 134 px); S21 4 depth rows (y 794/826/860/896), 6 per side per row at pitch 116 px and safe 58·s front offset; workers walk in their own lanes (travel constant per row) so lanes never converge. S22 re-laid as 4 depth rows of pre-computed slots (12 old + 20 arrivals + 6 holders), all within-row pitches above minPitch and row gaps >= 24 px.
+- Item 11 — S22 closer framing: camera zoom raised to 1.24–1.32 centred at y 560 (less empty sky, larger ants); background is the shared `src/art/pavement.js` layer.
+- Item 10 — Labels at 56 px minimum via shared typography; title plates auto-height and chips moved below plates (no plate/chip overlap).
 
-Every shot clears the 100/100 rule; the tightest is S19 at exactly 100 foreground (30 survey crosses, 24 border posts, 16 road markers, 12 parcel stakes, 12 corner brackets, 6 objective flags).
+## 5. Review status and limits
 
-## 5. Defects found and fixed before/after the render
+- Audio listen: **UNVERIFIED** (agent cannot listen; stream/decode/drift checks only). Needs a human listen on the private master.
+- Visual review: agent review of rendered preview frames and the fixed-range 1280×720 30 fps preview clips (not human playback).
+- Drive QA bundle: `qa/M02/drive_bundle.json` keeps the earlier real Drive upload entries for this minute; no new Drive upload was made during the fix pass, so the bundle is the historical QA bundle, not a re-upload of this re-pass.
+- No video file was added to the public repo: the proxy and fixed-range previews stay under gitignored `work/` on the build machine and in the Drive Review folder.
 
-| ID | Stage | Defect | Root cause | Fix | Verification |
-|---|---|---|---|---|---|
-| M2-D1 | preview | S17 rolling estimate ghosted over the baked number and its hairline crossed the subline | counter/hairline drawn in screen space while the layer is drawn under the camera zoom | counter drawn inside the camera transform in layer space; hairline removed | preview re-shot (f5160, f5400) and QA frame review: one clean number |
-| M2-D2 | preview | S19/S20 objective flags invisible | flags were baked into the map layer, then covered by the overlay tiles | flags redrawn in the overlay on captured tiles as the front passes | preview f6000/f6120: six flags planted on taken tiles |
-| M2-D3 | preview | map footers touched the frame edge | right-aligned at x=1800 over the border | moved to x=1770 / 1768 | preview f5688/f6000 |
-| M2-D4 | motion probe | S14 frozen runs 63.67–64.63 s and 65.12–65.80 s (61 and 42 frames) | camera plateau between pull-out and final push + ease-in/out on the line draw | continuous slow push from 63.15 s and a linear draw-on | 192×108 probe over S14: 0 runs, median diff 0.77 / 0.60 |
-| M2-D5 | QA tool | boundary frames empty and 6 cuts flagged as unexpected for M02 | `src/qa.js` used absolute shot frames for minute-local motion frames and for ffmpeg seek times | cut set and boundary seeks converted to minute-local (`s.start - range.start`) | QA re-run: 30 boundary frames written, unexpectedJumps 0 |
-| M2-D6 | QA tool | `make_checkpoint.py` stored the Drive bundle document, not its `files` array | JSON document passed straight through | unwrap `files`, keep document in `driveBundleSource` | gate accepted the array; unit tests 13/13 |
+## 6. Evidence files in this folder
 
-## 6. Visual review of the rendered master (agent, frames only)
-
-- Contact sheets 0–60 s (1 s steps) and 30 shot-boundary frames from `out/M02/M02.mp4` were reviewed with the 4 native 4K crops: S14 map + line + callout, S17 estimate counter + ESTIMATE badge, S19 captured tiles + flags + posts, S22 fresh pile at the line.
-- Confirmed in the rendered file: S13 matches the M01 S12 exit state; S14 line with 30 mile ticks + scale bar; S15/S16 one world (seed m02-s15, pebble at the line) with columns arriving and falling without vanishing; S17 counter lands on 30,000,000 with the estimate note; S18 locked camera with morning→evening tint; S19 push + tile flips + arrow; S20 clash pulses + braced workers; S21 five year ticks + permanent stalemate plate; S22 yesterday→today light + pile + 'the line has not moved'.
-- Visual review is by agent on frames; no human played the file with audio.
-
-## 7. Checkpoint, PASS criteria and sound
-
-- Automated QA: **PASS** (`AUTOMATED_CHECKS_PASS_REVIEW_PENDING`); open defects: 0.
-- PASS rule (owner change 21:03Z): master hash + ffprobe/decode evidence in the checkpoint cross-checked against `qa/M02/qa_automated.json`; audio-free review proxy `review/M02_proxy.mp4` (<4 MB, 1280×720, 60/1, 0 audio streams); Drive QA bundle of text/JSON/images with real ids (`qa/M02/drive_bundle.json`); QA report; verified commit on the remote branch. No Drive video link is claimed.
-
-| Reviewer | Role | Verdict |
-|---|---|---|
-| Agent (Freebuff) | automated QA + frame review | automated PASS; visual PASS on frames; audio UNVERIFIED |
-| Human | listen to full minute on the private master, confirm look/mix | **PENDING** |
-
-*Generated from measured JSON by `work/make_qa_md_m02.py`.*
+`QA_M02.md`, `STATUS.txt`, `contact_00_10.jpg`, `contact_10_20.jpg`, `contact_20_30.jpg`, `contact_30_40.jpg`, `contact_40_50.jpg`, `contact_50_60.jpg`, `drive_bundle.json`, `gate_allow_demo.txt`, `qa_automated.json`, `scene_details.json`, `checkpoint.json`, `frames/` (30 shot-boundary frames), `crops/`.
