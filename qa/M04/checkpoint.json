@@ -9,16 +9,17 @@
     "narration.mp3": "ec2bdcd0fb0edd76326888655119a6529b9097359e257b16212fc261b19741fa",
     "visual_direction.png": "66197a47d872c95245e06b3cbb6975fa0edaad583bd3c4e7ba0e735faf953f78",
     "RULES.txt": "b579839daf17515d870f26fd53496f6f5238d49744f483009b2f5783e4aacb84",
+    "RULES-v4.txt": "f6001bd57e92fe393bdf4a21e178cfa0bb067bce9c7bb6061fa2d594100856ee",
     "00-START-HERE.txt": "2de42d140a396a378d392c9461e78d0cae6d66d47045511638e2650ef1870035",
     "Freebuff-Launch.txt": "779f42cbf18032d051e1b90440fdde8fc4aced652ae43f324907e5706dd23f90"
   },
-  "outputHash": "be9b267852f59d72fa6673eb2d6f647f448bf459428f0ee3fd5c085f146dd005",
-  "outputBytes": 85563215,
+  "outputHash": "ebbf16055d359adb4ec9405706263ccf94c5ecfffa82a60cff94a0c84b573c70",
+  "outputBytes": 107009034,
   "outputFile": "out/M04/M04.mp4",
   "videoLink": null,
   "master": {
-    "sha256": "be9b267852f59d72fa6673eb2d6f647f448bf459428f0ee3fd5c085f146dd005",
-    "bytes": 85563215,
+    "sha256": "ebbf16055d359adb4ec9405706263ccf94c5ecfffa82a60cff94a0c84b573c70",
+    "bytes": 107009034,
     "frames": 3600,
     "durationSeconds": 60.0,
     "probe": {
@@ -33,7 +34,7 @@
         "avg_frame_rate": "60/1",
         "nb_read_frames": "3600",
         "duration": "60.000000",
-        "bit_rate": "11193787",
+        "bit_rate": "14053230",
         "color_space": "bt709",
         "color_primaries": "bt709",
         "color_transfer": "bt709"
@@ -52,31 +53,436 @@
     "ptsMonotonic": true,
     "ptsPass": true,
     "blackFrames": 0,
-    "videoBitrate": 11193787,
+    "videoBitrate": 14053230,
     "audioBitrate": 202735,
     "avDriftFrames": 0,
     "qaJson": {
       "path": "qa/M04/qa_automated.json",
-      "sha256": "1d04c209f28dcd97217de6be4de2b050ed69d484313af9fd8aa5a522b4373108"
+      "sha256": "28119e0937387a89c3abf14806a4a676df17452e9250cc7aaf10afb5506656e9"
     },
-    "note": "4K master stays local and private (contains private narration audio); its hash and ffprobe/decode evidence are the record. A watchable audio-free proxy is committed at review/."
+    "note": "4K master stays local and private (contains private narration audio); its hash and ffprobe/decode evidence are the record. Proxy evidence is review/<M>_proxy.json; the preview video stays on the build machine and in Drive."
   },
   "reviewProxy": {
-    "path": "review/M04_proxy.mp4",
-    "sha256": "d61a1f0bf2dba6d3c8f9f0ea57848cf059d0db9a7787c62996b1dcf4fc5d35df",
-    "bytes": 3660571,
+    "format": "proxy-json",
+    "path": "review/M04_proxy.json",
+    "jsonSha256": "b56be21ca114326a7332a97c19505d6a7cda27f425da62c21a2b52baad01dadf",
+    "fileName": "M04_review_1280x720_30fps.mp4",
+    "sha256": "cdf1917e57850af3bb04e32f1c56babd44c95d6d885b16ba3f624036f8d24f05",
+    "bytes": 14521370,
+    "durationSeconds": 60,
     "width": 1280,
     "height": 720,
-    "fps": "60/1",
-    "frames": 3600,
-    "codec": "h264",
-    "profile": "High",
-    "pixFmt": "yuv420p",
+    "fps": "30/1",
+    "avgFps": "30/1",
+    "frames": 1800,
+    "video": {
+      "index": 0,
+      "codec_name": "h264",
+      "profile": "High",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "duration": "60.000000",
+      "bit_rate": "1933665",
+      "nb_read_frames": "1800"
+    },
+    "audio": [],
     "audioStreams": 0,
-    "sizeUnder4MB": true,
-    "bitrateKbps": 490,
-    "passes": 2,
-    "note": "Audio-free review proxy committed on the branch; watch from GitHub. No video is uploaded to Drive and no Drive video link is claimed."
+    "decode": {
+      "cmd": "ffmpeg -v error -xerror -i FILE -f null -",
+      "exitCode": 0,
+      "stderr": "",
+      "pass": true
+    },
+    "localPath": "/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M04_review_1280x720_30fps.mp4",
+    "driveFolderId": "1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ",
+    "driveFolderName": "Review",
+    "fixedRangePreviews": [
+      {
+        "item": 5,
+        "label": "S35 raft on the chart: top-down ant rig, distinct queens",
+        "startSeconds": 180.1,
+        "endSeconds": 184.2,
+        "fileName": "M04_01_item5_180.1-184.2s_1280x720_30fps.mp4",
+        "localPath": "/workspace/chats/edbb036182061c99e74f92f1/work/fix_previews/M04_01_item5_180.1-184.2s_1280x720_30fps.mp4",
+        "bytes": 2014761,
+        "sha256": "28ece0cc278816f0503c8fd9884d2e4b367cf98f563938caab19e497f20861d5",
+        "durationSeconds": 4.1,
+        "width": 1280,
+        "height": 720,
+        "fps": "30/1",
+        "avgFps": "30/1",
+        "frames": 123,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "duration": "4.100000",
+          "bit_rate": "3927217",
+          "nb_read_frames": "123"
+        },
+        "audio": [],
+        "audioStreams": 0,
+        "decode": {
+          "cmd": "ffmpeg -v error -xerror -i FILE -f null -",
+          "exitCode": 0,
+          "stderr": "",
+          "pass": true
+        }
+      },
+      {
+        "item": 6,
+        "label": "S36 South America chart: shaped clouds replace dark smudges, raft rig",
+        "startSeconds": 184.4,
+        "endSeconds": 189.9,
+        "fileName": "M04_02_item6_184.4-189.9s_1280x720_30fps.mp4",
+        "localPath": "/workspace/chats/edbb036182061c99e74f92f1/work/fix_previews/M04_02_item6_184.4-189.9s_1280x720_30fps.mp4",
+        "bytes": 1120280,
+        "sha256": "654c61ad310daf765d033f5d9ad1b7bd6cdb8650b310fabdc575e99e7edff2ec",
+        "durationSeconds": 5.5,
+        "width": 1280,
+        "height": 720,
+        "fps": "30/1",
+        "avgFps": "30/1",
+        "frames": 165,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "duration": "5.500000",
+          "bit_rate": "1625905",
+          "nb_read_frames": "165"
+        },
+        "audio": [],
+        "audioStreams": 0,
+        "decode": {
+          "cmd": "ffmpeg -v error -xerror -i FILE -f null -",
+          "exitCode": 0,
+          "stderr": "",
+          "pass": true
+        }
+      },
+      {
+        "item": 6,
+        "label": "S37 chart: shaped drifting clouds",
+        "startSeconds": 190.1,
+        "endSeconds": 195.6,
+        "fileName": "M04_03_item6_190.1-195.6s_1280x720_30fps.mp4",
+        "localPath": "/workspace/chats/edbb036182061c99e74f92f1/work/fix_previews/M04_03_item6_190.1-195.6s_1280x720_30fps.mp4",
+        "bytes": 975315,
+        "sha256": "6e7c40c5648a19d540b5403a3198831889288736ed98f4a5f8a78e58b0a0e395",
+        "durationSeconds": 5.5,
+        "width": 1280,
+        "height": 720,
+        "fps": "30/1",
+        "avgFps": "30/1",
+        "frames": 165,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "duration": "5.500000",
+          "bit_rate": "1415093",
+          "nb_read_frames": "165"
+        },
+        "audio": [],
+        "audioStreams": 0,
+        "decode": {
+          "cmd": "ffmpeg -v error -xerror -i FILE -f null -",
+          "exitCode": 0,
+          "stderr": "",
+          "pass": true
+        }
+      },
+      {
+        "item": 7,
+        "label": "S38 hold: SUGAR/COFFEE/PRODUCE boards clear above workers",
+        "startSeconds": 195.8,
+        "endSeconds": 200.95,
+        "fileName": "M04_04_item7_195.8-200.9s_1280x720_30fps.mp4",
+        "localPath": "/workspace/chats/edbb036182061c99e74f92f1/work/fix_previews/M04_04_item7_195.8-200.9s_1280x720_30fps.mp4",
+        "bytes": 1691784,
+        "sha256": "94a41f5f6b0b6fb886e273fb72ea461be36cd72a1d6322fa5453b1631fc79c5b",
+        "durationSeconds": 5.167,
+        "width": 1280,
+        "height": 720,
+        "fps": "30/1",
+        "avgFps": "30/1",
+        "frames": 155,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "duration": "5.166667",
+          "bit_rate": "2615885",
+          "nb_read_frames": "155"
+        },
+        "audio": [],
+        "audioStreams": 0,
+        "decode": {
+          "cmd": "ffmpeg -v error -xerror -i FILE -f null -",
+          "exitCode": 0,
+          "stderr": "",
+          "pass": true
+        }
+      },
+      {
+        "item": 8,
+        "label": "S39 stowaways: shared top-down ant rig in the crate",
+        "startSeconds": 201.1,
+        "endSeconds": 205.7,
+        "fileName": "M04_05_item8_201.1-205.7s_1280x720_30fps.mp4",
+        "localPath": "/workspace/chats/edbb036182061c99e74f92f1/work/fix_previews/M04_05_item8_201.1-205.7s_1280x720_30fps.mp4",
+        "bytes": 2270124,
+        "sha256": "1a2c9d6afabe36986dbef05e4bf210e5aee74dfd7269ed71c8794c50aecab111",
+        "durationSeconds": 4.6,
+        "width": 1280,
+        "height": 720,
+        "fps": "30/1",
+        "avgFps": "30/1",
+        "frames": 138,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "duration": "4.600000",
+          "bit_rate": "3944184",
+          "nb_read_frames": "138"
+        },
+        "audio": [],
+        "audioStreams": 0,
+        "decode": {
+          "cmd": "ffmpeg -v error -xerror -i FILE -f null -",
+          "exitCode": 0,
+          "stderr": "",
+          "pass": true
+        }
+      },
+      {
+        "item": 6,
+        "label": "S40 chart: shaped drifting clouds",
+        "startSeconds": 205.9,
+        "endSeconds": 210.9,
+        "fileName": "M04_06_item6_205.9-210.9s_1280x720_30fps.mp4",
+        "localPath": "/workspace/chats/edbb036182061c99e74f92f1/work/fix_previews/M04_06_item6_205.9-210.9s_1280x720_30fps.mp4",
+        "bytes": 869127,
+        "sha256": "0b956491e292e928c3c0d016bda2e805bde13054e527c9bc0ab81c95509af44a",
+        "durationSeconds": 5,
+        "width": 1280,
+        "height": 720,
+        "fps": "30/1",
+        "avgFps": "30/1",
+        "frames": 150,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "duration": "5.000000",
+          "bit_rate": "1386926",
+          "nb_read_frames": "150"
+        },
+        "audio": [],
+        "audioStreams": 0,
+        "decode": {
+          "cmd": "ffmpeg -v error -xerror -i FILE -f null -",
+          "exitCode": 0,
+          "stderr": "",
+          "pass": true
+        }
+      },
+      {
+        "item": 11,
+        "label": "S41 closer garden framing, readable natives and Argentine ants",
+        "startSeconds": 211.1,
+        "endSeconds": 215.9,
+        "fileName": "M04_07_item11_211.1-215.9s_1280x720_30fps.mp4",
+        "localPath": "/workspace/chats/edbb036182061c99e74f92f1/work/fix_previews/M04_07_item11_211.1-215.9s_1280x720_30fps.mp4",
+        "bytes": 1130226,
+        "sha256": "45a595fb6f5d77f892160cc36c10d171c290afa65ed0154f0182feda18434d49",
+        "durationSeconds": 4.8,
+        "width": 1280,
+        "height": 720,
+        "fps": "30/1",
+        "avgFps": "30/1",
+        "frames": 144,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "duration": "4.800000",
+          "bit_rate": "1879946",
+          "nb_read_frames": "144"
+        },
+        "audio": [],
+        "audioStreams": 0,
+        "decode": {
+          "cmd": "ffmpeg -v error -xerror -i FILE -f null -",
+          "exitCode": 0,
+          "stderr": "",
+          "pass": true
+        }
+      },
+      {
+        "item": 11,
+        "label": "S42 closer framing, shaped clouds, richer background",
+        "startSeconds": 216.1,
+        "endSeconds": 220.9,
+        "fileName": "M04_08_item11_216.1-220.9s_1280x720_30fps.mp4",
+        "localPath": "/workspace/chats/edbb036182061c99e74f92f1/work/fix_previews/M04_08_item11_216.1-220.9s_1280x720_30fps.mp4",
+        "bytes": 1201234,
+        "sha256": "a8c3187ffb308324eaf412cf3b41cabf1e8927b4982aa41db87bcdb9c3ddde3c",
+        "durationSeconds": 4.8,
+        "width": 1280,
+        "height": 720,
+        "fps": "30/1",
+        "avgFps": "30/1",
+        "frames": 144,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "duration": "4.800000",
+          "bit_rate": "1998293",
+          "nb_read_frames": "144"
+        },
+        "audio": [],
+        "audioStreams": 0,
+        "decode": {
+          "cmd": "ffmpeg -v error -xerror -i FILE -f null -",
+          "exitCode": 0,
+          "stderr": "",
+          "pass": true
+        }
+      },
+      {
+        "item": 11,
+        "label": "S43 closer framing at the meeting point",
+        "startSeconds": 221.1,
+        "endSeconds": 226.9,
+        "fileName": "M04_09_item11_221.1-226.9s_1280x720_30fps.mp4",
+        "localPath": "/workspace/chats/edbb036182061c99e74f92f1/work/fix_previews/M04_09_item11_221.1-226.9s_1280x720_30fps.mp4",
+        "bytes": 1180311,
+        "sha256": "e1775ff857a624bc80109cc80f02d8ce728b702ad169421174d8fa09f6389778",
+        "durationSeconds": 5.8,
+        "width": 1280,
+        "height": 720,
+        "fps": "30/1",
+        "avgFps": "30/1",
+        "frames": 174,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "duration": "5.800000",
+          "bit_rate": "1624514",
+          "nb_read_frames": "174"
+        },
+        "audio": [],
+        "audioStreams": 0,
+        "decode": {
+          "cmd": "ffmpeg -v error -xerror -i FILE -f null -",
+          "exitCode": 0,
+          "stderr": "",
+          "pass": true
+        }
+      },
+      {
+        "item": 9,
+        "label": "S46 swarm across four depth layers",
+        "startSeconds": 236.05,
+        "endSeconds": 239.95,
+        "fileName": "M04_10_item9_236.1-239.9s_1280x720_30fps.mp4",
+        "localPath": "/workspace/chats/edbb036182061c99e74f92f1/work/fix_previews/M04_10_item9_236.1-239.9s_1280x720_30fps.mp4",
+        "bytes": 1621520,
+        "sha256": "b8ddc52c24e440968551eb90bb7927e6e3bb7f102fba2793703211a3da7e267b",
+        "durationSeconds": 3.9,
+        "width": 1280,
+        "height": 720,
+        "fps": "30/1",
+        "avgFps": "30/1",
+        "frames": 117,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "duration": "3.900000",
+          "bit_rate": "3322104",
+          "nb_read_frames": "117"
+        },
+        "audio": [],
+        "audioStreams": 0,
+        "decode": {
+          "cmd": "ffmpeg -v error -xerror -i FILE -f null -",
+          "exitCode": 0,
+          "stderr": "",
+          "pass": true
+        }
+      }
+    ],
+    "note": "RULES v4: proxy evidence JSON committed; the audio-free 1280x720 30 fps preview stays on the build machine and in Drive, never in the public repo."
   },
   "driveBundle": [
     {
@@ -349,8 +755,8 @@
   },
   "qaReport": {
     "path": "qa/M04/QA_M04.md",
-    "bytes": 7908,
-    "sha256": "5c49603eaee9efb85e8619d03758c4a1a9bcf7464b9e5cb391c598c6ebaf022b"
+    "bytes": 8016,
+    "sha256": "b314dbd519facb8060da8b910c26e6095cc586a6b1b556d406eb74ba08f4c59f"
   },
   "evidenceLinks": [],
   "sceneCounts": [
@@ -394,25 +800,25 @@
       "shotId": "S41",
       "pass": true,
       "fg": 137,
-      "bg": 122
+      "bg": 264
     },
     {
       "shotId": "S42",
       "pass": true,
       "fg": 145,
-      "bg": 122
+      "bg": 264
     },
     {
       "shotId": "S43",
       "pass": true,
       "fg": 106,
-      "bg": 122
+      "bg": 264
     },
     {
       "shotId": "S44",
       "pass": true,
       "fg": 184,
-      "bg": 122
+      "bg": 264
     },
     {
       "shotId": "S45",
@@ -423,17 +829,17 @@
     {
       "shotId": "S46",
       "pass": true,
-      "fg": 163,
-      "bg": 122
+      "fg": 162,
+      "bg": 264
     }
   ],
   "reviewers": {
     "audio": "UNVERIFIED (automated stream/decode checks only; needs a human listen)",
-    "visual": "agent frame review of rendered master (not human playback)"
+    "visual": "agent frame review of re-rendered master previews and fixed-range clips (not human playback)"
   },
   "openDefects": [],
-  "verifiedCommit": "bb37b82674cd49986f4fea265671dd602479a892",
+  "verifiedCommit": "568864060e4452c12a08883b674fbea51e25b2f9",
   "verifiedRemote": "https://github.com/aj5649169-svg/Animation/tree/debunker/ant-wars",
-  "verifiedAt": "2026-12-24T23:18:00Z",
+  "verifiedAt": "2026-12-25T21:33:58Z",
   "qaAutomatedStatus": "AUTOMATED_CHECKS_PASS_REVIEW_PENDING"
 }
