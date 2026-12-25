@@ -1,0 +1,419 @@
+{
+  "minute": "M14",
+  "fps": 60,
+  "shots": [
+    {
+      "shotId": "S137",
+      "startFrame": 46800,
+      "endFrame": 47220,
+      "start": 780,
+      "end": 787,
+      "title": "Coastal horned lizard in chaparral; its main prey is the native harvester ant",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 82,
+          "families": {
+            "dry_grass": 30,
+            "stones": 26,
+            "shrubs": 10,
+            "crack_lines": 16
+          }
+        },
+        "background": {
+          "total": 68,
+          "families": {
+            "soft_clouds": 6,
+            "hills": 3,
+            "distant_scrub": 10,
+            "horizon_rocks": 8,
+            "distant_stalks": 10,
+            "erosion_lines": 8,
+            "soil_grain": 1,
+            "soil_patches": 12,
+            "pebble_drifts": 10
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S138",
+      "startFrame": 47220,
+      "endFrame": 47580,
+      "start": 787,
+      "end": 793,
+      "title": "Harvester ants gone: Argentine workers fill the ground the lizard needs",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 82,
+          "families": {
+            "dry_grass": 30,
+            "stones": 26,
+            "shrubs": 10,
+            "crack_lines": 16
+          }
+        },
+        "background": {
+          "total": 68,
+          "families": {
+            "soft_clouds": 6,
+            "hills": 3,
+            "distant_scrub": 10,
+            "horizon_rocks": 8,
+            "distant_stalks": 10,
+            "erosion_lines": 8,
+            "soil_grain": 1,
+            "soil_patches": 12,
+            "pebble_drifts": 10
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S139",
+      "startFrame": 47580,
+      "endFrame": 47880,
+      "start": 793,
+      "end": 798,
+      "title": "Too small and too few nutrients: Argentine worker beside the lizard snout",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 82,
+          "families": {
+            "dry_grass": 30,
+            "stones": 26,
+            "shrubs": 10,
+            "crack_lines": 16
+          }
+        },
+        "background": {
+          "total": 68,
+          "families": {
+            "soft_clouds": 6,
+            "hills": 3,
+            "distant_scrub": 10,
+            "horizon_rocks": 8,
+            "distant_stalks": 10,
+            "erosion_lines": 8,
+            "soil_grain": 1,
+            "soil_patches": 12,
+            "pebble_drifts": 10
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S140",
+      "startFrame": 47880,
+      "endFrame": 48180,
+      "start": 798,
+      "end": 803,
+      "title": "The lizard grows weaker: lowered head, hollow flanks, no prey",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 82,
+          "families": {
+            "dry_grass": 30,
+            "stones": 26,
+            "shrubs": 10,
+            "crack_lines": 16
+          }
+        },
+        "background": {
+          "total": 68,
+          "families": {
+            "soft_clouds": 6,
+            "hills": 3,
+            "distant_scrub": 10,
+            "horizon_rocks": 8,
+            "distant_stalks": 10,
+            "erosion_lines": 8,
+            "soil_grain": 1,
+            "soil_patches": 12,
+            "pebble_drifts": 10
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S141",
+      "startFrame": 48180,
+      "endFrame": 48570,
+      "start": 803,
+      "end": 809.5,
+      "title": "Instead the ants farm sugar: orchard leaf with an aphid colony",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 63,
+          "families": {
+            "midrib": 1,
+            "leaf_veins": 22,
+            "leaf_hairs": 34,
+            "margin_teeth": 5,
+            "stem": 1
+          }
+        },
+        "background": {
+          "total": 60,
+          "families": {
+            "leaf_grain": 1,
+            "canopy_light": 9,
+            "background_leaves": 16,
+            "canopy_twigs": 8,
+            "hanging_leaves": 6,
+            "bokeh_discs": 8,
+            "canopy_gaps": 12
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S142",
+      "startFrame": 48570,
+      "endFrame": 48870,
+      "start": 809.5,
+      "end": 814.5,
+      "title": "Aphids close-up: tiny green sap-feeding insects on the leaf",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 63,
+          "families": {
+            "midrib": 1,
+            "leaf_veins": 22,
+            "leaf_hairs": 34,
+            "margin_teeth": 5,
+            "stem": 1
+          }
+        },
+        "background": {
+          "total": 60,
+          "families": {
+            "leaf_grain": 1,
+            "canopy_light": 9,
+            "background_leaves": 16,
+            "canopy_twigs": 8,
+            "hanging_leaves": 6,
+            "bokeh_discs": 8,
+            "canopy_gaps": 12
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S143",
+      "startFrame": 48870,
+      "endFrame": 49200,
+      "start": 814.5,
+      "end": 820,
+      "title": "Aphids suck sap and excrete honeydew; a worker collects the droplet",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 63,
+          "families": {
+            "midrib": 1,
+            "leaf_veins": 22,
+            "leaf_hairs": 34,
+            "margin_teeth": 5,
+            "stem": 1
+          }
+        },
+        "background": {
+          "total": 60,
+          "families": {
+            "leaf_grain": 1,
+            "canopy_light": 9,
+            "background_leaves": 16,
+            "canopy_twigs": 8,
+            "hanging_leaves": 6,
+            "bokeh_discs": 8,
+            "canopy_gaps": 12
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S144",
+      "startFrame": 49200,
+      "endFrame": 49590,
+      "start": 820,
+      "end": 826.5,
+      "title": "Herding aphids onto crop plants: workers move the colony along the stem",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 63,
+          "families": {
+            "midrib": 1,
+            "leaf_veins": 22,
+            "leaf_hairs": 34,
+            "margin_teeth": 5,
+            "stem": 1
+          }
+        },
+        "background": {
+          "total": 60,
+          "families": {
+            "leaf_grain": 1,
+            "canopy_light": 9,
+            "background_leaves": 16,
+            "canopy_twigs": 8,
+            "hanging_leaves": 6,
+            "bokeh_discs": 8,
+            "canopy_gaps": 12
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S145",
+      "startFrame": 49590,
+      "endFrame": 49890,
+      "start": 826.5,
+      "end": 831.5,
+      "title": "Milking: a worker strokes an aphid for honeydew while a ladybird approaches",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 63,
+          "families": {
+            "midrib": 1,
+            "leaf_veins": 22,
+            "leaf_hairs": 34,
+            "margin_teeth": 5,
+            "stem": 1
+          }
+        },
+        "background": {
+          "total": 60,
+          "families": {
+            "leaf_grain": 1,
+            "canopy_light": 9,
+            "background_leaves": 16,
+            "canopy_twigs": 8,
+            "hanging_leaves": 6,
+            "bokeh_discs": 8,
+            "canopy_gaps": 12
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S146",
+      "startFrame": 49890,
+      "endFrame": 50280,
+      "start": 831.5,
+      "end": 838,
+      "title": "Ladybirds are the aphids’ predators; workers swarm to drive them off",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 63,
+          "families": {
+            "midrib": 1,
+            "leaf_veins": 22,
+            "leaf_hairs": 34,
+            "margin_teeth": 5,
+            "stem": 1
+          }
+        },
+        "background": {
+          "total": 60,
+          "families": {
+            "leaf_grain": 1,
+            "canopy_light": 9,
+            "background_leaves": 16,
+            "canopy_twigs": 8,
+            "hanging_leaves": 6,
+            "bokeh_discs": 8,
+            "canopy_gaps": 12
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S147",
+      "startFrame": 50280,
+      "endFrame": 50400,
+      "start": 838,
+      "end": 840,
+      "title": "Native food chain broken while crop pests survive protected by ants",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 145,
+          "families": {
+            "dry_grass": 30,
+            "stones": 26,
+            "shrubs": 10,
+            "crack_lines": 16,
+            "midrib": 1,
+            "leaf_veins": 22,
+            "leaf_hairs": 34,
+            "margin_teeth": 5,
+            "stem": 1
+          }
+        },
+        "background": {
+          "total": 128,
+          "families": {
+            "soft_clouds": 6,
+            "hills": 3,
+            "distant_scrub": 10,
+            "horizon_rocks": 8,
+            "distant_stalks": 10,
+            "erosion_lines": 8,
+            "soil_grain": 1,
+            "soil_patches": 12,
+            "pebble_drifts": 10,
+            "leaf_grain": 1,
+            "canopy_light": 9,
+            "background_leaves": 16,
+            "canopy_twigs": 8,
+            "hanging_leaves": 6,
+            "bokeh_discs": 8,
+            "canopy_gaps": 12
+          }
+        },
+        "pass": true
+      }
+    }
+  ]
+}

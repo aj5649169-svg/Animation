@@ -20,6 +20,9 @@ const SHOTS = {
   M11: 'S105–S114, [36000, 39600) = 10:00.000–11:00.000',
   M12: 'S115–S124, [39600, 43200) = 11:00.000–12:00.000',
   M13: 'S126–S136, [43200, 46800) = 12:00.000–13:00.000',
+  M14: 'S137–S147, [46800, 50400) = 13:00.000–14:00.000',
+  M15: 'S148–S156, [50400, 54000) = 14:00.000–15:00.000',
+  M16: 'S157–S162, [54000, 56772) = 15:00.000–15:46.200',
 };
 
 const FIXES = {
@@ -79,6 +82,15 @@ const FIXES = {
   M13: [
     'Planned shots S126–S136 rendered at 4K60 through the planned-shot bridge. Label-layout audit before render: 33 frames, 97 labels, 0 overflow, 0 overlap.',
   ],
+  M14: [
+    'Planned shots S137–S147 rendered at 4K60 through the planned-shot bridge. Label-layout pass: S146 chip moved to x 1080 and S147 right chip moved to x 1280 so both stay inside the right margin. Audit after the moves: 33 frames, 84 labels, 0 overflow, 0 overlap.',
+  ],
+  M15: [
+    'Planned shots S148–S156 rendered at 4K60 through the planned-shot bridge. Label-layout pass: S151 right chip moved to x 1140; S153 barcodes moved from y 340 to y 400 so their labels clear the plate. Audit after the moves: 27 frames, 106 labels, 0 overflow, 0 overlap.',
+  ],
+  M16: [
+    'Planned shots S157–S162 rendered at 4K60 through the planned-shot bridge. S161 now passes line1/line2 to overlay.questionCard so the closing question is drawn. Audit: 18 frames, 37 labels, 0 overflow, 0 overlap.',
+  ],
 };
 
 // What the medium frozen-run findings mean, per minute and shot. Agent frame check 2026-12-26:
@@ -96,6 +108,19 @@ const FROZEN_NOTES = {
   },
   M09: {
     S92: 'short 0.33–0.43 s lulls within the S92 scaled-map push-in (1.00→1.06); the picture changes from start to end and is not a static hold.',
+  },
+  M14: {
+    S137: 'slow push-in 1.00→1.05 over the chaparral set with the horned lizard and two harvester workers; start-to-end frames differ (mean pixel diff 5.70), but the slow move over flat ground keeps the per-frame luma change under 0.08 for the whole shot.',
+    S138: 'slow push-in 1.00→1.05 while the lizard and the Argentine worker group move; start-to-end frames differ (diff 5.73); real camera and action motion, not a hold.',
+    S139: 'slow push-in 1.00→1.06 on the close-up of the Argentine worker beside the lizard snout; start-to-end frames differ (diff 6.75); real camera motion.',
+    S140: 'slow push-in 1.00→1.04 on the weaker lizard close-up with dust; start-to-end frames differ (diff 5.20); real camera motion.',
+    S141: 'slow push-in 1.00→1.05 on the leaf underside while walk and carry actions cross the frame; start-to-end frames differ (diff 9.47); real camera and action motion.',
+    S142: 'slow push-in 1.00→1.06 on the two aphids; start-to-end frames differ (diff 9.91); real camera motion.',
+    S143: 'slow push-in 1.00→1.05 on the aphid, honeydew drop and worker; start-to-end frames differ (diff 9.06); real camera motion.',
+    S144: 'camera track -70→+70 at scale 1.06 while the herd action moves the colony; start-to-end frames differ (diff 11.63); real camera and action motion.',
+    S145: 'slow push-in 1.00→1.05 on the milking action and approaching ladybird; start-to-end frames differ (diff 9.22); real camera and action motion.',
+    S146: 'slow push-in 1.00→1.05 on the ladybird, worker group and dust; start-to-end frames differ (diff 9.63); real camera and action motion.',
+    S147: 'deliberate still split-screen hold: broken native food chain beside the farmed aphid colony with the title plate; start-to-end frames match (diff 0.07); no camera or action move is intended in this closing shot.',
   },
   M13: {
     S129: 'short 0.45 s lull in the S129 diagram; handheld drift and the action.meet ants keep the picture moving.',
@@ -178,8 +203,12 @@ function main() {
     L.push('');
     for (const f of frozen) {
       const a = base + f.startFrame, b = base + f.endFrame;
-      const ids = shots.filter((sh) => a < sh.end && b >= sh.start).map((sh) => sh.id);
-      L.push(`- Frames ${f.startFrame}–${f.endFrame} (${f.seconds} s; ${ids.join(', ') || 'no shot'}): ${ids.map((id) => notes[id] || 'no hold note yet — check frames').join(' / ')}`);
+      const owns = shots.filter((sh) => a < sh.end && b >= sh.start).map((sh) => {
+        const s = Math.max(a, sh.start), e = Math.min(b, sh.end);
+        return { id: sh.id, from: s - base, to: e - base };
+      });
+      const noteText = owns.length ? owns.map((o) => `${o.id} (local frames ${o.from}–${o.to}): ${notes[o.id] || 'no hold note yet — check frames against this run'}`).join(' / ') : 'no shot owns these frames';
+      L.push(`- Frames ${f.startFrame}–${f.endFrame} measured (${f.seconds} s): ${noteText}`);
     }
     L.push('');
   }

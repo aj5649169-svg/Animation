@@ -73,6 +73,17 @@ const PREVIEWS = {
   M13: [
     { item: 10, label: 'S126 planned shot: labels inside the frame, reticle and camera move', startSeconds: 721.0, endSeconds: 724.0 },
   ],
+  M14: [
+    { item: 10, label: 'S146 chip moved left inside the frame', startSeconds: 832.0, endSeconds: 835.0 },
+    { item: 12, label: 'S147 right chip moved left inside the frame', startSeconds: 838.2, endSeconds: 839.8 },
+  ],
+  M15: [
+    { item: 10, label: 'S151 right chip moved left inside the frame', startSeconds: 864.0, endSeconds: 867.0 },
+    { item: 10, label: 'S153 barcodes moved down clear of the title plate', startSeconds: 876.0, endSeconds: 879.0 },
+  ],
+  M16: [
+    { item: 10, label: 'S161 closing question card draws both lines inside the frame', startSeconds: 932.0, endSeconds: 935.0 },
+  ],
 };
 
 function sha256(file) { return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'); }
