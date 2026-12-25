@@ -109,6 +109,13 @@ const FROZEN_NOTES = {
   M09: {
     S92: 'short 0.33–0.43 s lulls within the S92 scaled-map push-in (1.00→1.06); the picture changes from start to end and is not a static hold.',
   },
+  M15: {
+    S149: 'slow map push-in 1.00→1.05 over the human-war map with the aims icon list; start-to-end frames differ (mean pixel diff 6.71); real camera motion, not a hold.',
+    S150: 'slow push-in 1.00→1.04 on the win → treaty → war ends diagram with the treaty prop and timeline; start-to-end frames differ (diff 4.95); real camera motion.',
+    S151: 'split-screen comparison with the treaty on the left and the moving front line on the right; start-to-end frames differ (diff 0.36) because the frontLine workers move, so this is real action motion and not a deliberate still.',
+    S153: 'deliberate still split-screen hold: two barcodes, arrow and fracture line beside the title plate; start-to-end frames match (diff 0.10); no camera or action move is intended in this comparison shot.',
+    S154: 'short lulls in the handheld-drift diagram with the missing-from-the-system list and frontLine action; start-to-end frames differ (diff 5.50); real camera and action motion.',
+  },
   M14: {
     S137: 'slow push-in 1.00→1.05 over the chaparral set with the horned lizard and two harvester workers; start-to-end frames differ (mean pixel diff 5.70), but the slow move over flat ground keeps the per-frame luma change under 0.08 for the whole shot.',
     S138: 'slow push-in 1.00→1.05 while the lizard and the Argentine worker group move; start-to-end frames differ (diff 5.73); real camera and action motion, not a hold.',

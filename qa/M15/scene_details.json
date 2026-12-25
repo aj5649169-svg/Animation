@@ -1,0 +1,350 @@
+{
+  "minute": "M15",
+  "fps": 60,
+  "shots": [
+    {
+      "shotId": "S148",
+      "startFrame": 50400,
+      "endFrame": 50940,
+      "start": 840,
+      "end": 849,
+      "title": "An ecological disaster: the balance sheet of a supercolony",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S149",
+      "startFrame": 50940,
+      "endFrame": 51500,
+      "start": 849,
+      "end": 858.333,
+      "title": "Every human war had a goal: resources, territory, ideology, survival",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 100,
+          "families": {
+            "survey_crosses": 30,
+            "corner_brackets": 12,
+            "objective_flags": 6,
+            "border_posts": 24,
+            "road_markers": 16,
+            "parcel_stakes": 12
+          }
+        },
+        "background": {
+          "total": 170,
+          "families": {
+            "paper_grain": 1,
+            "map_window": 1,
+            "contour_lines": 24,
+            "grid_ticks": 20,
+            "tree_symbols": 16,
+            "territory_tiles": 32,
+            "field_hatch": 64,
+            "road_dashes": 12
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S150",
+      "startFrame": 51500,
+      "endFrame": 51820,
+      "start": 858.333,
+      "end": 863.667,
+      "title": "Win, sign a treaty, the war ends: the front line stops and the map settles",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S151",
+      "startFrame": 51820,
+      "endFrame": 52200,
+      "start": 863.667,
+      "end": 870,
+      "title": "Argentine ants are not signing treaties: the line keeps moving, no objective table",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 221,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16,
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 318,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16,
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S152",
+      "startFrame": 52200,
+      "endFrame": 52500,
+      "start": 870,
+      "end": 875,
+      "title": "Zero interest in the sugar or the land: the fight stays at the chemical seam",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 102,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22
+          }
+        },
+        "background": {
+          "total": 264,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S153",
+      "startFrame": 52500,
+      "endFrame": 52920,
+      "start": 875,
+      "end": 882,
+      "title": "Two barcodes in the same physical space: fighting has no other purpose",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 224,
+          "families": {
+            "corner_brackets": 24,
+            "frame_ticks": 48,
+            "orbit_dots": 40,
+            "scale_ticks": 80,
+            "ring_ticks": 32
+          }
+        },
+        "background": {
+          "total": 202,
+          "families": {
+            "grain": 2,
+            "light_rays": 24,
+            "star_dust": 120,
+            "dust_bands": 24,
+            "contour_arcs": 32
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S154",
+      "startFrame": 52920,
+      "endFrame": 53340,
+      "start": 882,
+      "end": 889,
+      "title": "No strategy for peace and no ceasefire mechanism: the line never stops",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S155",
+      "startFrame": 53340,
+      "endFrame": 53640,
+      "start": 889,
+      "end": 894,
+      "title": "While Lake Hodges smells different, the two factions keep tearing at each other",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 124,
+          "families": {
+            "border_ticks": 15,
+            "front_line_segments": 34,
+            "clash_markers": 12,
+            "focus_rings": 8,
+            "survey_crosses": 18,
+            "route_lines": 12,
+            "frame_ticks": 24,
+            "compass_rose": 1
+          }
+        },
+        "background": {
+          "total": 392,
+          "families": {
+            "ocean_engraving": 40,
+            "bathymetry": 14,
+            "street_blocks": 120,
+            "relief_hatching": 40,
+            "mountain_glyphs": 35,
+            "river_lines": 6,
+            "forest_glyphs": 28,
+            "desert_stipple": 44,
+            "coastal_stipple": 26,
+            "contour_lines": 14,
+            "city_dots": 16,
+            "graticule_lines": 9
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S156",
+      "startFrame": 53640,
+      "endFrame": 54000,
+      "start": 894,
+      "end": 900,
+      "title": "Evolution did not design this war to be won: chemical programming, independent of common sense",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    }
+  ]
+}
