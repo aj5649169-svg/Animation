@@ -259,7 +259,7 @@ function checkRepoEvidence(cp, repoRoot, reasons) {
         const rel = path.relative(repoRoot, fp).split(path.sep).join('/');
         if (ent.isDirectory()) { walk(fp); continue; }
         if (!VIDEO_EXT.test(ent.name)) continue;
-        if (dirName === 'review' && /^review\/M0[1-4]_proxy\.mp4$/.test(rel)) continue;
+        if (dirName === 'review' && /^review\/(M0[1-4]_proxy|antwars_M01-M04_review)\.mp4$/.test(rel)) continue;
         reasons.push(`${m} video file in the public repo: ${rel}`);
       }
     };
