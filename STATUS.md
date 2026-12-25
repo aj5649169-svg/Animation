@@ -4,6 +4,16 @@ Last updated: 2026-12-25 (RULES v4 asset-first phase). Current production progre
 Superseded rules references below (RULES v2 `docs/source/RULES.txt`, sequential minute gate) are kept as history; RULES v4 (`docs/source/RULES-v4.txt`, copied into `AGENTS.md`) now overrides them.
 
 
+## Current state (2026-12-26 IST, supervisor Buffy)
+- **PASS minutes: M01, M02, M03, M04 (accepted, unchanged), M05, M06, M07 (accepted at 3c4a4d4 and re-rendered with the camera fix, checkpoint refreshed), M08, M09, M10.** M11–M16 are not rendered and not PASS.
+- **QA report titles fixed:** `scripts/make_qa_report.js` now has SHOTS entries for M06–M10 with a fallback, so titles read `# QA report — Minute M06 (S58–S67, [18000, 21600) = 05:00.000–06:00.000)` and never `undefined`. M06–M10 reports regenerated from committed data.
+- **Frozen-run findings checked in M06/M07:** the template camera did not receive the shot `t0`/`t1` (it used absolute time with a 5 s default), so planned-shot cameras were frozen at the end position. `src/assets/templates/templates.js` now forwards `t0`/`t1`. M06 and M07 were re-rendered (only those two affected minutes; M01–M05 untouched). M06 now has only S62 slow push (moves) and S63 deliberate split-screen hold; M07 has only the S70 deliberate split-screen hold. Every medium finding is listed in the QA report with its shot id and what the frames show — none dropped.
+- **Label layout:** planned minutes M06–M10 pass the per-frame labelLayout audit with 0 overflow and 0 overlap. S63/S70 barcode strips moved to y 350; S91 plate top-right; S99/S103 plates bottom-left; `overlay.chartVolume` scales coordinates explicitly so its labels stay inside the frame.
+- **Batch M08–M10 closed:** each minute has a 4K60 master, QA JSON (AUTOMATED_CHECKS_PASS_REVIEW_PENDING, only medium frozen-run notes), committed `qa/<M>/QA_<M>.md`, contact sheets, frames, `review/<M>_proxy.json` (1280×720, 30/1, 1800 frames, 0 audio streams, decode pass) and 1–3 fixed-range previews, plus a PASS checkpoint.
+- **Audio listening: UNVERIFIED** for all minutes until a human listens (automated stream/decode checks only; proxies are silent).
+- **Drive upload of M05–M16 QA bundles:** once at the end (amended rule).
+- **Next:** batch M11–M13: label-layout audit for M11, render at 4K60, QA, fixed-range preview per defect, proxy JSON, QA report/sheets/frames, checkpoint, push; then M12, M13.
+
 ## M05-M16 gate amendment (2026-12-26 IST, supervisor Buffy)
 
 - **Drive QA bundle is no longer a PASS blocker for M05-M16.** For M05-M16 a minute PASSES with `review/<M>_proxy.json` (full proxy facts), a committed `qa/<M>/QA_<M>.md` whose sha256 matches the checkpoint record, committed `qa/<M>/qa_automated.json` matching the master record, committed contact sheets, defects `[]`, and the gate checks. Drive upload for these minutes happens once at the end. M01-M04 keep their Drive QA bundle records unchanged.

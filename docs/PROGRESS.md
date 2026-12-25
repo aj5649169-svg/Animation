@@ -191,3 +191,16 @@ Files to read before starting M05 render: `qa/M05/STATUS.txt`, `src/scenes/m05_s
 - Drive uploads work only for text/JSON/images from public URLs or platform text. Drive upload of binary MP4 fails (5 MB cap). No Drive video link may be claimed.
 - Measured on the 2 vCPU workspace: M04 chunks 73–117 s each, QA about 3 min, proxy about 1 min. Do not run heavy jobs in parallel.
 - Do not use `npx convex login/dev`. Do not touch Gmail, CircleCI, Codemagic. Do not fake tests, renders, uploads or completion.
+
+
+## Current state (2026-12-26 IST, supervisor Buffy)
+- PASS minutes: M01–M04 accepted and unchanged; M05 PASS under the amended M05–M16 rule; M06/M07 accepted at 3c4a4d4, then re-rendered at 4K60 after the template camera fix (`templates.js` now passes `t0`/`t1` so planned-shot push/pull/pan/track moves animate) and re-PASSed with refreshed checkpoints; M08 PASS (verified commit 81da95a, checkpoint e881ac0); M09 PASS (verified commit 56ee41a, checkpoint 58b0d22); M10 PASS (verified commit 440437b). M11–M16 not started.
+- QA report generator: SHOTS entries for M06–M10 plus a fallback; titles carry the real minute name. Frozen-run findings stay visible in every QA report as medium, each run listed with shot id and a note saying whether the picture moves (S62/S92 slow push, S63/S70 deliberate split-screen hold, S86/S96/S97/S102/S103/S104 short lulls or slow moves).
+- Label layout audit M06–M10: 0 bad frames. M06 76 labels, M07 90, M08 87, M09 81, M10 96.
+- Batch M08–M10: masters 4K60; QA AUTOMATED_CHECKS_PASS_REVIEW_PENDING with only medium frozen-run notes; each has review/<M>_proxy.json (1280×720, 30/1, 1800 frames, 0 audio streams, decode pass) and fixed-range previews (M08 S78; M09 S91; M10 S99/S103/S104), QA reports, contact sheets and frames committed.
+- Audio UNVERIFIED until a human listens. Drive upload of M05+ bundles happens once at the end.
+- Next: M11–M13 batch (audit M11 labels, render M11, QA, previews, proxy JSON, report, checkpoint, push; then M12, M13), then M14–M16 and final assembly.
+
+## F. Next steps
+1. Batch M11–M13, then M14–M16, using the amended repo evidence rule.
+2. Final assembly after M16: join masters, full-film QA, one Drive upload of M05–M16 QA bundles, human audio listen.
