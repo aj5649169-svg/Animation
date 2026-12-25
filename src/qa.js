@@ -63,6 +63,7 @@ async function main() {
     checks: {}, issues: [], flags: {},
   };
 
+  console.error('[qa] 1 ffprobe');
   // 1. ffprobe -count_frames
   const probe = run('ffprobe', ['-v', 'error', '-count_frames', '-show_entries',
     'stream=index,codec_type,codec_name,profile,level,width,height,pix_fmt,r_frame_rate,avg_frame_rate,nb_read_frames,duration,sample_rate,channels,bit_rate,display_aspect_ratio,color_space,color_primaries,color_transfer',
@@ -93,11 +94,13 @@ async function main() {
   report.checks.stream = Object.assign({}, vChecks, aChecks);
   for (const [k, ok] of Object.entries(report.checks.stream)) if (typeof ok === 'boolean' && ok === false) report.issues.push({ severity: 'high', stage: 'stream', check: k, detail: 'failed' });
 
+  console.error('[qa] 2 decode');
   // 2. full decode with -xerror
   const dec = run('ffmpeg', ['-v', 'error', '-xerror', '-i', file, '-f', 'null', '-']);
   report.checks.full_decode = { exitCode: dec.status, stderr: (dec.stderr || '').trim().slice(-1000), pass: dec.status === 0 && !(dec.stderr || '').trim() };
   if (!report.checks.full_decode.pass) report.issues.push({ severity: 'high', stage: 'decode', detail: 'ffmpeg -xerror reported errors' });
 
+  console.error('[qa] 3 pts');
   // 3. presentation timestamps
   const ptsRun = run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'frame=pts_time,pict_type', '-of', 'csv=p=0', file]);
   const pts = ptsRun.stdout.trim().split('\n').map((l) => parseFloat(l.split(',')[0])).filter((x) => !Number.isNaN(x));
@@ -111,6 +114,7 @@ async function main() {
   report.checks.pts = { frames: pts.length, monotonic: mono, minGap: +minGap.toFixed(6), maxGap: +maxGap.toFixed(6), maxDeviationFrom_1_60: +maxDev.toFixed(6), pass: mono && pts.length === expectedFrames && maxDev < 0.002 };
   if (!report.checks.pts.pass) report.issues.push({ severity: 'high', stage: 'pts', detail: JSON.stringify(report.checks.pts) });
 
+  console.error('[qa] 4 analyze');
   // 4. luma / freeze / jump analysis
   const ana = await analyzeFrames(file);
   const flaggedBlack = [], frozenRuns = [], jumps = [];
@@ -141,6 +145,7 @@ async function main() {
   report.checks.motion.unexpectedJumps = unexpectedJumps;
   if (unexpectedJumps.length > 6) report.issues.push({ severity: 'medium', stage: 'picture', detail: `many abrupt jumps off cuts: ${unexpectedJumps.length}` });
 
+  console.error('[qa] 4b fixchecks');
   // 4b. FIXES-M01-M04 regression checks: partial black band, crowd blob, label size, empty sky
   try {
     const fixRes = fix.runMinuteChecks(minute, file, shots);
@@ -153,6 +158,7 @@ async function main() {
     report.issues.push({ severity: 'high', stage: 'fixcheck', detail: report.checks.fixChecks.error });
   }
 
+  console.error('[qa] 5 sheets');
   // 5. contact sheets at 1 s intervals (6 sheets of 10 s)
   const sheets = [];
   for (let s = 0; s < expectedDur; s += 10) {
@@ -163,6 +169,7 @@ async function main() {
   }
   report.contactSheets = sheets;
 
+  console.error('[qa] 6 boundary');
   // 6. shot-boundary frames (first, middle, last) from the rendered file
   const boundaryFrames = [];
   for (const shot of shots) {
@@ -175,6 +182,7 @@ async function main() {
   }
   report.boundaryFrames = boundaryFrames;
 
+  console.error('[qa] 7 details');
   // 7. hashes + scene details
   report.sha256 = await sha256(file);
   report.bytes = fs.statSync(file).size;
@@ -185,6 +193,7 @@ async function main() {
     for (const s of report.sceneDetails) if (!s.pass) report.issues.push({ severity: 'high', stage: 'detail', detail: `shot ${s.shotId} below the RULES v4 s.8 minimum detail count (60 fg + 60 bg; target 100 each)` });
   }
 
+  console.error('[qa] 8 write');
   // 8. human-review items (must be checked by a reviewer watching/listening; agent may mark UNVERIFIED)
   report.humanReview = {
     listenedToFullMinute: 'UNVERIFIED (agent cannot listen; automated audio checks only)',

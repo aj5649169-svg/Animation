@@ -1,7 +1,7 @@
 {
   "minute": "M01",
   "file": "out/M01/M01.mp4",
-  "checkedAt": "2026-12-24T20:50:04.866Z",
+  "checkedAt": "2026-12-25T21:08:30.776Z",
   "expected": {
     "frames": 3600,
     "duration": 60,
@@ -44,11 +44,11 @@
     },
     "motion": {
       "framesAnalyzed": 3600,
-      "meanLumaMin": 62.81,
-      "meanLumaMax": 165.55,
-      "diffMedian": 0.206,
+      "meanLumaMin": 66.13,
+      "meanLumaMax": 163.32,
+      "diffMedian": 0.213,
       "diffMin": 0,
-      "diffMax": 90.007,
+      "diffMax": 88.233,
       "blackFrames": 0,
       "frozenRuns": [
         {
@@ -59,41 +59,115 @@
       ],
       "abruptJumps": [
         {
+          "frame": 345,
+          "diff": 28.39
+        },
+        {
           "frame": 762,
-          "diff": 79.21
+          "diff": 77.27
         },
         {
           "frame": 990,
-          "diff": 88.96
+          "diff": 86.09
         },
         {
           "frame": 1975,
-          "diff": 50.76
+          "diff": 50.58
         },
         {
           "frame": 2250,
-          "diff": 73.65
+          "diff": 72.19
         },
         {
           "frame": 2755,
-          "diff": 60.58
+          "diff": 60.75
         },
         {
           "frame": 3207,
-          "diff": 90.01
+          "diff": 88.23
         }
       ],
-      "jumpsOver28": 6,
+      "jumpsOver28": 7,
       "unexpectedJumps": [
         {
           "frame": 762,
-          "diff": 79.21
+          "diff": 77.27
         },
         {
           "frame": 3207,
-          "diff": 90.01
+          "diff": 88.23
         }
       ]
+    },
+    "fixChecks": {
+      "thresholds": {
+        "blackBandMean": 16,
+        "minContentCentre": 50,
+        "blobMaxFraction": 0.016,
+        "darkLuma": 58,
+        "skyMinEdgeFraction": 0.012,
+        "skyMinStd": 18,
+        "sampleWidth": 320,
+        "sampleHeight": 180
+      },
+      "partialBlackBand": {
+        "pass": true,
+        "framesChecked": 11,
+        "hits": [],
+        "hitCount": 0,
+        "ranges": [
+          "S02 5.75-11.25"
+        ]
+      },
+      "crowdLayout": {
+        "pass": true,
+        "error": null,
+        "shots": [
+          "S06",
+          "S07"
+        ],
+        "samplesChecked": 3,
+        "maxWorkers": 12,
+        "sampled": [
+          {
+            "shot": "S07",
+            "t": 30.88,
+            "count": 12,
+            "pass": true
+          },
+          {
+            "shot": "S07",
+            "t": 31.82,
+            "count": 12,
+            "pass": true
+          },
+          {
+            "shot": "S07",
+            "t": 32.57,
+            "count": 12,
+            "pass": true
+          }
+        ],
+        "hits": [],
+        "hitCount": 0,
+        "note": "Scene crowdAt layouts: minPitch inside each depth row, ROW_MIN_GAP between rows sharing horizontal space."
+      },
+      "labelSize": {
+        "pass": true,
+        "checked": 13,
+        "minDesignPx": 56,
+        "minAt360EmPx": 10.5,
+        "minAt1080Px": 56,
+        "violations": [],
+        "violationCount": 0,
+        "framesDrawn": 36
+      },
+      "emptySky": {
+        "pass": true,
+        "skipped": true,
+        "reason": "no item-11 times in this minute"
+      },
+      "pass": true
     }
   },
   "issues": [
@@ -120,7 +194,7 @@
       "r_frame_rate": "60/1",
       "avg_frame_rate": "60/1",
       "duration": "60.000000",
-      "bit_rate": "13909290",
+      "bit_rate": "14597217",
       "nb_read_frames": "3600"
     },
     "audio": {
@@ -399,8 +473,8 @@
       "file": "qa/M01/frames/S12_last_f003599.jpg"
     }
   ],
-  "sha256": "577516ac139740c1007e461fd5c65f9577814fc01c136f0e38d07037888b6c89",
-  "bytes": 105901366,
+  "sha256": "650c725abd9db9349dc6746cd23ddb9196f6d7590b9d7103ec2b83862ff5fb62",
+  "bytes": 111060743,
   "sceneDetails": [
     {
       "shotId": "S01",
@@ -412,7 +486,7 @@
       "shotId": "S02",
       "pass": true,
       "fg": 265,
-      "bg": 327
+      "bg": 353
     },
     {
       "shotId": "S03",

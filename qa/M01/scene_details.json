@@ -9,9 +9,12 @@
       "start": 0,
       "end": 5.75,
       "title": "Backyard at hose height: dew drop slides down the blade",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S01-backyard",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 150,
           "families": {
@@ -47,9 +50,12 @@
       "start": 5.75,
       "end": 11.25,
       "title": "Drop falls, breaks the puddle surface, view sinks to ant height: two worker files under the viewer",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S02-drop-reveal",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 265,
           "families": {
@@ -68,11 +74,11 @@
           }
         },
         "background": {
-          "total": 327,
+          "total": 353,
           "families": {
-            "fence_slats": 30,
+            "fence_slats": 40,
             "hedge_leaves": 52,
-            "grass_blades": 46,
+            "grass_blades": 62,
             "clover_leaflets": 16,
             "grass_plumes": 12,
             "grass_blades_bg": 56,
@@ -94,12 +100,15 @@
       "start": 11.25,
       "end": 16.5,
       "title": "First clash on the pavement, then world map with illustrative spread routes",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S03",
         "subscenes": {
           "clash": {
             "scene": "S03a-clash",
+            "rule": "RULES v4 s.8",
+            "minPerLayer": 60,
+            "targetPerLayer": 100,
             "foreground": {
               "total": 155,
               "families": {
@@ -131,6 +140,9 @@
           },
           "worldMap": {
             "scene": "S03b-worldmap",
+            "rule": "RULES v4 s.8",
+            "minPerLayer": 60,
+            "targetPerLayer": 100,
             "foreground": {
               "total": 118,
               "families": {
@@ -174,9 +186,12 @@
       "start": 16.5,
       "end": 19,
       "title": "Ant-height fight: mandibles lock, nobody backs down",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S04-no-treaty",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 109,
           "families": {
@@ -212,9 +227,12 @@
       "start": 19,
       "end": 22.417,
       "title": "A fallen worker rights itself and walks back into the fight",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S05-no-surrender",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 109,
           "families": {
@@ -250,9 +268,12 @@
       "start": 22.417,
       "end": 30,
       "title": "Tracking along the front line: fighting pairs, carriers adding to the body heap",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S06-extermination",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 109,
           "families": {
@@ -288,9 +309,12 @@
       "start": 30,
       "end": 32.917,
       "title": "Wide backlit front line with converging columns",
-      "cues": "\"It is a true world war.\"",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S07-worldwar",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 109,
           "families": {
@@ -326,9 +350,12 @@
       "start": 32.917,
       "end": 37.5,
       "title": "Top-down suburban sidewalk: two tiny streams at the crack; scale label",
-      "cues": "\"But entirely by ants.\"",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S08-sidewalk",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 150,
           "families": {
@@ -365,9 +392,12 @@
       "start": 37.5,
       "end": 45.917,
       "title": "Western North America map; Amazon inset recedes; California focus",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S09-regionmap",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 129,
           "families": {
@@ -404,12 +434,15 @@
       "start": 45.917,
       "end": 51.5,
       "title": "California plate -> San Diego County plate; combat-zone corridor draws on",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S10",
         "subscenes": {
           "california": {
             "scene": "S10a-california",
+            "rule": "RULES v4 s.8",
+            "minPerLayer": 60,
+            "targetPerLayer": 100,
             "foreground": {
               "total": 128,
               "families": {
@@ -440,6 +473,9 @@
           },
           "county": {
             "scene": "S10b-county",
+            "rule": "RULES v4 s.8",
+            "minPerLayer": 60,
+            "targetPerLayer": 100,
             "foreground": {
               "total": 124,
               "families": {
@@ -490,12 +526,15 @@
       "start": 51.5,
       "end": 57,
       "title": "County corridor zooms in, then cuts to two workers approaching on the crack",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S11b/S12 encounter",
         "subscenes": {
           "countyZoom": {
             "scene": "S11a-countyzoom",
+            "rule": "RULES v4 s.8",
+            "minPerLayer": 60,
+            "targetPerLayer": 100,
             "foreground": {
               "total": 124,
               "families": {
@@ -531,6 +570,9 @@
           },
           "encounter": {
             "scene": "S11b-S12-encounter",
+            "rule": "RULES v4 s.8",
+            "minPerLayer": 60,
+            "targetPerLayer": 100,
             "foreground": {
               "total": 109,
               "families": {
@@ -575,12 +617,15 @@
       "start": 57,
       "end": 60,
       "title": "Antennae touch; mandibles open, legs brace; colony-border line draws along the crack (continues into M02)",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S11b/S12 encounter",
         "subscenes": {
           "countyZoom": {
             "scene": "S11a-countyzoom",
+            "rule": "RULES v4 s.8",
+            "minPerLayer": 60,
+            "targetPerLayer": 100,
             "foreground": {
               "total": 124,
               "families": {
@@ -616,6 +661,9 @@
           },
           "encounter": {
             "scene": "S11b-S12-encounter",
+            "rule": "RULES v4 s.8",
+            "minPerLayer": 60,
+            "targetPerLayer": 100,
             "foreground": {
               "total": 109,
               "families": {
