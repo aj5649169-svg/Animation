@@ -1,91 +1,64 @@
-# QA report — Minute 03 (S23–S34, [7200, 10800) = 02:00.000–03:00.000)
+# QA report — Minute M03 (S23–S34, [7200, 10800) = 02:00.000–03:00.000)
+
+RULES v4 re-pass after the FIXES-M01-M04 pass (supervisor Buffy, 2026-12-26 IST).
 
 | Field | Value |
 |---|---|
 | Deliverable | `out/M03/M03.mp4` (private 4K60 master; not stored in the public repo) |
-| SHA-256 | `0d61509aa125e341d95f6a30ec5efedb6e4ec5ff78fd2958888a28a4f29c7b68` |
-| Bytes | 76,488,111 (76.49 MB) |
-| Render manifest | built 2026-12-24T22:37:43.215Z, 4 chunks of 900 frames (15 s): 7200–8100 (123.6 s, 7.28 fps), 8100–9000 (132.4 s, 6.80 fps), 9000–9900 (129.2 s, 6.96 fps), 9900–10800 (103.4 s, 8.71 fps); effective chunk rate 122.1 s per chunk (7.37 fps). Chunks 1–3 were reused unchanged from the 22:18 render; chunk 4 (9900–10800, S33/S34) was re-rendered at 22:36 after the S33 motion boost (M3-D7), then re-muxed. Manifest `fpsSustained` 18.433 reflects only the final chunk-4 + mux pass |
-| Automated QA | `AUTOMATED_CHECKS_PASS_REVIEW_PENDING` — checked 2026-12-24T22:38:06.346Z by `src/qa.js` |
-| Review proxy (public, GitHub) | `review/M03_proxy.mp4` — 1280×720, h264 High, yuv420p, 60/1 fps, 3600 frames, 60.000 s, **no audio stream**, 3,761,129 bytes (< 4 MB), 490 kb/s, sha256 `aee410f92d417137ccb35c7158004f1437995bb2de4e42ad4a78230dec42c8b5`; metadata `review/M03_proxy.json` |
-| Evidence in repo | this file, `qa_automated.json`, `scene_details.json`, 6 contact sheets, 30 boundary frames (`frames/`), 4 native 4K crops (`crops/`), `drive_bundle.json`, `checkpoint.json` |
+| SHA-256 | `060832212d6f379897f427a50aa53c52359071a8e45c8a6527974f31a424eb31` |
+| Bytes | 102,024,565 |
+| Render manifest | built 2026-12-25T21:40:43.158Z; 4 chunks of 900 frames; fpsSustained 8.189 |
+| Audio muxed | yes — private/input/narration.mp3, AAC 48 kHz stereo |
+| Automated QA | `AUTOMATED_CHECKS_PASS_REVIEW_PENDING` — checked 2026-12-25T21:41:41.918Z by `src/qa.js` |
+| Proxy evidence (committed JSON) | `review/M03_proxy.json` — file `M03_review_1280x720_30fps.mp4` (off-repo: build machine `/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M03_review_1280x720_30fps.mp4` + Drive folder `1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ`), 1280×720, 30/1 fps, 1800 frames, 60 s, 13,705,920 B, sha256 `22e6c146dcf3c5359999c089eb1ac25d223965b562ee8994334f3ea689d6e63f`, audio streams 0, decode pass true |
+| Review proxy video | Not in the public repo (repoPath null). Build machine path: `/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M03_review_1280x720_30fps.mp4`. Drive folder: Review (`1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ`). |
+| Scene detail counts | S23 115/264, S24 126/264, S25 148/264, S26 124/101, S27 103/120, S28 110/155, S29 134/155, S30 108/155, S31 158/101, S32 121/264, S33 118/155, S34 224/119 |
 
 ## 1. Format conformance (ffprobe + decode)
 
 | Check | Measured | Result |
 |---|---|---|
-| Video codec / profile / level | h264 / High / 52 (High@5.2) | true |
-| Resolution | 3840×2160 (native 3840×2160) | true |
-| Pixel format / colour | yuv420p, bt709/bt709/bt709 | true |
-| Frame rate | r_frame_rate 60/1, avg_frame_rate 60/1 | true |
-| Frame count / duration | 3600 frames counted, 60.000000 s (expected 3600 / 60.000) | true |
-| Video bitrate | 9.99 Mb/s (H.264 High@5.2, libx264 veryfast, CRF 17) | — |
-| Audio | aac LC, 48000 Hz, 2 ch, 60.000000 s, 199.7 kb/s | true |
-| A/V start drift | 0 frames | true |
-| Full decode (all frames + audio) | exit 0, stderr empty: True | true |
+| Video | h264 High@52, 3840×2160, yuv420p, bt709 | true |
+| Frame rate / frames / duration | 60/1 / 60/1, 3600 frames, 60.000000 s | true |
+| Audio | aac 48000 Hz 2 ch 60.000000 s | true |
+| A/V drift | 0 frames | true |
+| Full decode | exit 0, stderr "" | true |
+| PTS | monotonic true, min gap 0.016666, max gap 0.016667, max deviation 0.000001 | true |
+| Motion | mean luma 45.75–186.97; black frames 0; diff median 0.197; frozen runs []; abrupt jumps >28: 5 | ok |
+| Automated issues | none | PASS |
 
-## 2. PTS / timing
+## 2. New RULES v4 fix regression checks (src/qa_fixchecks.js)
 
-- frames with PTS: 3600; strictly monotonic: True; min gap 0.016666 s, max gap 0.016667 s; max deviation from 1/60 s: 1e-06 s. Pass: **true**. Every frame is rendered from the scene model at its own time f/60; no duplicated or interpolated frames.
+- **Partial black band on camera moves**: ranges ["S23 120.00-123.00","S24 123.00-128.00","S25 128.00-134.00","S33 165.00-171.00","S34 171.00-180.00"]; 58 frames sampled at 2 fps (320×180 gray); edge-band threshold < 16 luma with centre >= 50; hits: **0** → PASS.
+- **Crowd overlap/blob**: shots ["S23","S24","S25"]; 9 live scene layout samples (scene.crowdAt), up to 14 workers each; minPitch inside each depth row and ROW_MIN_GAP (24 px) between rows sharing horizontal space; hits: **0** → PASS.
+- **Label size at 360 px wide and 1080p**: 44 unique labels captured from live scene draws (36 frames); minimum design size 56 px → 10.5 px em at 360 px wide (min 10) and 56 px at 1080p (min 56); violations: **0** → PASS.
+- **Empty-sky check** on the FIXES item 11 times ["120.00-132.00"]: 12 frames; upper-right sky band (x 0.46–0.98, y 0.01–0.17) needs edge fraction >= 0.012 or std >= 18; worst frame {"t":2,"mean":212.21,"std":21.63,"edgeFraction":0.0386}; flagged: **0** → PASS.
 
-## 3. Picture scan (192×108 luma, every frame)
+## 3. Fixed-range 1280×720 30 fps previews (build machine, hashed in review/M03_proxy.json)
 
-- Frames analysed: 3600; mean luma 45.34–187.92; frame-diff median 0.164, min 0.023, max 131.499.
-- Black frames: 0.
-- Frozen runs (≥20 frames below 0.08): **0** [].
-- Abrupt jumps over 28: 5 — intentional cuts inside the minute (local frame 840, 1020, 1320, 2340, 2700 = 134.00 s, 137.00 s, 142.00 s, 159.00 s, 165.00 s); unexpected jumps off cuts: 0.
-- Automated issues list: [].
+| Item | Range | File (work/fix_previews) | Frames | Seconds | Bytes | SHA-256 | Decode |
+|---|---|---|---|---|---|---|---|
+| 11 | 120.1–122.9 s | `M03_01_item11_120.1-122.9s_1280x720_30fps.mp4` | 84 | 2.8 | 590,453 | `73cfbf765784be593f1b283986150b2edc5bd4fd3b5925e2b0053a3365286ff4` | pass |
+| 11 | 123.1–127.9 s | `M03_02_item11_123.1-127.9s_1280x720_30fps.mp4` | 144 | 4.8 | 1,047,351 | `8716d8f2991d780008027ed79277a817ef10305edd1062b5c5336861cb112ddd` | pass |
+| 12 | 128.2–133.6 s | `M03_03_item12_128.2-133.6s_1280x720_30fps.mp4` | 162 | 5.4 | 1,537,202 | `a2ed9cd7a715f6744654f036232911542f62a13a43dfb051b94e5ef2d410abc2` | pass |
+| 5 | 165.1–170.9 s | `M03_04_item5_165.1-170.9s_1280x720_30fps.mp4` | 174 | 5.8 | 991,701 | `e6abf1aafcbaf9514d7006e3c9bcc055f4d9017111d04431327f4a32237a8a53` | pass |
+| 4 | 171.1–179.9 s | `M03_05_item4_171.1-179.9s_1280x720_30fps.mp4` | 264 | 8.8 | 4,411,607 | `b0337efc2bf397e12a08f73e43f9d4ff60b79ee6c04d0a674252e5dc9287231e` | pass |
 
-## 4. Scene detail counts (designed foreground / background elements, excluding main subject)
+## 4. FIXES-M01-M04 changes applied in this minute
 
-| Shot | Range (frames) | fg | bg | Pass |
-|---|---|---|---|---|
-| S23 | 7200–7380 | 115 | 122 | PASS |
-| S24 | 7380–7680 | 126 | 122 | PASS |
-| S25 | 7680–8040 | 148 | 122 | PASS |
-| S26 | 8040–8220 | 124 | 101 | PASS |
-| S27 | 8220–8520 | 103 | 120 | PASS |
-| S28 | 8520–8760 | 110 | 155 | PASS |
-| S29 | 8760–9120 | 134 | 155 | PASS |
-| S30 | 9120–9360 | 108 | 155 | PASS |
-| S31 | 9360–9540 | 144 | 101 | PASS |
-| S32 | 9540–9900 | 121 | 122 | PASS |
-| S33 | 9900–10260 | 118 | 155 | PASS |
-| S34 | 10260–10800 | 224 | 119 | PASS |
+- Item 10 — Typography: all labels now >= 56 design px (10.5 px em at 360 px wide, 56 px at 1080p) via `src/engine/type.js`; shared `drawPlate`/`drawChip` replaced the three local copies.
+- Item 11 — S23–S25 closer framing (zoom 1.12–1.19 centred y 580–600) + shared garden asset `src/art/m03art.js` buildGarden enriched with 14 treeline canopies, 18 fence posts + rails, 16 climbing plants/flowers, overhanging branches and leaf clusters (bg detail 250–264, up from 101–120 in these shots).
+- Item 12 — S25 crossed-out 30-mile border: `src/scenes/m03_scenes.js` redraws a clear measuring tape between two nest stakes with ticks, then a bold amber X with dark casing; chip "not a 30-mile militarized border" moved below the plate; second chip "just a few metres between nests".
+- Item 4 + 5 — S33/S34 raft: `src/rig/topdown.js` TopDownAnt bodies replace the red dash/ellipse lattice in S33 (14 workers) and S34 (linked worker raft, scale 1.42 in lattice spacing 54×46; 3 amber queens with crown and wing pads at scale 2.05, spread ±158 px so each is distinct). S34 plate now slides in from the left with easeOutCubic over 0.5 s at 171.35 s and is fully on screen by 171.85 s (auto width/height, readable).
+- Item 6 — S33 drifting sky smudges replaced by shared `src/engine/atmosphere.js` `driftingClouds` (shaped cream cloud + soft offset shadow).
 
-Every shot clears the 100/100 rule; the tightest are S27 at 103 foreground and S31 at 101 background.
+## 5. Review status and limits
 
-## 5. Defects found and fixed before/after the render
+- Audio listen: **UNVERIFIED** (agent cannot listen; stream/decode/drift checks only). Needs a human listen on the private master.
+- Visual review: agent review of rendered preview frames and the fixed-range 1280×720 30 fps preview clips (not human playback).
+- Drive QA bundle: `qa/M03/drive_bundle.json` keeps the earlier real Drive upload entries for this minute; no new Drive upload was made during the fix pass, so the bundle is the historical QA bundle, not a re-upload of this re-pass.
+- No video file was added to the public repo: the proxy and fixed-range previews stay under gitignored `work/` on the build machine and in the Drive Review folder.
 
-| ID | Stage | Defect | Root cause | Fix | Verification |
-|---|---|---|---|---|---|
-| M3-D1 | preview | Flood physics wrong: in S28/S29 the river and the soil flood did not read as water rising from the river and flooding the land top-down | ad-hoc per-scene height offsets | shared `landFlood()` (river stays right and rises, wavy front descends over the land) | preview sheets + real master contact 20–30 s / 30–40 s |
-| M3-D2 | preview | S30 nesting chambers flooded from the bottom and the FOR SALE board clipped at the top | flood direction and sign anchor | flood from y≈436 down with a dry hump + 3 workers; sign lowered to board top ≈ y 102 | preview fix sheets, contact 30–40 s |
-| M3-D3 | preview | S33 ants floated on the wrong side / on the water; S27 compass overlapped land, South America polygon too blocky | coordinates placed from the wrong bank and rough polygon | ants on the bank top ground (y 396/402), stops 916/1004, river 470→420, spill 402→660, raft cluster at (700,414), splash rings restricted to river side; compass moved to (250,404), polygon reshaped | preview fix sheets, contact 50–60 s |
-| M3-D5 | frame review of first native render | S26 species card and S31 title specimen had stilt legs running past the bottom of the frame | `src/rig/ant.js` put the ground at `G` local units instead of `G / scale`, so feet at high scale landed G×(scale−1) px below groundY | `groundLocal = (G − crouch − bob) / scale` (feet now land exactly on groundY at any scale; shadow unchanged) | preview frames f8136/f8160 (S26) and f9480/f9540 (S31): normal six legs planted under the body; whole minute re-rendered and re-QA'd |
-| M3-D6 | second motion probe after the rig fix | S33 frozen 167.32–167.73 s (26 frames) after the workers meet | workers held position until 167.4 s; rain started at 168.4 s | workers step together from 166.95 s over 1.5 s; rain ramps from 167.5 s | probe: frozen runs [] |
-| M3-D7 | QA of the second native render | real master had one medium issue: 192×108 luma frozen 167.00–167.77 s (46 frames, 0.78 s) in S33 — the model probe had passed but the encoded master compressed the slow window below threshold | drizzle had not reached visible strength by 167.8 s and the cloud shadows were too weak at 0.22 alpha | S33 cloud shadows 0.32 alpha at 195 px/s, rain ramps 166.8–168.0 s, workers' together-fidget 6 px at 1.5 Hz; chunk 4 (9900–10800) re-rendered, chunks 1–3 reused verified, re-muxed | model probe 165–170 s: min 0.077, only 1 frame <0.08; QA of final master: frozenRuns [], issues [] |
-| M3-D4 | motion probe | 7 frozen runs ≥20 frames (absolute 8006–8039, 8221–8251, 8500–8519, 9517–9539, 9850–9899, 9903–9922, 10138–10157) | eased camera zoom reached zero velocity at shot ends; no overlay motion in those windows | all 12 shot cameras linear over the full shot; S25 tape slides off + 18 strike dust puffs; S27 2 drifting cloud shadows + basin pulse ring + river draw from 137.02; S31 34 growing rain streaks + breathing spotlight + moving light sweep; S32 winner advances and postures over the fallen + 14 impact dust puffs; S33 cloud shadows from frame 0 + earlier rain ramp + faster drifting debris | probe re-run: frozen runs [], min diff 0.067, median 0.106–0.386 per 5 s |
+## 6. Evidence files in this folder
 
-## 6. Visual review of the rendered master (agent, frames only)
-
-- Contact sheets 0–60 s (1 s steps), 30 shot-boundary frames from `out/M03/M03.mp4` and 4 native 4K crops were reviewed.
-- Content confirmed in the rendered file: M03 opens on the quiet garden (S23); S24 caterpillar tussle; S25 mounds + tape struck through; S26 species card (Argentine ant / Linepithema humile); S27 illustrative South America with the Paraná basin; S28 storm + rising river; S29 chambers submerged; S30 FOR SALE sign in high water; S31 'TO SURVIVE / they had to adapt'; S32 normal ants kill a neighbour; S33 Argentine workers meet and the water spills; S34 floating raft merges and the queens move inside (continues into M04).
-- Visual review is by agent on frames; no human played the file with audio.
-
-## 7. Checkpoint, PASS criteria and sound
-
-- Automated QA: **PASS**; open defects: 0.
-- PASS rule (owner change 21:03Z): master hash + ffprobe/decode evidence in the checkpoint cross-checked against `qa/M03/qa_automated.json`; audio-free review proxy `review/M03_proxy.mp4` (<4 MB, 1280×720, 60/1, 0 audio streams); Drive QA bundle of text/JSON/images with real ids (`qa/M03/drive_bundle.json`); QA report; verified commit on the remote branch. No Drive video link is claimed.
-
-| Reviewer | Role | Verdict |
-|---|---|---|
-| Agent (Freebuff) | automated QA + frame review | automated PASS; visual PASS on frames; audio UNVERIFIED |
-| Human | listen to full minute on the private master, confirm look/mix | **PENDING** |
-
-## 8. Content notes
-
-- Maps in S27 are illustrative; the scale bar reads 'approx. 1000 km' and the footer says ILLUSTRATIVE. Species name: Argentine ant, *Linepithema humile*.
-- S34 ends mid-sentence ('genius. and deeply horrifying.') and the raft + queens state must continue into M04.
-
-*Generated from measured JSON by `work/make_qa_md_m03.py`.*
+`QA_M03.md`, `STATUS.txt`, `contact_00_10.jpg`, `contact_10_20.jpg`, `contact_20_30.jpg`, `contact_30_40.jpg`, `contact_40_50.jpg`, `contact_50_60.jpg`, `drive_bundle.json`, `gate_allow_demo.txt`, `qa_automated.json`, `scene_details.json`, `checkpoint.json`, `frames/` (36 shot-boundary frames), `crops/`.

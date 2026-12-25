@@ -122,6 +122,7 @@ function buildS23(env) {
   tracker.add('fg', 'drifting_motes', 12); tracker.add('fg', 'walking_worker', 1);
   return {
     id: 'S23', layer: world.layer, tracker,
+    crowdAt(t) { return [{ x: 360 + 84 * (t - 120), y: 806, s: 1.92, row: 0 }]; },
     summary: 'Calm garden soil: one ordinary worker walks alone in warm light; drifting pollen; "ordinary ants" plate',
     draw(ctx, t) {
       // closer framing so the workers read large and the planted background fills the top (item 11)
@@ -188,6 +189,21 @@ function buildS24(env) {
   }
   return {
     id: 'S24', layer: world.layer, tracker,
+    crowdAt(t) {
+      const drag = clamp((t - 126.55) / 1.25, 0, 1);
+      const cx = cat.baseX - 205 * drag;
+      const tA = 125.35;
+      let lx;
+      if (t < tA) lx = 690 + 78 * (t - 123.0);
+      else if (t < 126.55) lx = 690 + 78 * (tA - 123.0) - 8 + (0.5 - 0.5 * Math.cos(TAU * 1.5 * (t - tA))) * -10;
+      else lx = cx - 148;
+      const rArr = 125.30;
+      let rx;
+      if (t < rArr) rx = 1230 - 78 * (t - 123.0);
+      else if (t < 126.9) rx = 1230 - 78 * (rArr - 123.0) + 8 + (0.5 - 0.5 * Math.cos(TAU * 1.5 * (t - tA))) * 10;
+      else rx = Math.max(cx + 150, 1068 - 46 * (t - 126.9));
+      return [{ x: lx, y: 824, s: 2.0, row: 0 }, { x: rx, y: 838, s: 1.9, row: 1 }];
+    },
     summary: 'Garden: two ordinary workers walk in from opposite sides, tussle over a dead caterpillar at centre, then one drags it away and the other follows',
     draw(ctx, t) {
       const z = 1.13 + 0.05 * clamp((t - 123) / 5, 0, 1);
@@ -240,12 +256,14 @@ function buildS25(env) {
   const scuff = [];
   for (let i = 0; i < 8; i++) {
     const side = i % 2 ? 1 : -1;
-    scuff.push({ rig: new AntRig(3220 + i), side, dir: side, x: 960 + side * (52 + (i % 4) * 26), y: 806 + (i % 3) * 22, s: 1.34 - (i % 3) * 0.06, ph: i * 1.2 });
+    const k = (i - (i % 2)) / 2;
+    scuff.push({ rig: new AntRig(3220 + i), side, dir: side, x: 960 + side * (56 + k * 112), y: 802 + (i % 3) * 28, s: 1.34 - (i % 3) * 0.06, ph: i * 1.2 });
   }
   const moundAnts = [];
   for (let i = 0; i < 6; i++) {
     const side = i % 2 ? 1 : -1;
-    moundAnts.push({ rig: new AntRig(3230 + i), side, dir: side === 1 ? -1 : 1, y: 808 + (i % 2) * 14, s: 1.3, x0: side === 1 ? 1560 + (i % 3) * 30 : 360 - (i % 3) * 30, ph: i * 0.8 });
+    const mk = (i - (i % 2)) / 2;
+    moundAnts.push({ rig: new AntRig(3230 + i), side, dir: side === 1 ? -1 : 1, y: 808 + (i % 2) * 14, s: 1.3, x0: side === 1 ? 1740 - mk * 130 : 180 + mk * 130, ph: i * 0.8 });
   }
   tracker.add('fg', 'nest_mounds', 2); tracker.add('fg', 'scuffling_workers', scuff.length); tracker.add('fg', 'mound_workers', moundAnts.length);
   tracker.add('fg', 'tape_ticks', 20); tracker.add('fg', 'drifting_motes', 10);
@@ -260,6 +278,16 @@ function buildS25(env) {
   }
   return {
     id: 'S25', layer: world.layer, tracker,
+    crowdAt(t) {
+      const pts = [];
+      for (const a of moundAnts) pts.push({ x: a.x0 - a.dir * (30 + 14 * Math.sin(TAU * 0.5 * (t - 128) + a.ph)), y: a.y, s: a.s, row: a.y });
+      const aSc = smoothstep(128.4, 129.0, t) * (1 - smoothstep(130.9, 131.5, t));
+      for (const a of scuff) {
+        const wave = Math.sin(TAU * 1.6 * t + a.ph);
+        pts.push({ x: a.x + a.dir * (6 * wave + 4 * aSc), y: a.y, s: a.s, row: a.y });
+      }
+      return pts;
+    },
     summary: 'Garden: two nest mounds at far left and right; a small scuffle between neighbours in the middle; a measuring tape draws across and is struck through: not a 30-mile border',
     draw(ctx, t) {
       const z = 1.12 + 0.04 * clamp((t - 128) / 6, 0, 1);

@@ -9,9 +9,12 @@
       "start": 120,
       "end": 123,
       "title": "Calm garden soil: one ordinary worker walks alone in warm light; drifting pollen",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S23-ordinary-ant",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 115,
           "families": {
@@ -23,7 +26,7 @@
           }
         },
         "background": {
-          "total": 122,
+          "total": 264,
           "families": {
             "paper_grain": 1,
             "sky_bands": 6,
@@ -31,6 +34,13 @@
             "distant_hills": 3,
             "distant_tufts": 40,
             "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
             "soil_ground": 1,
             "soil_strata": 9,
             "soil_clumps": 17,
@@ -48,9 +58,12 @@
       "start": 123,
       "end": 128,
       "title": "Two ordinary workers walk in, tussle over a dead caterpillar, one drags it away and the other follows",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S24-caterpillar",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 126,
           "families": {
@@ -63,7 +76,7 @@
           }
         },
         "background": {
-          "total": 122,
+          "total": 264,
           "families": {
             "paper_grain": 1,
             "sky_bands": 6,
@@ -71,6 +84,13 @@
             "distant_hills": 3,
             "distant_tufts": 40,
             "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
             "soil_ground": 1,
             "soil_strata": 9,
             "soil_clumps": 17,
@@ -88,9 +108,12 @@
       "start": 128,
       "end": 134,
       "title": "Two nest mounds far apart, a small scuffle between neighbours; measuring tape draws across and is struck through: not a 30-mile border",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S25-local-quarrel",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 148,
           "families": {
@@ -105,7 +128,7 @@
           }
         },
         "background": {
-          "total": 122,
+          "total": 264,
           "families": {
             "paper_grain": 1,
             "sky_bands": 6,
@@ -113,6 +136,13 @@
             "distant_hills": 3,
             "distant_tufts": 40,
             "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
             "soil_ground": 1,
             "soil_strata": 9,
             "soil_clumps": 17,
@@ -130,9 +160,12 @@
       "start": 134,
       "end": 137,
       "title": "Species card: ant specimen in spotlight; THE COMBATANTS IN THIS ENDLESS WAR / the Argentine ant / Linepithema humile",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S26-argentine-ant",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 124,
           "families": {
@@ -164,10 +197,13 @@
       "endFrame": 8520,
       "start": 137,
       "end": 142,
-      "title": "Illustrative South America map: Paran\u00e1 River draws on through the hatched drainage basin; origin and flood-prone lowlands labels",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "title": "Illustrative South America map: Paraná River draws on through the hatched drainage basin; origin and flood-prone lowlands labels",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S27-parana-basin",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 103,
           "families": {
@@ -206,9 +242,12 @@
       "start": 142,
       "end": 146,
       "title": "Storm over the riverbank: rain, river rises over the bank edge, chamber workers stir in the soil cross-section",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S28-storm-bank",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 110,
           "families": {
@@ -248,9 +287,12 @@
       "start": 146,
       "end": 152,
       "title": "Same bank: floodwater climbs and submerges the nest chambers; workers climb up through the soil, bubbles rise",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S29-flood-nest",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 134,
           "families": {
@@ -292,9 +334,12 @@
       "start": 152,
       "end": 156,
       "title": "High water: a bobbing FOR SALE sign stands in the flood, bubbles from the drowned mound, workers cling to the last grass tips",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S30-real-estate",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 108,
           "families": {
@@ -339,11 +384,14 @@
       "start": 156,
       "end": 159,
       "title": "Petrol beat: ant specimen rim-lit in amber beside TO SURVIVE / they had to adapt; underline draws on",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S31-adapt",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
-          "total": 144,
+          "total": 158,
           "families": {
             "corner_brackets": 12,
             "frame_ticks": 24,
@@ -351,7 +399,7 @@
             "scale_ticks": 40,
             "ring_ticks": 16,
             "drifting_motes": 12,
-            "rain_streaks": 20
+            "rain_streaks": 34
           }
         },
         "background": {
@@ -375,9 +423,12 @@
       "start": 159,
       "end": 165,
       "title": "Two ordinary nest mounds: workers rush in, a hero pair locks mandibles, one is killed and falls",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S32-normal-fight",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 121,
           "families": {
@@ -391,7 +442,7 @@
           }
         },
         "background": {
-          "total": 122,
+          "total": 264,
           "families": {
             "paper_grain": 1,
             "sky_bands": 6,
@@ -399,6 +450,13 @@
             "distant_hills": 3,
             "distant_tufts": 40,
             "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
             "soil_ground": 1,
             "soil_strata": 9,
             "soil_clumps": 17,
@@ -416,9 +474,12 @@
       "start": 165,
       "end": 171,
       "title": "Low river: two Argentine workers walk in, tap antennae and stay together; rain starts, water rises, a small living cluster forms",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S33-cooperate",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 118,
           "families": {
@@ -461,9 +522,12 @@
       "start": 171,
       "end": 180,
       "title": "Top-down flood: two clusters of linked workers drift together and merge into one floating raft; three queens walk into the protected centre (continues into M04)",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S34-living-raft",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 224,
           "families": {
