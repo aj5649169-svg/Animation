@@ -1,0 +1,408 @@
+{
+  "minute": "M07",
+  "fps": 60,
+  "shots": [
+    {
+      "shotId": "S68",
+      "startFrame": 21600,
+      "endFrame": 21890,
+      "start": 360,
+      "end": 364.833,
+      "title": "Lake Hodges colony: slight genetic drift marked on the county plate",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 124,
+          "families": {
+            "border_ticks": 15,
+            "front_line_segments": 34,
+            "clash_markers": 12,
+            "focus_rings": 8,
+            "survey_crosses": 18,
+            "route_lines": 12,
+            "frame_ticks": 24,
+            "compass_rose": 1
+          }
+        },
+        "background": {
+          "total": 392,
+          "families": {
+            "ocean_engraving": 40,
+            "bathymetry": 14,
+            "street_blocks": 120,
+            "relief_hatching": 40,
+            "mountain_glyphs": 35,
+            "river_lines": 6,
+            "forest_glyphs": 28,
+            "desert_stipple": 44,
+            "coastal_stipple": 26,
+            "contour_lines": 14,
+            "city_dots": 16,
+            "graticule_lines": 9
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S69",
+      "startFrame": 21890,
+      "endFrame": 22230,
+      "start": 364.833,
+      "end": 370.5,
+      "title": "Possible causes: diet change, minor mutation, a few generations",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S70",
+      "startFrame": 22230,
+      "endFrame": 22550,
+      "start": 370.5,
+      "end": 375.833,
+      "title": "Barcode comparison: main empire versus shifted Lake Hodges strip",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 224,
+          "families": {
+            "corner_brackets": 24,
+            "frame_ticks": 48,
+            "orbit_dots": 40,
+            "scale_ticks": 80,
+            "ring_ticks": 32
+          }
+        },
+        "background": {
+          "total": 202,
+          "families": {
+            "grain": 2,
+            "light_rays": 24,
+            "star_dust": 120,
+            "dust_bands": 24,
+            "contour_arcs": 32
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S71",
+      "startFrame": 22550,
+      "endFrame": 22900,
+      "start": 375.833,
+      "end": 381.667,
+      "title": "Shifted scent reads as enemy: target reticle and fracture line on the county map",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 124,
+          "families": {
+            "border_ticks": 15,
+            "front_line_segments": 34,
+            "clash_markers": 12,
+            "focus_rings": 8,
+            "survey_crosses": 18,
+            "route_lines": 12,
+            "frame_ticks": 24,
+            "compass_rose": 1
+          }
+        },
+        "background": {
+          "total": 392,
+          "families": {
+            "ocean_engraving": 40,
+            "bathymetry": 14,
+            "street_blocks": 120,
+            "relief_hatching": 40,
+            "mountain_glyphs": 35,
+            "river_lines": 6,
+            "forest_glyphs": 28,
+            "desert_stipple": 44,
+            "coastal_stipple": 26,
+            "contour_lines": 14,
+            "city_dots": 16,
+            "graticule_lines": 9
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S72",
+      "startFrame": 22900,
+      "endFrame": 23250,
+      "start": 381.667,
+      "end": 387.5,
+      "title": "Main empire now sees Lake Hodges workers as targets, not brothers",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 124,
+          "families": {
+            "border_ticks": 15,
+            "front_line_segments": 34,
+            "clash_markers": 12,
+            "focus_rings": 8,
+            "survey_crosses": 18,
+            "route_lines": 12,
+            "frame_ticks": 24,
+            "compass_rose": 1
+          }
+        },
+        "background": {
+          "total": 392,
+          "families": {
+            "ocean_engraving": 40,
+            "bathymetry": 14,
+            "street_blocks": 120,
+            "relief_hatching": 40,
+            "mountain_glyphs": 35,
+            "river_lines": 6,
+            "forest_glyphs": 28,
+            "desert_stipple": 44,
+            "coastal_stipple": 26,
+            "contour_lines": 14,
+            "city_dots": 16,
+            "graticule_lines": 9
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S73",
+      "startFrame": 23250,
+      "endFrame": 23650,
+      "start": 387.5,
+      "end": 394.167,
+      "title": "Lake Hodges colony is massive too: size outline on the county plate",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 124,
+          "families": {
+            "border_ticks": 15,
+            "front_line_segments": 34,
+            "clash_markers": 12,
+            "focus_rings": 8,
+            "survey_crosses": 18,
+            "route_lines": 12,
+            "frame_ticks": 24,
+            "compass_rose": 1
+          }
+        },
+        "background": {
+          "total": 392,
+          "families": {
+            "ocean_engraving": 40,
+            "bathymetry": 14,
+            "street_blocks": 120,
+            "relief_hatching": 40,
+            "mountain_glyphs": 35,
+            "river_lines": 6,
+            "forest_glyphs": 28,
+            "desert_stipple": 44,
+            "coastal_stipple": 26,
+            "contour_lines": 14,
+            "city_dots": 16,
+            "graticule_lines": 9
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S74",
+      "startFrame": 23650,
+      "endFrame": 24100,
+      "start": 394.167,
+      "end": 401.667,
+      "title": "Thirty-plus miles of border: no quick victory for the main empire",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 124,
+          "families": {
+            "border_ticks": 15,
+            "front_line_segments": 34,
+            "clash_markers": 12,
+            "focus_rings": 8,
+            "survey_crosses": 18,
+            "route_lines": 12,
+            "frame_ticks": 24,
+            "compass_rose": 1
+          }
+        },
+        "background": {
+          "total": 392,
+          "families": {
+            "ocean_engraving": 40,
+            "bathymetry": 14,
+            "street_blocks": 120,
+            "relief_hatching": 40,
+            "mountain_glyphs": 35,
+            "river_lines": 6,
+            "forest_glyphs": 28,
+            "desert_stipple": 44,
+            "coastal_stipple": 26,
+            "contour_lines": 14,
+            "city_dots": 16,
+            "graticule_lines": 9
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S75",
+      "startFrame": 24100,
+      "endFrame": 24450,
+      "start": 401.667,
+      "end": 407.5,
+      "title": "Permanent civil war: two massive factions of one species at the border",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 109,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S76",
+      "startFrame": 24450,
+      "endFrame": 24700,
+      "start": 407.5,
+      "end": 411.667,
+      "title": "Same species, same tactics: bodies thrown at a chemical misunderstanding",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 109,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S77",
+      "startFrame": 24700,
+      "endFrame": 25200,
+      "start": 411.667,
+      "end": 420,
+      "title": "Battles are highly structured warfare: coordinated ranks at a front line",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 109,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "pass": true
+      }
+    }
+  ]
+}
