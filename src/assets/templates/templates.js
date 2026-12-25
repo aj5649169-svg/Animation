@@ -56,7 +56,7 @@ function composeCore(ctx, o, t, fams) {
     ctx.stroke();
   } else if (o.camera) {
     const camId = 'camera.' + (o.camera.type || 'locked');
-    drawAsset(ctx, camId, { ...o.camera, t, draw: (c) => runLayers(c, o.layers || []) });
+    drawAsset(ctx, camId, { ...o.camera, t, t0: o.t0, t1: o.t1, draw: (c) => runLayers(c, o.layers || []) });
   } else {
     runLayers(ctx, o.layers || []);
   }

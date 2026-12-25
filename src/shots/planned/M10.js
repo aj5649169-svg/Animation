@@ -34,7 +34,7 @@ module.exports = [
       camera: cam('push', { from: 1.0, to: 1.07 }),
       layers: [L('set.pavement.frontLine', { overscan: 1.18 }), L('action.walk', { groundY: 810, scale: 2.6, dir: 1, startX: 430, endX: 800, t0: 562.5, t1: 569.3, seed: 6 }),
         L('character.worker.injured', { x: 1120, groundY: 805, scale: 2.3, dir: 1, seed: 33, pose: { crouch: 5, lean: 0.42, pitch: 0.06, mandible: 0.5 } })],
-      overlays: [anno('three legs missing: still moving forward', 'illustrative reconstruction'), plate('zero self-preservation', 'an injured worker advances'), foot('illustrative reconstruction')] } },
+      overlays: [anno('three legs missing: still moving forward', 'illustrative reconstruction'), plate('zero self-preservation', 'an injured worker advances', { x: 130, y: 880, w: 660 }), foot('illustrative reconstruction')] } },
   { id: 'S100', minute: 'M10', start: 34160, end: 34560, title: 'Hardwired to fight until dead: the injured worker bites one last time',
     template: 'template.closeUp', shot: {
       camera: cam('push', { from: 1.0, to: 1.06 }),
@@ -61,7 +61,7 @@ module.exports = [
       camera: cam('push', { from: 1.0, to: 1.05 }),
       layers: [L('set.human.sidewalk', { overscan: 1.16 }), L('character.worker.argentine', { x: 900, groundY: 720, scale: 1.1, dir: 1, seed: 51 }),
         L('prop.pebble', { x: 1220, y: 700, scale: 2.4, seed: 3 })],
-      overlays: [anno('ants are incredibly small', 'worker beside the landmark pebble'), plate('why no carpet of bodies?', 'size is the first reason'), foot('illustrative scale')] } },
+      overlays: [anno('ants are incredibly small', 'worker beside the landmark pebble'), plate('why no carpet of bodies?', 'size is the first reason', { x: 130, y: 880, w: 660 }), foot('illustrative scale')] } },
   { id: 'S104', minute: 'M10', start: 35730, end: 36000, title: 'Even a million dead workers in one spot take up very little volume',
     template: 'template.diagram', shot: {
       camera: cam('handheldDrift', { scale: 1.03 }),

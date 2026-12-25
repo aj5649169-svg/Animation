@@ -430,21 +430,22 @@ defineAsset({
   render: (ctx, o) => {
     const x = o.x === undefined ? 960 : o.x, y = o.y === undefined ? 600 : o.y, s = o.scale === undefined ? 1.2 : o.scale;
     const { drawAsset } = require('../registry');
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha *= alphaOf(o);
+    // Positions and sizes are scaled explicitly (no ctx.scale) so label boxes are recorded in 1920x1080 design space.
+    ctx.save(); ctx.globalAlpha *= alphaOf(o);
     // ant pile block (left)
     for (let i = 0; i < 26; i++) {
       const px = -520 + (i % 9) * 22 + (Math.floor(i / 9) % 2) * 10, py = 40 - Math.floor(i / 9) * 16 + (i % 3) * 4;
-      ctx.save(); ctx.translate(px, py); ctx.scale(0.34, 0.34); drawAsset(ctx, 'character.fallen', { x: 0, y: 0, scale: 1, rot: (i % 5 - 2) * 0.3, marks: i % 3 }); ctx.restore();
+      ctx.save(); ctx.translate(x + px * s, y + py * s); ctx.scale(0.34 * s, 0.34 * s); drawAsset(ctx, 'character.fallen', { x: 0, y: 0, scale: 1, rot: (i % 5 - 2) * 0.3, marks: i % 3 }); ctx.restore();
     }
-    drawText(ctx, '1,000,000 dead workers', -420, 120, { font: '600 34px Inter', fill: PAL.parchment, align: 'center' });
-    drawText(ctx, 'tiny individual volume', -420, 160, { font: '500 26px Inter', fill: PAL.parchmentDim, align: 'center' });
+    drawText(ctx, '1,000,000 dead workers', x - 420 * s, y + 120 * s, { font: `600 ${Math.round(34 * s)}px Inter`, fill: PAL.parchment, align: 'center' });
+    drawText(ctx, 'tiny individual volume', x - 420 * s, y + 160 * s, { font: `500 ${Math.round(26 * s)}px Inter`, fill: PAL.parchmentDim, align: 'center' });
     // equals sign
-    drawText(ctx, '≈', 0, 60, { font: '700 110px Inter', fill: PAL.gold, align: 'center' });
+    drawText(ctx, '≈', x, y + 60 * s, { font: `700 ${Math.round(110 * s)}px Inter`, fill: PAL.gold, align: 'center' });
     // two bags (right)
-    drawAsset(ctx, 'prop.trashBag', { x: 330, y: 60, scale: 1.25 });
-    drawAsset(ctx, 'prop.trashBag', { x: 520, y: 66, scale: 1.15 });
-    drawText(ctx, 'a couple of standard trash bags', 420, 150, { font: '600 32px Inter', fill: PAL.parchment, align: 'center' });
-    drawText(ctx, 'illustrative estimate', 420, 188, { font: '500 24px Inter', fill: PAL.parchmentDim, align: 'center' });
+    drawAsset(ctx, 'prop.trashBag', { x: x + 330 * s, y: y + 60 * s, scale: 1.25 * s });
+    drawAsset(ctx, 'prop.trashBag', { x: x + 520 * s, y: y + 66 * s, scale: 1.15 * s });
+    drawText(ctx, 'a couple of standard trash bags', x + 420 * s, y + 150 * s, { font: `600 ${Math.round(32 * s)}px Inter`, fill: PAL.parchment, align: 'center' });
+    drawText(ctx, 'illustrative estimate', x + 420 * s, y + 188 * s, { font: `500 ${Math.round(24 * s)}px Inter`, fill: PAL.parchmentDim, align: 'center' });
     ctx.restore();
   },
 });

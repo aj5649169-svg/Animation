@@ -12,6 +12,11 @@ const SHOTS = {
   M03: 'S23–S34, [7200, 10800) = 02:00.000–03:00.000',
   M04: 'S35–S46, [10800, 14400) = 03:00.000–04:00.000',
   M05: 'S47 hand-off range 240.0–241.73 s only ([14400, 14504)) — M05 batch NOT started',
+  M06: 'S58–S67, [18000, 21600) = 05:00.000–06:00.000',
+  M07: 'S68–S77, [21600, 25200) = 06:00.000–07:00.000',
+  M08: 'S78–S87, [25200, 28800) = 07:00.000–08:00.000',
+  M09: 'S88–S95, [28800, 32400) = 08:00.000–09:00.000',
+  M10: 'S96–S104, [32400, 36000) = 09:00.000–10:00.000',
 };
 
 const FIXES = {
@@ -45,6 +50,14 @@ const FIXES = {
   M05: [
     'Hand-off defect (240.0–241.7 s): M05 S47 opens with the shared `src/art/swarm.js` swarm march (continues S46 exactly, absolute time) through the narration tail (ends 241.29 s), then cross-dissolves to the illustrative world chart at 241.42–241.72 s; plate enters at 241.85 s. Only a 240.0–241.7 s preview was rendered; M05 is NOT rendered, QAed as a minute, or PASSed.',
   ],
+  M06: [
+    'Planned shots S58–S67 rendered at 4K60 through `src/scenes/planned_scene.js` and `src/shotkit/render.js`; the template camera now receives the shot `t0`/`t1` (it previously used absolute time with a 5 s default, so camera moves were stuck at the end position). All M06 shots now move as designed.',
+    'Label-layout pass (56 px minimum): labels >= 32 px are clamped to 56 px and record their box; map micro-text under 32 px (graticule, scale notes, tiny place names) is drawn at its designed size and is not a label. S63 barcode strips moved to y 350 so their labels clear the title plate. 0 overflow or overlap on all 30 audited frames.',
+  ],
+  M07: [
+    'Planned shots S68–S77 rendered at 4K60 through the planned-shot bridge with the template camera fix (`t0`/`t1` forwarded so push, pull, pan and track moves animate).',
+    'Label-layout pass (56 px minimum): S70 barcode strips moved to y 350 so their labels clear the title plate. 0 overflow or overlap on all 30 audited frames.',
+  ],
 };
 
 function main() {
@@ -58,7 +71,7 @@ function main() {
   const det = JSON.parse(fs.readFileSync(path.join(qaDir, 'scene_details.json'), 'utf8'));
   const fc = qa.checks.fixChecks || {};
   const L = [];
-  L.push(`# QA report — Minute ${minute} (${SHOTS[minute]})`);
+  L.push(`# QA report — Minute ${minute} (${SHOTS[minute] || 'shots listed in qa/' + minute + '/qa_automated.json'})`);
   L.push('');
   L.push('RULES v4 re-pass after the FIXES-M01-M04 pass (supervisor Buffy, 2026-12-26 IST).');
   L.push('');

@@ -30,7 +30,7 @@ module.exports = [
       camera: cam('push', { from: 1.0, to: 1.05 }),
       layers: [L('map.frontDensity', { overscan: 1.1 })],
       overlays: [OV('overlay.timeline', { x: 220, y: 900, w: 1480, ticks: ['day', 'week', 'month', 'year'], progressFrom: true, label: 'a front-line year' }),
-        plate('a 30-mile front line', 'illustrative diagram'), foot('illustrative diagram · not to scale')] } },
+        plate('a 30-mile front line', 'illustrative diagram', { x: 1160, y: 108, w: 640 }), foot('illustrative diagram · not to scale')] } },
   { id: 'S92', minute: 'M09', start: 30220, end: 30760, title: 'Scale an ant to human size and the front becomes a vast combat zone',
     template: 'template.diagram', shot: {
       camera: cam('push', { from: 1.0, to: 1.06 }),
