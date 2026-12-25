@@ -117,7 +117,7 @@ Shots [10800, 14400): S35 10800–11060 raft continuation (S34 builder at absolu
 
 ## What exists
 
-- **RULES v4 asset library**: `src/assets/` (registry, layers cache, characters, actions, props, sets, maps, overlays, effects, camera+transitions, templates), `ASSET-LIST.md`, `docs/ASSET-INDEX.md`, `previews/assets/` (31 sheets + 9 clip contact sheets), `scripts/asset_sheets.js`, `scripts/asset_clips.js`, `scripts/build_asset_list.js`.
+- **RULES v4 asset library**: `src/assets/` (registry, layers cache, characters, actions, props, sets, maps, overlays, effects, camera+transitions, templates), `ASSET-LIST.md`, `docs/ASSET-INDEX.md`, `previews/assets/` (31 sheets + 8 clip contact sheets), `scripts/asset_sheets.js`, `scripts/asset_clips.js`, `scripts/build_asset_list.js`.
 - **Shot build system**: `src/shotkit/` (`plan.js`, `cache.js`, `render.js`, `worker.js`, `cli.js`), `src/shots/planned/M06.js`–`M16.js`, `scripts/bench_shotkit.js`, `qa/shotkit/workers.json`, `scripts/gate_v4_check.js`. Tests: `tests/assets.test.mjs`, `tests/shotkit.test.mjs`, `tests/detail.test.mjs`, `tests/gate.test.mjs` (19).
 
 - **Renderer**: Node + `@napi-rs/canvas` 0.1.80 → raw RGBA → FFmpeg; 3840×2160, 60 fps, 15 s chunks,
