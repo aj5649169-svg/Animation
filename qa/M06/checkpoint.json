@@ -13,13 +13,13 @@
     "00-START-HERE.txt": "2de42d140a396a378d392c9461e78d0cae6d66d47045511638e2650ef1870035",
     "Freebuff-Launch.txt": "779f42cbf18032d051e1b90440fdde8fc4aced652ae43f324907e5706dd23f90"
   },
-  "outputHash": "c78c82d6fec2976abc7e9c5776cbb6089ab9a0a999b7f61c512a38505a57808e",
-  "outputBytes": 29260860,
+  "outputHash": "f14f25b81af484a27efe0ccee3cb84b39b2ac154e64b63d0696fc3c6016a222a",
+  "outputBytes": 60934329,
   "outputFile": "out/M06/M06.mp4",
   "videoLink": null,
   "master": {
-    "sha256": "c78c82d6fec2976abc7e9c5776cbb6089ab9a0a999b7f61c512a38505a57808e",
-    "bytes": 29260860,
+    "sha256": "f14f25b81af484a27efe0ccee3cb84b39b2ac154e64b63d0696fc3c6016a222a",
+    "bytes": 60934329,
     "frames": 3600,
     "durationSeconds": 60.0,
     "probe": {
@@ -34,7 +34,7 @@
         "avg_frame_rate": "60/1",
         "nb_read_frames": "3600",
         "duration": "60.000000",
-        "bit_rate": "3687691",
+        "bit_rate": "7910821",
         "color_space": "bt709",
         "color_primaries": "bt709",
         "color_transfer": "bt709"
@@ -53,22 +53,22 @@
     "ptsMonotonic": true,
     "ptsPass": true,
     "blackFrames": 0,
-    "videoBitrate": 3687691,
+    "videoBitrate": 7910821,
     "audioBitrate": 201842,
     "avDriftFrames": 0,
     "qaJson": {
       "path": "qa/M06/qa_automated.json",
-      "sha256": "f92d0f0a0a7ddd5206805ec3892f410b7b005a54381bc6f9c57f3d5d1e8714d6"
+      "sha256": "48a0d2f3a1c65055f2bf28b0cd30dd85df6274fbfc00df150e7e1ffd051e6d8a"
     },
     "note": "4K master stays local and private (contains private narration audio); its hash and ffprobe/decode evidence are the record. Proxy evidence is review/<M>_proxy.json; the preview video stays on the build machine and in Drive."
   },
   "reviewProxy": {
     "format": "proxy-json",
     "path": "review/M06_proxy.json",
-    "jsonSha256": "f8df977ce595d61c55dfe47d7bde4e9ff5258c5176b58077f357fd6f30af0bec",
+    "jsonSha256": "ec519c02510c91555fdfdd4d0d8812cb2021cf9503926a132ca4cbc156185f4e",
     "fileName": "M06_review_1280x720_30fps.mp4",
-    "sha256": "67650585233e46b49f1b49d361971e99feb374e50e454dfbe95073d605f8468c",
-    "bytes": 5061486,
+    "sha256": "96166f5544ea29b5569333ebdd4afa44639e4130b05b2537ca847a44ce4b5bc0",
+    "bytes": 9002982,
     "durationSeconds": 60,
     "width": 1280,
     "height": 720,
@@ -86,7 +86,7 @@
       "r_frame_rate": "30/1",
       "avg_frame_rate": "30/1",
       "duration": "60.000000",
-      "bit_rate": "672353",
+      "bit_rate": "1197820",
       "nb_read_frames": "1800"
     },
     "audio": [],
@@ -146,8 +146,8 @@
   "driveBundleSource": null,
   "qaReport": {
     "path": "qa/M06/QA_M06.md",
-    "bytes": 6325,
-    "sha256": "48f54611889fa65fb759649413d12979cd2b35517ea751683601e6b9de7f8c87"
+    "bytes": 8855,
+    "sha256": "17d629f0d864b2c1f20f8a1d895d7a2dcae426a17d404195e34913d2307df017"
   },
   "evidenceLinks": [],
   "sceneCounts": [
@@ -217,8 +217,8 @@
     "visual": "agent frame review of re-rendered master previews and fixed-range clips (not human playback)"
   },
   "openDefects": [],
-  "verifiedCommit": "c6bcce7315c6d3ca982784539184c0ee56e748ff",
+  "verifiedCommit": "7413b02d681fbaa6f31a2e49ddc56c7956a3d4b4",
   "verifiedRemote": "https://github.com/aj5649169-svg/Animation/tree/debunker/ant-wars",
-  "verifiedAt": "2026-12-25T22:21:20Z",
+  "verifiedAt": "2026-12-25T22:48:41Z",
   "qaAutomatedStatus": "AUTOMATED_CHECKS_PASS_REVIEW_PENDING"
 }
