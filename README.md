@@ -32,7 +32,7 @@ src/assets/             RULES v4 asset library: 161 reusable procedural assets (
 src/shotkit/            planned-shot build system: plan, per-shot cache, renderer, workers, CLI
 src/shots/planned/      short settings files M06.js…M16.js (104 shots S58–S162, settings only)
 src/gate.js             v4 batch gate (M05–M07, M08–M10, M11–M13, M14–M16; M01–M04 sequential)
-tests/                  gate (23), fixchecks (7), assets, shotkit, detail tests (node --test tests/*.test.mjs)
+tests/                  gate (23), fixchecks (6), assets, shotkit, detail tests (node --test tests/*.test.mjs)
 ASSET-LIST.md           asset inventory: ID, name, type, description, shots/time, code, status
 docs/ASSET-INDEX.md     how to call every asset (settings, example, used-by)
 previews/assets/        preview sheets (31) and clip contact sheets (8); clips in work/asset_clips/

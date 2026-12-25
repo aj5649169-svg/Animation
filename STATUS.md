@@ -3,6 +3,120 @@
 Last updated: 2026-12-25 (RULES v4 asset-first phase). Current production progress and next steps: `docs/PROGRESS.md`.
 Superseded rules references below (RULES v2 `docs/source/RULES.txt`, sequential minute gate) are kept as history; RULES v4 (`docs/source/RULES-v4.txt`, copied into `AGENTS.md`) now overrides them.
 
+## FIXES-M01-M04 phase (2026-12-26 IST) — DONE, awaiting supervisor check
+
+**Supervisor:** Buffy (on behalf of the owner). **Date:** 2026-12-26. **Phase at 87e0885:** ACCEPTED (asset library + sheets + clips, shotkit build system with workers=4, v4 batch gate, rule 10 gate conflict decision all APPROVED). **This turn:** all 12 `FIXES-M01-M04.txt` items + the M05 hand-off defect implemented in shared assets/settings; M01–M04 re-rendered and re-passed under RULES v4. **M05–M07 batch NOT started.**
+
+### Rule 10 amendment (binding, record)
+
+- Date **2026-12-26**, supervisor **Buffy**, owner decision: the repository STAYS PUBLIC and must not be made private. The sentence asking the supervisor to make it private was removed and replaced with the exact owner text in both `AGENTS.md` and `docs/source/RULES-v4.txt`: *"10. Privacy and repository state. The owner has decided the repository stays public. Do not make it private. While it is public: no new video files and no narration text may be pushed. Remove narration lines from docs/shots.csv (shot ids, times and your own short descriptions only). Do not commit credentials, private audio or transcripts. PASS proxy evidence is recorded as review/<M>_proxy.json with the file hash and ffprobe facts; the proxy video itself stays on the build machine and in Drive, never in the public repo."* Wording of the rest of rule 10 kept.
+
+### Gate vs rule 10 decision (record)
+
+- PASS evidence is now the committed JSON `review/<M>_proxy.json`: `repoPath: null`, file name, bytes, sha256, duration seconds, width 1280, height 720, frame rate `30/1`, audio-free ffprobe video facts and audio stream list, decode check result, location (build machine `localPath` + Drive folder id `1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ`), and the fixed-range preview facts. The proxy mp4 itself stays off the public repo (build machine `work/proxies/` + Drive).
+- `src/gate.js`, `tests/gate.test.mjs`, `scripts/make_checkpoint.py`, `scripts/make_proxy_v4.js`, README and docs/PROGRESS updated. Gate checks proxy JSON fields, checkpoint `reviewProxy.jsonSha256` equals `sha256(review/<M>_proxy.json)`, checkpoint/JSON cross-check, local bytes+sha256 (when the build-machine file exists) and an ffprobe probe; it refuses missing, tampered and wrong-hash proxy JSON. `scripts/make_checkpoint.py` refuses a `.mp4` for `--proxy`.
+- **Grandfathered:** existing M01–M04 checkpoints created before this decision (no `reviewProxy` JSON record / legacy committed `review/<M>_proxy.mp4`) remain valid as they are; the gate accepts committed legacy `review/<M>_proxy.mp4` only for M01–M04 (`GRANDFATHERED_LEGACY_PROXY`). The legacy `review/M01…M04_proxy.mp4` files are left untouched as history. All four minutes now carry NEW v4 PASS checkpoints with proxy JSON (old checkpoints replaced) so the M05 batch gate unlocks.
+
+### Changes per fix item (shared asset / shot settings)
+
+| Item | Defect | Change (file, asset) |
+|---|---|---|
+| 1 | S02 bottom black band on camera move | `src/scenes/s02_drop.js` PAD=420 extended background layer (5520×3840) drawn at -PAD..; shared check `partialBlackBand` on camera-move ranges. |
+| 2 | S06/S07 crowd blob | `src/engine/crowd.js` shared pitch/row rules; `src/scenes/s04_battle.js` S06 heap 3 depth rows (dy 0/28/56, pitch 110) and S07 pair rows by y; `crowdAt()` for geometric audit. |
+| 3 | S20–S22 dense rows overlap | `src/scenes/m02_side.js` row layouts: S20 stop pitch 134, S21/S20 travel independent of k, S22 4 pre-computed depth rows (6 holders + 12 fallen + 20 arrivals in outer slots, travel 40 px, row gap 170); `crowdAt()`. |
+| 4 | S34 raft label entry animation | `src/scenes/m03_scenes.js` S34 plate slides in 171.35–171.85 (shared `plate` helper auto-sizes; chips moved to y 368/380). |
+| 5 | S33/S34 raft red dash / queens unclear | `src/rig/topdown.js` shared TopDownAnt rig; `src/scenes/m03_scenes.js` S33/S34 raft + 3 distinct crowned amber queens (qTargets ±158/0, scale 2.05, workers 1.42 lattice); `src/scenes/m04_scenes.js` S35 uses the same rig. |
+| 6 | S36 map + S42 sky soft dark smudges | `src/engine/atmosphere.js` shared `driftingClouds` shaped clouds; `src/art/m03art.js` buildGarden enriched (treelines, fence, climbing plants, branches); applied S33/S36/S37/S40/S42/S43, S35/S36 TopDownAnt raft. |
+| 7 | S38 ants cover COFFEE/PRODUCE | `src/scenes/m04_scenes.js` S38 labels drawn after ants on opaque boards 64 px; ant climb 24. |
+| 8 | S39 stowaways brown squares | `src/scenes/m04_scenes.js` S39 TopDownAnt grid of 30 on ant rig at scale 1.5. |
+| 9 | S46 single crowded line | `src/art/swarm.js` shared `buildSwarm`; S46 four depth layers + `crowdAt()`. |
+| 10 | Small labels/subtitles hard to read | `src/engine/type.js` shared MIN_LABEL_PX=56 + 360 px/1080p rules; `src/engine/draw.js` drawText clamps + records labels; shared `drawPlate`/`drawChip` in `src/engine/draw_base.js`; `clampFont` wrappers in `src/art/maps.js`, `src/art/m02maps.js`, `src/art/m03art.js`; used by m02_map.js, m02_side.js, m03_scenes.js. |
+| 11 | 1:58–2:12 S22–S25 and 3:28–3:50 S41–S43 mostly empty sky/tiny ants | `src/scenes/m02_side.js` S22 closer + enriched pavement; `src/art/m03art.js` enriched garden + closer cameras S23–S25/S41–S43 in `src/scenes/m03_scenes.js`, `src/scenes/m04_scenes.js`. |
+| 12 | S25 crossed-out 30-mile border unclear | `src/scenes/m03_scenes.js` S25 clear measuring tape between stakes + bold amber X + chips; S25 scuffle/mound ants respaced to 3 depth rows (28 gap) and 130 pitch so the crowd audit passes. |
+| Hand-off | Picture ends before narration tail 240.0–241.7 s (narration ends 241.29 s) | `src/art/swarm.js` shared swarm used by M04 S46 and M05 S47; `src/scenes/m05_scenes.js` S47 draws the swarm at absolute 240.0–241.42 s, cross-dissolves to the chart 241.42–241.72 s, chart plate from 241.85 s; `crowdAt` returns [] outside 240–241.72. |
+
+### New regression checks (`src/qa_fixchecks.js`, wired into `src/qa.js`, tests `tests/fixchecks.test.mjs`)
+
+- `partialBlackBand`: camera-move ranges sampled at 2 fps; fails on a dark bottom/top band when the frame centre is real picture (full-black not counted as partial).
+- `crowdLayout`: geometric `crowdAt()` audit — min pitch inside each depth row and ROW_MIN_GAP=24 between sharing rows; pixel dark-blob helper kept for synthetic tests only.
+- `labelSize`: live draw capture of every label — min 56 px design, 10.5 px em at 360 px wide, 56 px at 1080p, 0 violations.
+- `emptySky`: flat-sky test on the ranges listed in FIXES item 11 (M02 118–120 s, M03 120–132 s, M04 208–230 s).
+- Fix-check ranges use minute-local time (minute start subtracted); fixed in `src/qa_fixchecks.js` during M02.
+
+### New checks result per minute (from `qa/M0x/qa_automated.json`)
+
+| Minute | QA status / issues | partialBlackBand | crowdLayout | labelSize | emptySky |
+|---|---|---|---|---|---|
+| M01 | AUTOMATED_CHECKS_PASS_REVIEW_PENDING; 1 medium frozen-run 0.37 s (heuristic), no high issues | 11 frames, 0 hits | 3 samples, max 12 workers, 0 hits | 13 labels, min 56 design / 10.5 em@360 / 56@1080p | skipped (no listed range) |
+| M02 | pass, issues [] | 35 frames, 0 hits | 9 samples, max 48, 0 hits | 42 labels, min 56 | 2 frames, 0 flagged, worst edgeFraction 0.088 |
+| M03 | pass, issues [] | 58 frames, 0 hits | 9 samples, max 14, 0 hits | 44 labels, min 56 | 12 frames, 0 flagged, worst edgeFraction 0.0386 |
+| M04 | pass, issues [] | 60 frames, 0 hits | 3 samples, max 33, 0 hits | 51 labels, min 56 | 22 frames, 0 flagged, worst edgeFraction 0.0419 |
+
+### Previews and re-PASS evidence per minute
+
+All fixed-range previews are 1280×720, 30 fps, H.264, audio-free, decode pass; files live in `work/fix_previews/` (build machine, gitignored) and their facts+hashes are inside the matching `review/<M>_proxy.json` (`fixedRangePreviews[]`). Full proxy: `work/proxies/<M>_review_1280x720_30fps.mp4` (build machine). No video was pushed.
+
+#### M01
+
+- Master: `out/M01/M01.mp4`, 111060743 bytes, sha256 `650c725abd9db9349dc6746cd23ddb9196f6d7590b9d7103ec2b83862ff5fb62`.
+- Proxy JSON: `review/M01_proxy.json`, 4662 bytes, sha256 `799829e20468e48c083e49224293ff05322eff3e27496d4b8a01415718f89dae`; file name `M01_review_1280x720_30fps.mp4`, proxy mp4 14336383 bytes, sha256 `cf1edfe0c975c3e45023169fc1ec25bc191f0d2f1232662ec27a94a411b4a0f2`, 1280×720, 30/1 fps, 1800 frames, 60 s, audio streams 0, decode pass true, build path `/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M01_review_1280x720_30fps.mp4`, Drive folder `1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ`.
+- Re-PASS checkpoint: PASS, verified commit `9856341b7be99d5c78b74426efb5d22af46606c1`, QA report `qa/M01/QA_M01.md` sha256 `6181fd879a0999e3f1ef1d528c3c2ff6e3a4a6cc4e3bd89ee9cc702a4080a941`, master hash/bytes in checkpoint match QA.
+- Fixed-range preview item 1 (S02 drop dive: extended background, no bottom black band): `M01_01_item1_6.2-10.2s_1280x720_30fps.mp4` 6.2–10.2 s, 1455955 bytes, sha256 `8ce001767155daab32778a862bf43cebaddb38c096312c3f4b76ab9cd278612f`.
+- Fixed-range preview item 2 (S06 front line: heap and fighting pairs spaced, no dark blob): `M01_02_item2_22.5-29.9s_1280x720_30fps.mp4` 22.5–29.9 s, 1934053 bytes, sha256 `2e6f4cdac2fcac4dd425a5eb16a3799e9dfad0470a356f5948c0a1fe6f38ef52`.
+- Fixed-range preview item 2 (S07 wide front line: spaced pairs and staggered columns): `M01_03_item2_30.1-32.8s_1280x720_30fps.mp4` 30.1–32.8 s, 981950 bytes, sha256 `ef82de0f72cec03c697a573c9ac10af43ed7851d83ac39d9b8aa45708f9229b0`.
+
+#### M02
+
+- Master: `out/M02/M02.mp4`, 131992277 bytes, sha256 `f9d45383cdc9605db2093b8b07611c2c249f57f40f669aabe7823cc5c98617b3`.
+- Proxy JSON: `review/M02_proxy.json`, 4648 bytes, sha256 `eb526e1f26c60bd39b826bda85f9f3aad0bb7e6d1d29c557deeff59ae0c3cc28`; file name `M02_review_1280x720_30fps.mp4`, proxy mp4 17409181 bytes, sha256 `aa75fb513c721058c47bcfb6d2d95686245daf3eb776050b3dab495b39613355`, 1280×720, 30/1 fps, 1800 frames, 60 s, audio streams 0, decode pass true, build path `/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M02_review_1280x720_30fps.mp4`, Drive folder `1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ`.
+- Re-PASS checkpoint: PASS, verified commit `15596ffdf12c623e48e301a0148e66ad31c8be38`, QA report `qa/M02/QA_M02.md` sha256 `b3aede60917ea0f1368d76a62aa9c8b5255a3a34ea3e66bc29095cc724d32600`, master hash/bytes in checkpoint match QA.
+- Fixed-range preview item 3 (S20 braced border rows with safe pitch): `M02_01_item3_102.4-105.4s_1280x720_30fps.mp4` 102.4–105.4 s, 1035072 bytes, sha256 `5ca0aff78e6c52c08e03b37c47c5c89dc85177292106205bfa0cdddef9df99c2`.
+- Fixed-range preview item 3 (S21 four staggered depth rows, no overlapping mass): `M02_02_item3_105.6-113.7s_1280x720_30fps.mp4` 105.6–113.7 s, 4177327 bytes, sha256 `397e262e413228f04e34ee348cc577e46fd1871b4113e32e0e117bd5cb538680`.
+- Fixed-range preview item 3 (S22 closer day-later line and staggered pile): `M02_03_item3_113.9-120.0s_1280x720_30fps.mp4` 113.9–119.95 s, 1694900 bytes, sha256 `401084e97969a7d8b2d9c5dadba5da8335a55784444c550144135b912bd819f8`.
+
+#### M03
+
+- Master: `out/M03/M03.mp4`, 102024565 bytes, sha256 `060832212d6f379897f427a50aa53c52359071a8e45c8a6527974f31a424eb31`.
+- Proxy JSON: `review/M03_proxy.json`, 7015 bytes, sha256 `e44100a902ef06971e95c937bd1e3462fdcd9cb4f7769f93158f4f0c3ce03c3a`; file name `M03_review_1280x720_30fps.mp4`, proxy mp4 13705920 bytes, sha256 `22e6c146dcf3c5359999c089eb1ac25d223965b562ee8994334f3ea689d6e63f`, 1280×720, 30/1 fps, 1800 frames, 60 s, audio streams 0, decode pass true, build path `/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M03_review_1280x720_30fps.mp4`, Drive folder `1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ`.
+- Re-PASS checkpoint: PASS, verified commit `0a9d38d680867895c5f843fe9350eac11290c01d`, QA report `qa/M03/QA_M03.md` sha256 `eca4d3dbc4edac9017e946f5653066aa0cc0762caac9ce100015582da5ce134d`, master hash/bytes in checkpoint match QA.
+- Fixed-range preview item 11 (S23 closer garden framing with fence, planting and treeline): `M03_01_item11_120.1-122.9s_1280x720_30fps.mp4` 120.1–122.9 s, 590453 bytes, sha256 `73cfbf765784be593f1b283986150b2edc5bd4fd3b5925e2b0053a3365286ff4`.
+- Fixed-range preview item 11 (S24 closer garden framing, readable workers): `M03_02_item11_123.1-127.9s_1280x720_30fps.mp4` 123.1–127.9 s, 1047351 bytes, sha256 `8716d8f2991d780008027ed79277a817ef10305edd1062b5c5336861cb112ddd`.
+- Fixed-range preview item 12 (S25 facing ants with clear crossed-out measuring tape): `M03_03_item12_128.2-133.6s_1280x720_30fps.mp4` 128.2–133.6 s, 1537202 bytes, sha256 `a2ed9cd7a715f6744654f036232911542f62a13a43dfb051b94e5ef2d410abc2`.
+- Fixed-range preview item 5 (S33 small raft: top-down ant bodies and shaped clouds): `M03_04_item5_165.1-170.9s_1280x720_30fps.mp4` 165.1–170.9 s, 991701 bytes, sha256 `e6abf1aafcbaf9514d7006e3c9bcc055f4d9017111d04431327f4a32237a8a53`.
+- Fixed-range preview item 4 (S34 raft: plate entry, top-down worker raft and distinct queens): `M03_05_item4_171.1-179.9s_1280x720_30fps.mp4` 171.1–179.9 s, 4411607 bytes, sha256 `b0337efc2bf397e12a08f73e43f9d4ff60b79ee6c04d0a674252e5dc9287231e`.
+
+#### M04
+
+- Master: `out/M04/M04.mp4`, 107009034 bytes, sha256 `ebbf16055d359adb4ec9405706263ccf94c5ecfffa82a60cff94a0c84b573c70`.
+- Proxy JSON: `review/M04_proxy.json`, 12790 bytes, sha256 `b56be21ca114326a7332a97c19505d6a7cda27f425da62c21a2b52baad01dadf`; file name `M04_review_1280x720_30fps.mp4`, proxy mp4 14521370 bytes, sha256 `cdf1917e57850af3bb04e32f1c56babd44c95d6d885b16ba3f624036f8d24f05`, 1280×720, 30/1 fps, 1800 frames, 60 s, audio streams 0, decode pass true, build path `/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M04_review_1280x720_30fps.mp4`, Drive folder `1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ`.
+- Re-PASS checkpoint: PASS, verified commit `568864060e4452c12a08883b674fbea51e25b2f9`, QA report `qa/M04/QA_M04.md` sha256 `b314dbd519facb8060da8b910c26e6095cc586a6b1b556d406eb74ba08f4c59f`, master hash/bytes in checkpoint match QA.
+- Fixed-range preview item 5 (S35 raft on the chart: top-down ant rig, distinct queens): `M04_01_item5_180.1-184.2s_1280x720_30fps.mp4` 180.1–184.2 s, 2014761 bytes, sha256 `28ece0cc278816f0503c8fd9884d2e4b367cf98f563938caab19e497f20861d5`.
+- Fixed-range preview item 6 (S36 South America chart: shaped clouds replace dark smudges, raft rig): `M04_02_item6_184.4-189.9s_1280x720_30fps.mp4` 184.4–189.9 s, 1120280 bytes, sha256 `654c61ad310daf765d033f5d9ad1b7bd6cdb8650b310fabdc575e99e7edff2ec`.
+- Fixed-range preview item 6 (S37 chart: shaped drifting clouds): `M04_03_item6_190.1-195.6s_1280x720_30fps.mp4` 190.1–195.6 s, 975315 bytes, sha256 `6e7c40c5648a19d540b5403a3198831889288736ed98f4a5f8a78e58b0a0e395`.
+- Fixed-range preview item 7 (S38 hold: SUGAR/COFFEE/PRODUCE boards clear above workers): `M04_04_item7_195.8-200.9s_1280x720_30fps.mp4` 195.8–200.95 s, 1691784 bytes, sha256 `94a41f5f6b0b6fb886e273fb72ea461be36cd72a1d6322fa5453b1631fc79c5b`.
+- Fixed-range preview item 8 (S39 stowaways: shared top-down ant rig in the crate): `M04_05_item8_201.1-205.7s_1280x720_30fps.mp4` 201.1–205.7 s, 2270124 bytes, sha256 `1a2c9d6afabe36986dbef05e4bf210e5aee74dfd7269ed71c8794c50aecab111`.
+- Fixed-range preview item 6 (S40 chart: shaped drifting clouds): `M04_06_item6_205.9-210.9s_1280x720_30fps.mp4` 205.9–210.9 s, 869127 bytes, sha256 `0b956491e292e928c3c0d016bda2e805bde13054e527c9bc0ab81c95509af44a`.
+- Fixed-range preview item 11 (S41 closer garden framing, readable natives and Argentine ants): `M04_07_item11_211.1-215.9s_1280x720_30fps.mp4` 211.1–215.9 s, 1130226 bytes, sha256 `45a595fb6f5d77f892160cc36c10d171c290afa65ed0154f0182feda18434d49`.
+- Fixed-range preview item 11 (S42 closer framing, shaped clouds, richer background): `M04_08_item11_216.1-220.9s_1280x720_30fps.mp4` 216.1–220.9 s, 1201234 bytes, sha256 `a8c3187ffb308324eaf412cf3b41cabf1e8927b4982aa41db87bcdb9c3ddde3c`.
+- Fixed-range preview item 11 (S43 closer framing at the meeting point): `M04_09_item11_221.1-226.9s_1280x720_30fps.mp4` 221.1–226.9 s, 1180311 bytes, sha256 `e1775ff857a624bc80109cc80f02d8ce728b702ad169421174d8fa09f6389778`.
+- Fixed-range preview item 9 (S46 swarm across four depth layers): `M04_10_item9_236.1-239.9s_1280x720_30fps.mp4` 236.05–239.95 s, 1621520 bytes, sha256 `b8ddc52c24e440968551eb90bb7927e6e3bb7f102fba2793703211a3da7e267b`.
+
+### Tests
+
+- `node --test tests/*.test.mjs`: **47/47 pass**, 0 fail (includes `tests/gate.test.mjs` 23 tests: valid proxy JSON PASS accepted, missing/tampered/wrong-hash refused; `tests/fixchecks.test.mjs` 6 tests; assets, shotkit, detail, others).
+
+### Drive / evidence notes
+
+- No new Drive uploads this turn. `qa/M0x/drive_bundle.json` is the existing historical QA bundle (real ids/links/kinds) reused by the gate; it was not re-uploaded. Proxy mp4s stay on the build machine and are recorded in the proxy JSON with the Drive folder id.
+- Audio listening: UNVERIFIED (automated stream/decode checks only; needs a human listen). Visual review is by agent on frames/previews, not human playback.
+
+### Open items
+
+- M05–M07 batch not started (as instructed).
+- Latent bug noticed out of scope: `src/scenes/m05_scenes.js` S48 calls `drawText` with the wrong positional signature; it will throw when M05 is rendered and must be fixed before M05 work.
+- `qa/M05/STATUS.txt` note updated for the S47 handoff fix; M05 still NOT rendered / NOT PASS.
+
+
 
 ## RULES v4 phase (2026-12-25) — SUBMITTED FOR APPROVAL
 
