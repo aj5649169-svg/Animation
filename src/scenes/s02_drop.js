@@ -9,29 +9,30 @@ const { AntRig } = require('../rig/ant');
 const { STRIDE } = require('../rig/ant');
 
 const W = 1920, H = 1080;
+const PAD = 420; // extended art margin so the dive camera never passes the background edge
 
 function buildLayerA(env) {
   const rng = makeRng('m01-s02-leaf-puddle-v2');
   const tracker = env.tracker;
-  const layer = env.createCanvas(3840, 2160);
+  const layer = env.createCanvas((W + 2 * PAD) * 2, (H + 2 * PAD) * 2);
   const g = layer.getContext('2d');
-  g.save(); g.scale(2, 2);
+  g.save(); g.scale(2, 2); g.translate(PAD, PAD);
   const grain = g.createPattern(makeGrainTile(env.createCanvas, 512, 47), 'repeat');
 
   // warm late-afternoon backdrop (soft horizontal bands behind the lawn)
-  const sky = g.createLinearGradient(0, 0, 0, H);
+  const sky = g.createLinearGradient(0, -PAD, 0, H + PAD);
   sky.addColorStop(0, '#0E2A2E'); sky.addColorStop(0.22, '#27423A'); sky.addColorStop(0.45, '#6B7C52');
   sky.addColorStop(0.62, '#C59155'); sky.addColorStop(0.8, '#8C5E3D'); sky.addColorStop(1, '#3D2E24');
-  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  g.fillStyle = sky; g.fillRect(-PAD, -PAD, W + 2 * PAD, H + 2 * PAD);
   const sun = g.createRadialGradient(1420, 320, 20, 1420, 320, 740);
   sun.addColorStop(0, 'rgba(255,232,180,0.92)'); sun.addColorStop(0.25, 'rgba(255,190,95,0.45)'); sun.addColorStop(1, 'rgba(255,190,95,0)');
-  g.fillStyle = sun; g.fillRect(0, 0, W, 800);
+  g.fillStyle = sun; g.fillRect(-PAD, -PAD, W + 2 * PAD, 800 + PAD);
 
   // blurred fence slats in the far background (bg: fence_slats)
-  for (let i = 0; i < 14; i++) {
+  for (let i = -4; i < 20; i++) {
     const fx = i * 142 - 40 + rng.range(-8, 8);
     g.fillStyle = mix('#6A4A32', PAL.parchmentShade, 0.22 + 0.12 * Math.sin(i));
-    g.fillRect(fx, 150 + (i % 3) * 6, 112, 360);
+    g.fillRect(fx, 150 + ((i + 300) % 3) * 6, 112, 360);
     g.fillStyle = 'rgba(7,26,31,0.30)'; g.fillRect(fx + 92, 150 + (i % 3) * 6, 20, 360);
     tracker.add('bg', 'fence_slats');
   }
@@ -52,8 +53,8 @@ function buildLayerA(env) {
   }
   // rear grass blades (bg: grass_blades)
   const cols = ['#7F9560', '#8EA168', '#5E7A53', '#A0A56C', '#4E6A50'];
-  for (let i = 0; i < 46; i++) {
-    const x = 30 + (i / 45) * 1860 + rng.range(-18, 18);
+  for (let i = 0; i < 62; i++) {
+    const x = -PAD + 30 + (i / 61) * (1860 + 2 * PAD) + rng.range(-18, 18);
     const y = 560 + rng.range(-10, 40);
     const len = rng.range(130, 330) * (i % 6 === 0 ? 1.3 : 1);
     const col = cols[i % cols.length];
@@ -90,7 +91,7 @@ function buildLayerA(env) {
   // ground / mud bank
   const mud = g.createLinearGradient(0, 600, 0, H);
   mud.addColorStop(0, '#6A5A3E'); mud.addColorStop(0.4, '#55432F'); mud.addColorStop(1, '#261C16');
-  g.fillStyle = mud; g.fillRect(0, 590, W, H - 590);
+  g.fillStyle = mud; g.fillRect(-PAD, 590, W + 2 * PAD, H - 590 + PAD);
 
   // puddle: big ellipse dominating lower half
   const pcx = 930, pcy = 880, prx = 960, pry = 250;
@@ -210,12 +211,12 @@ function buildLayerA(env) {
   g.strokeStyle = rgba(PAL.goldPale, 0.5); g.lineWidth = 6;
   g.beginPath(); g.moveTo(-30, 286); g.quadraticCurveTo(240, 346, 520, 286); g.stroke();
 
-  applyGrain(g, grain, W, H, 0.5, 'soft-light');
+  applyGrain(g, grain, W + 2 * PAD, H + 2 * PAD, 0.5, 'soft-light');
   const vg = g.createRadialGradient(W * 0.48, H * 0.55, H * 0.3, W * 0.48, H * 0.55, H * 1.05);
   vg.addColorStop(0, 'rgba(7,26,31,0)'); vg.addColorStop(1, 'rgba(7,26,31,0.44)');
-  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  g.fillStyle = vg; g.fillRect(-PAD, -PAD, W + 2 * PAD, H + 2 * PAD);
   g.restore();
-  return { layer, leafBase, leafMid, leafTip, puddle: { x: pcx, y: pcy, rx: prx, ry: pry } };
+  return { layer, pad: PAD, leafBase, leafMid, leafTip, puddle: { x: pcx, y: pcy, rx: prx, ry: pry } };
 }
 
 function build(env) {
@@ -300,7 +301,7 @@ function build(env) {
       ctx.translate(960, 540);
       ctx.scale(zoom, zoom);
       ctx.translate(-px, -py);
-      ctx.drawImage(layerA.layer, 0, 0, W, H);
+      ctx.drawImage(layerA.layer, -layerA.pad, -layerA.pad, W + 2 * layerA.pad, H + 2 * layerA.pad);
 
       // shimmering leaf tip sway (responsive environment)
       const sway = Math.sin(TAU * 0.32 * t) * 0.012;

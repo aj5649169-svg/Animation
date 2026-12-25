@@ -5,6 +5,7 @@
 const { PAL, rgba } = require('../art/palette');
 const { clamp, lerp, smoothstep, easeInOut, easeOutCubic, easeInCubic, TAU, makeRng } = require('../engine/util');
 const { drawText, roundRect, registerFonts } = require('../engine/draw');
+const { drawPlate, drawChip } = require('../engine/type');
 const { DetailTracker } = require('../engine/detail');
 const { buildPavement } = require('../art/pavement');
 const { AntRig, drawFallenWorkerSmall } = require('../rig/ant');
@@ -19,25 +20,10 @@ const GROUND = {
 };
 
 function plate(ctx, x, y, w, h, title, sub, accent, alpha) {
-  if (alpha <= 0.004) return;
-  ctx.save(); ctx.globalAlpha = clamp(alpha, 0, 1);
-  ctx.fillStyle = 'rgba(10,32,38,0.86)'; ctx.strokeStyle = rgba(accent, 0.75); ctx.lineWidth = 2;
-  roundRect(ctx, x, y, w, h, 10); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = accent; roundRect(ctx, x, y + 10, 5, h - 20, 2); ctx.fill();
-  drawText(ctx, title, x + 22, y + (sub ? h * 0.40 : h * 0.58), { font: '600 28px "Inter"', fill: PAL.parchment, baseline: 'middle' });
-  if (sub) drawText(ctx, sub, x + 22, y + h * 0.74, { font: 'italic 500 21px "EB Garamond Italic"', fill: rgba(PAL.parchment, 0.82), baseline: 'middle' });
-  ctx.restore();
+  return drawPlate(ctx, x, y, w, h, title, sub, accent, alpha, 'left');
 }
 function chip(ctx, cx, cy, text, accent, alpha, size) {
-  if (alpha <= 0.004) return;
-  size = size || 23;
-  ctx.save(); ctx.globalAlpha = clamp(alpha, 0, 1);
-  ctx.font = `600 ${size}px "Inter"`;
-  const w = ctx.measureText(text).width + 36, h = size + 24;
-  ctx.fillStyle = 'rgba(10,32,38,0.88)'; ctx.strokeStyle = rgba(accent, 0.82); ctx.lineWidth = 1.8;
-  roundRect(ctx, cx - w / 2, cy - h / 2, w, h, 7); ctx.fill(); ctx.stroke();
-  drawText(ctx, text, cx, cy + 1, { font: `600 ${size}px "Inter"`, fill: PAL.parchment, align: 'center', baseline: 'middle' });
-  ctx.restore();
+  return drawChip(ctx, cx, cy, text, accent, alpha, size);
 }
 function drawFallen(ctx, x, y, s, rot, alpha, marks) {
   ctx.save(); ctx.globalAlpha = clamp(alpha, 0, 1);
@@ -323,15 +309,16 @@ function buildBorderHold(env, id, opt) {
   registerFonts();
   const tracker = new DetailTracker(id + '-collide');
   const pav = buildPavement({ createCanvas, tracker }, Object.assign({ wet: false }, GROUND.s21));
-  const rows = [{ y: 812, s: 1.46 }, { y: 852, s: 1.64 }, { y: 892, s: 1.84 }];
+  // Staggered depth rows with safe pitch so braced workers never overlap (FIXES item 3).
+  const rows = [{ y: 806, s: 1.3 }, { y: 848, s: 1.44 }, { y: 890, s: 1.6 }];
   const ants = [];
   let rigId = 2800;
   for (let r = 0; r < rows.length; r++) for (let k = 0; k < 2; k++) for (let side = 0; side < 2; side++) {
     const dir = side === 0 ? 1 : -1, R = rows[r];
-    const sx = side === 0 ? 960 - 44 * R.s - k * 102 : 960 + 44 * R.s + k * 102;
-    const travel0 = 230 + ((k * 61 + r * 83) % 90);
+    const sx = side === 0 ? 960 - 56 * R.s - k * 134 : 960 + 56 * R.s + k * 134;
+    const travel0 = 230 + ((r * 83) % 90); // same for both ranks in a row: lanes never converge
     const tA = opt.t0 + 0.02 + k * 0.34 + r * 0.16 + side * 0.08;
-    ants.push({ rig: new AntRig(rigId++), side, dir, y: R.y + (k % 2) * 3, s: R.s, stopX: sx, startX: sx - dir * travel0, tStart: tA - travel0 / 62, v: 62, tA, ph: k * 1.3 + r * 2.1 + side * 0.7 });
+    ants.push({ rig: new AntRig(rigId++), side, dir, y: R.y + (k % 2) * 3, s: R.s, stopX: sx, startX: sx - dir * travel0, tStart: tA - travel0 / 62, v: 62, tA, row: r, ph: k * 1.3 + r * 2.1 + side * 0.7 });
   }
   ants.sort((a, b) => a.y - b.y);
   tracker.add('fg', 'braced_workers', ants.length);
@@ -357,6 +344,16 @@ function buildBorderHold(env, id, opt) {
   return {
     id, layer: pav.layer, tracker,
     summary: 'Two arrows drive in from both sides and clash at the border in three pulses; 12 workers arrive and brace from both sides; the dashed line stays exactly in place',
+    crowdAt(t) {
+      return ants.map((a) => {
+        const raw = a.startX + a.dir * a.v * (t - a.tStart);
+        const x0 = a.dir > 0 ? Math.min(raw, a.stopX) : Math.max(raw, a.stopX);
+        const arr = smoothstep(a.tA - 0.05, a.tA + 0.26, t);
+        const press = 0.5 - 0.5 * Math.cos(TAU * (t - (opt.t0 + 0.55)) / 0.7);
+        const wave = Math.sin(TAU * 1.5 * t + a.ph);
+        return { x: x0 + a.dir * arr * (5 * wave + 5 * press), y: a.y, s: a.s, row: a.row };
+      });
+    },
     draw(ctx, t) {
       const z = 1 + 0.025 * easeInOut(clamp((t - opt.t0) / (opt.t1 - opt.t0), 0, 1));
       ctx.save();
@@ -397,7 +394,7 @@ function buildBorderHold(env, id, opt) {
       drawMotes(ctx, t, 12, 'm02-s20b-motes', 560, 840);
       ctx.restore();
       plate(ctx, 760, 130, 400, 98, 'but here,', 'both sides push at once', PAL.overlayCyan, smoothstep(opt.t0 + 0.05, opt.t0 + 0.4, t) * fadeEnd);
-      chip(ctx, 960, 300, 'the line does not give', PAL.overlayAmber, smoothstep(opt.t0 + 0.75, opt.t0 + 0.95, t) * fadeEnd, 24);
+      chip(ctx, 960, 368, 'the line does not give', PAL.overlayAmber, smoothstep(opt.t0 + 0.75, opt.t0 + 0.95, t) * fadeEnd, 24);
     },
   };
 }
@@ -409,7 +406,9 @@ function buildS21(env) {
   registerFonts();
   const tracker = new DetailTracker('S21-stalemate');
   const pav = buildPavement({ createCanvas, tracker }, Object.assign({ wet: false }, GROUND.s21));
-  const rows = [{ y: 806, s: 1.44 }, { y: 838, s: 1.6 }, { y: 870, s: 1.74 }, { y: 898, s: 1.88 }];
+  // Four depth planes, every row separated by >= 26 px and every worker pitched by >= 112 px
+  // so reinforcements do not merge into a dark blob (FIXES item 3).
+  const rows = [{ y: 794, s: 1.12 }, { y: 826, s: 1.24 }, { y: 860, s: 1.38 }, { y: 896, s: 1.52 }];
   const ants = [];
   const order = [];
   for (let side = 0; side < 2; side++) for (let r = 0; r < rows.length; r++) for (let k = 0; k < 6; k++) order.push({ side, r, k });
@@ -418,11 +417,11 @@ function buildS21(env) {
   let rigId = 2900;
   order.forEach((o, idx) => {
     const side = o.side, dir = side === 0 ? 1 : -1, R = rows[o.r];
-    const sx = side === 0 ? 960 - 46 * R.s - o.k * 86 : 960 + 46 * R.s + o.k * 86;
-    const travel0 = 236 + ((o.k * 53 + o.r * 71 + side * 31) % 92);
+    const sx = side === 0 ? 960 - 58 * R.s - o.k * 116 : 960 + 58 * R.s + o.k * 116;
+    const travel0 = 336 + ((o.r * 71 + side * 31) % 92); // lanes keep their pitch while walking
     const tA = 105.55 + idx * 0.156;
     const v = 66;
-    ants.push({ rig: new AntRig(rigId++), side, dir, y: R.y + (o.k % 2) * 3, s: R.s, stopX: sx, startX: sx - dir * travel0, tStart: tA - travel0 / v, v, tA, ph: o.k * 1.3 + o.r * 2.1 + side * 0.7 });
+    ants.push({ rig: new AntRig(rigId++), side, dir, y: R.y + (o.k % 2) * 3, s: R.s, stopX: sx, startX: sx - dir * travel0, tStart: tA - travel0 / v, v, tA, row: o.r, ph: o.k * 1.3 + o.r * 2.1 + side * 0.7 });
   });
   ants.sort((a, b) => a.y - b.y || a.stopX - b.stopX);
   tracker.add('fg', 'reinforcement_workers', ants.length);
@@ -432,6 +431,13 @@ function buildS21(env) {
   return {
     id: 'S21', layer: pav.layer, tracker,
     summary: 'Locked border: 48 reinforcements arrive in a steady stream from both sides and brace along the same dashed line; year ticks 1-5 fill a timeline; "permanent stalemate" plate',
+    crowdAt(t) {
+      return ants.map((a) => {
+        const raw = a.startX + a.dir * a.v * (t - a.tStart);
+        const x0 = a.dir > 0 ? Math.min(raw, a.stopX) : Math.max(raw, a.stopX);
+        return { x: x0, y: a.y, s: a.s, row: a.row };
+      });
+    },
     draw(ctx, t) {
       const z = 1 + 0.05 * easeInOut(clamp((t - 105.5) / 8.3, 0, 1));
       ctx.save();
@@ -498,30 +504,44 @@ function buildS22(env) {
   const tracker = new DetailTracker('S22-meatgrinder');
   const pav = buildPavement({ createCanvas, tracker }, Object.assign({ wet: false }, GROUND.s21));
   const rng = makeRng('m02-s22-fallen');
-  // old pile already lying at the line at the cut in
-  const oldPile = [];
-  for (let i = 0; i < 12; i++) {
-    const r = i % 3;
-    oldPile.push({ x: 812 + ((i * 43 + 9) % 296), y: [806, 846, 888][r] + ((i * 5) % 3), s: [1.46, 1.64, 1.84][r], rot: rng.range(-0.6, 0.6), marks: i % 3 === 0 ? 1 : 0 });
-  }
-  // fresh waves: walk in from both sides and fall; each stays at the spot where it fell
+  // Row-staggered slot layout (FIXES item 3): 4 depth rows with safe within-row pitch, every
+  // worker gets one slot, so 12 old + 20 new + 6 holders can never overlap into one dark mass.
+  const S22_ROWS = [
+    { y: 782, s: 1.2, x0: 210, step: 140, n: 12 },
+    { y: 824, s: 1.36, x0: 150, step: 166, n: 11 },
+    { y: 866, s: 1.52, x0: 230, step: 170, n: 10 },
+    { y: 936, s: 1.62, x0: 160, step: 178, n: 10 },
+  ];
+  const allSlots = [];
+  S22_ROWS.forEach((R, ri) => { for (let c = 0; c < R.n; c++) allSlots.push({ x: R.x0 + c * R.step, y: R.y, s: R.s, row: ri, c }); });
+  const byCenter = allSlots.slice().sort((a, b) => Math.abs(a.x - 960) - Math.abs(b.x - 960) || a.row - b.row || a.c - b.c);
+  const used = new Set();
+  const takeSlot = (pred) => { const sl = byCenter.find((q) => !used.has(q) && pred(q)); if (sl) used.add(sl); return sl; };
+  // 6 holders: the slots closest to the border line
+  const holdSlots = [];
+  for (let i = 0; i < 6; i++) { const sl = takeSlot(() => true); if (sl) holdSlots.push(sl); }
+  // 12 old fallen: the next slots nearest the line (inner field, never crossed by arrivals)
+  const oldSlots = [];
+  for (let i = 0; i < 12; i++) { const sl = takeSlot(() => true); if (sl) oldSlots.push(sl); }
+  // 20 new arrivals: the outermost remaining slots, 10 per side; they walk inward only to their slot
+  const actorSlots = [];
+  const leftRemaining = allSlots.filter((q) => !used.has(q) && q.x < 940).sort((a, b) => a.x - b.x);
+  const rightRemaining = allSlots.filter((q) => !used.has(q) && q.x > 980).sort((a, b) => b.x - a.x);
+  for (const q of leftRemaining.slice(0, 10)) { used.add(q); actorSlots.push({ slot: q, side: 0 }); }
+  for (const q of rightRemaining.slice(0, 10)) { used.add(q); actorSlots.push({ slot: q, side: 1 }); }
+  const oldPile = oldSlots.map((q, i) => ({ x: q.x, y: q.y, s: q.s, row: q.row, rot: rng.range(-0.55, 0.55), marks: i % 3 === 0 ? 1 : 0 }));
   const actors = [];
   let rigId = 3100;
-  for (let i = 0; i < 20; i++) {
-    const side = i % 2, j = Math.floor(i / 2);
-    const r = j % 3;
-    const y = [806, 846, 888][r] + (j % 2) * 2, s = [1.48, 1.64, 1.84][r];
-    const fallX = side === 0 ? 906 - (j % 3) * 52 - r * 14 - (j > 5 ? 60 : 0) : 1014 + (j % 3) * 52 + r * 14 + (j > 5 ? 60 : 0);
-    const fallT = 114.15 + i * 0.285 + ((i * 7) % 3) * 0.12;
-    const v = 70, travel = 180;
-    actors.push({ rig: new AntRig(rigId++), side, dir: side === 0 ? 1 : -1, y, s, fallX, fallT, v, travel, startX: fallX - (side === 0 ? 1 : -1) * travel, rot: rng.range(-0.55, 0.55) * (side === 0 ? 1 : -1), marks: i % 4 === 0 ? 1 : 0, ph: i * 0.9 });
-  }
-  // a few survivors bracing in place at the line
-  const hold = [];
-  for (let side = 0; side < 2; side++) for (let j = 0; j < 3; j++) {
-    const r = (j + side) % 3, y = [812, 852, 892][r] + j, s = [1.48, 1.64, 1.84][r];
-    hold.push({ rig: new AntRig(rigId++), side, dir: side === 0 ? 1 : -1, y, s, x: side === 0 ? 896 - j * 26 - r * 16 : 1024 + j * 26 + r * 16, ph: j * 1.4 + side });
-  }
+  actorSlots.forEach((a, idx) => {
+    const q = a.slot;
+    const fallT = 114.15 + idx * 0.285 + ((idx * 7) % 3) * 0.12;
+    const v = 70, travel = 40; // short approach inside the slot: lanes never cross a neighbour
+    actors.push({ rig: new AntRig(rigId++), side: a.side, dir: a.side === 0 ? 1 : -1, y: q.y, s: q.s, row: q.row, fallX: q.x, fallT, v, travel, startX: q.x - (a.side === 0 ? 1 : -1) * travel, rot: rng.range(-0.55, 0.55) * (a.side === 0 ? 1 : -1), marks: idx % 4 === 0 ? 1 : 0, ph: idx * 0.9 });
+  });
+  const hold = holdSlots.map((q, idx) => {
+    const side = q.x < 960 ? 0 : 1;
+    return { rig: new AntRig(rigId++), side, dir: side === 0 ? 1 : -1, y: q.y, s: q.s, row: q.row, x: q.x, ph: idx * 1.4 + side };
+  });
   tracker.add('fg', 'fallen_workers', oldPile.length + actors.length);
   tracker.add('fg', 'advancing_workers', actors.length);
   tracker.add('fg', 'holding_workers', hold.length);
@@ -529,10 +549,29 @@ function buildS22(env) {
   return {
     id: 'S22', layer: pav.layer, tracker,
     summary: 'Meat grinder: 12 old fallen plus 20 new workers walk in from both sides and fall at the line; 6 hold the ranks; light goes from dusk (yesterday) to morning (today); the line never moves',
+    crowdAt(t) {
+      const pts = [];
+      for (const f of oldPile) pts.push({ x: f.x, y: f.y, s: f.s, row: f.row });
+      for (const a of actors) {
+        let x;
+        if (t < a.fallT) {
+          const tS = a.fallT - a.travel / a.v;
+          const u = clamp((t - tS) / (a.travel / a.v), 0, 1);
+          x = a.startX + a.dir * a.travel * u;
+        } else x = a.fallX;
+        pts.push({ x, y: a.y, s: a.s, row: a.row });
+      }
+      for (const a of hold) {
+        const wave = Math.sin(TAU * 1.5 * t + a.ph);
+        pts.push({ x: a.x + a.dir * 4.5 * wave, y: a.y, s: a.s, row: a.row });
+      }
+      return pts;
+    },
     draw(ctx, t) {
-      const z = 1 + 0.04 * easeInOut(clamp((t - 113.8) / 6.2, 0, 1));
+      // closer framing on the front line so the ants read large and little empty sky shows (item 11)
+      const z = 1.24 + 0.08 * easeInOut(clamp((t - 113.8) / 6.2, 0, 1));
       ctx.save();
-      ctx.translate(960, 540); ctx.scale(z, z); ctx.translate(-960, -540);
+      ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(pav.layer, 0, 0, W, H);
       borderLine(ctx, 960, 430, 892, t, PAL.overlayCyan, 1, 5);
       // old pile
@@ -584,8 +623,8 @@ function buildS22(env) {
       ctx.fillStyle = sun; ctx.fillRect(0, 0, W, 900);
 
       plate(ctx, 600, 124, 720, 98, 'the line has not moved', 'the same border, one day later', PAL.goldPale, smoothstep(115.2, 115.75, t));
-      chip(ctx, 330, 300, 'yesterday', '#9FB4C8', smoothstep(113.95, 114.3, t) * (1 - smoothstep(116.0, 116.4, t)), 26);
-      chip(ctx, 1590, 300, 'today', PAL.overlayAmber, smoothstep(117.2, 117.6, t), 26);
+      chip(ctx, 330, 380, 'yesterday', '#9FB4C8', smoothstep(113.95, 114.3, t) * (1 - smoothstep(116.0, 116.4, t)), 26);
+      chip(ctx, 1590, 380, 'today', PAL.overlayAmber, smoothstep(117.2, 117.6, t), 26);
     },
   };
 }

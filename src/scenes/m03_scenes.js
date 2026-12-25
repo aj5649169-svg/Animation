@@ -4,6 +4,9 @@
 const { PAL, rgba } = require('../art/palette');
 const { clamp, lerp, smoothstep, easeInOut, easeOutCubic, easeInCubic, TAU, makeRng } = require('../engine/util');
 const { drawText, roundRect, registerFonts } = require('../engine/draw');
+const { drawPlate, drawChip } = require('../engine/type');
+const { driftingClouds } = require('../engine/atmosphere');
+const { TopDownAnt } = require('../rig/topdown');
 const { DetailTracker } = require('../engine/detail');
 const { AntRig, drawFallenWorkerSmall } = require('../rig/ant');
 const { createCanvas } = require('@napi-rs/canvas');
@@ -12,25 +15,10 @@ const art = require('../art/m03art');
 const W = 1920, H = 1080;
 
 function plate(ctx, x, y, w, h, title, sub, accent, alpha) {
-  if (alpha <= 0.004) return;
-  ctx.save(); ctx.globalAlpha = clamp(alpha, 0, 1);
-  ctx.fillStyle = 'rgba(10,32,38,0.86)'; ctx.strokeStyle = rgba(accent, 0.75); ctx.lineWidth = 2;
-  roundRect(ctx, x, y, w, h, 10); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = accent; roundRect(ctx, x, y + 10, 5, h - 20, 2); ctx.fill();
-  drawText(ctx, title, x + 22, y + (sub ? h * 0.40 : h * 0.58), { font: '600 28px "Inter"', fill: PAL.parchment, baseline: 'middle' });
-  if (sub) drawText(ctx, sub, x + 22, y + h * 0.74, { font: 'italic 500 21px "EB Garamond Italic"', fill: rgba(PAL.parchment, 0.82), baseline: 'middle' });
-  ctx.restore();
+  return drawPlate(ctx, x, y, w, h, title, sub, accent, alpha, 'left');
 }
 function chip(ctx, cx, cy, text, accent, alpha, size) {
-  if (alpha <= 0.004) return;
-  size = size || 23;
-  ctx.save(); ctx.globalAlpha = clamp(alpha, 0, 1);
-  ctx.font = `600 ${size}px "Inter"`;
-  const w = ctx.measureText(text).width + 36, h = size + 24;
-  ctx.fillStyle = 'rgba(10,32,38,0.88)'; ctx.strokeStyle = rgba(accent, 0.82); ctx.lineWidth = 1.8;
-  roundRect(ctx, cx - w / 2, cy - h / 2, w, h, 7); ctx.fill(); ctx.stroke();
-  drawText(ctx, text, cx, cy + 1, { font: `600 ${size}px "Inter"`, fill: PAL.parchment, align: 'center', baseline: 'middle' });
-  ctx.restore();
+  return drawChip(ctx, cx, cy, text, accent, alpha, size);
 }
 function drawFallen(ctx, x, y, s, rot, alpha, marks) {
   ctx.save(); ctx.globalAlpha = clamp(alpha, 0, 1);
@@ -136,8 +124,9 @@ function buildS23(env) {
     id: 'S23', layer: world.layer, tracker,
     summary: 'Calm garden soil: one ordinary worker walks alone in warm light; drifting pollen; "ordinary ants" plate',
     draw(ctx, t) {
-      const z = 1 + 0.04 * clamp((t - 120) / 3, 0, 1);
-      ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
+      // closer framing so the workers read large and the planted background fills the top (item 11)
+      const z = 1.14 + 0.05 * clamp((t - 120) / 3, 0, 1);
+      ctx.save(); ctx.translate(960, 600); ctx.scale(z, z); ctx.translate(-960, -600);
       ctx.drawImage(world.layer, 0, 0, W, H);
       const x = 360 + 84 * (t - 120);
       rig.draw(ctx, { x, groundY: 806, scale: 1.92, dir: 1, t, dist: (x - 360) / 1.92 + 6, quality: 0, bodyHeight: 33 * 1.92, shadow: true, walk: true,
@@ -201,8 +190,8 @@ function buildS24(env) {
     id: 'S24', layer: world.layer, tracker,
     summary: 'Garden: two ordinary workers walk in from opposite sides, tussle over a dead caterpillar at centre, then one drags it away and the other follows',
     draw(ctx, t) {
-      const z = 1 + 0.035 * clamp((t - 123) / 5, 0, 1);
-      ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
+      const z = 1.13 + 0.05 * clamp((t - 123) / 5, 0, 1);
+      ctx.save(); ctx.translate(960, 600); ctx.scale(z, z); ctx.translate(-960, -600);
       ctx.drawImage(world.layer, 0, 0, W, H);
       const catP = cater(ctx, t);
       // left worker: walks right to the caterpillar, tussles, then drags it left (turns at 126.55)
@@ -235,7 +224,7 @@ function buildS24(env) {
       motes(ctx, t, 10, 'm03-s24-motes', 600, 880);
       ctx.restore();
       plate(ctx, 140, 140, 600, 94, 'a normal ant colony', 'meets another normal colony', PAL.overlayCyan, smoothstep(123.3, 123.8, t) * (1 - smoothstep(127.75, 127.98, t)));
-      chip(ctx, 1000, 190, 'a dead caterpillar', PAL.overlayAmber, smoothstep(125.4, 125.8, t) * (1 - smoothstep(127.75, 127.98, t)), 24);
+      chip(ctx, 1000, 368, 'a dead caterpillar', PAL.overlayAmber, smoothstep(125.4, 125.8, t) * (1 - smoothstep(127.75, 127.98, t)), 24);
     },
   };
 }
@@ -273,8 +262,8 @@ function buildS25(env) {
     id: 'S25', layer: world.layer, tracker,
     summary: 'Garden: two nest mounds at far left and right; a small scuffle between neighbours in the middle; a measuring tape draws across and is struck through: not a 30-mile border',
     draw(ctx, t) {
-      const z = 1 + 0.03 * clamp((t - 128) / 6, 0, 1);
-      ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
+      const z = 1.12 + 0.04 * clamp((t - 128) / 6, 0, 1);
+      ctx.save(); ctx.translate(960, 580); ctx.scale(z, z); ctx.translate(-960, -580);
       ctx.drawImage(world.layer, 0, 0, W, H);
       mound(ctx, 290, 806, 1); mound(ctx, 1630, 806, 1);
       for (const a of moundAnts) {
@@ -298,43 +287,44 @@ function buildS25(env) {
         ctx.beginPath(); ctx.ellipse(960, 824, 200, 74, 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
         ctx.restore();
       }
-      // measuring tape drawing across the top, then struck through
+      // clear measuring tape between two nest stakes, struck through with a bold X (FIXES item 12)
       const tapeP = clamp((t - 129.9) / 1.1, 0, 1);
+      const tapeFade = 1 - smoothstep(132.9, 133.75, t);
       if (tapeP > 0) {
-        ctx.save(); ctx.globalAlpha = 1 - smoothstep(132.9, 133.75, t);
-        const tapeDrop = 520 * Math.pow(clamp((t - 131.6) / 1.3, 0, 1), 2);
-        const x0 = 290, x1 = 1630, ty = 470 + tapeDrop, xe = lerp(x0, x1, tapeP);
-        ctx.strokeStyle = rgba(PAL.ink, 0.55); ctx.lineWidth = 14; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(x0, ty + 5); ctx.lineTo(xe, ty + 5); ctx.stroke();
-        ctx.strokeStyle = '#F2DCA8'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(x0, ty); ctx.lineTo(xe, ty); ctx.stroke();
+        ctx.save(); ctx.globalAlpha = tapeFade;
+        const x0 = 370, x1 = 1550, ty = 612, xe = lerp(x0, x1, tapeP);
+        for (const sx of [x0, x1]) {
+          ctx.strokeStyle = '#3A2A18'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(sx, ty - 64); ctx.lineTo(sx, ty + 46); ctx.stroke();
+          ctx.fillStyle = PAL.overlayAmber; ctx.strokeStyle = '#2A1B10'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(sx, ty - 66, 15, 0, TAU); ctx.fill(); ctx.stroke();
+        }
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(20,12,8,0.82)'; ctx.lineWidth = 40; ctx.beginPath(); ctx.moveTo(x0, ty); ctx.lineTo(xe, ty); ctx.stroke();
+        ctx.strokeStyle = '#F2DCA8'; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(x0, ty); ctx.lineTo(xe, ty); ctx.stroke();
         for (let i = 0; i < 20; i++) {
           const tx = x0 + (i / 19) * (x1 - x0);
           if (tx > xe) break;
-          ctx.strokeStyle = rgba(PAL.ink, 0.8); ctx.lineWidth = 2.4;
-          ctx.beginPath(); ctx.moveTo(tx, ty - (i % 5 === 0 ? 14 : 8)); ctx.lineTo(tx, ty + (i % 5 === 0 ? 14 : 8)); ctx.stroke();
+          ctx.strokeStyle = rgba(PAL.ink, 0.85); ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(tx, ty - (i % 5 === 0 ? 20 : 12)); ctx.lineTo(tx, ty + (i % 5 === 0 ? 20 : 12)); ctx.stroke();
         }
         const strike = easeOutCubic(clamp((t - 131.05) / 0.45, 0, 1));
         if (strike > 0) {
-          ctx.strokeStyle = rgba(PAL.overlayAmber, 0.95); ctx.lineWidth = 12; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(lerp(x0 - 20, 560, 0), ty); const sxEnd = lerp(520, 1420, strike);
-          ctx.moveTo(500, ty + 46); ctx.lineTo(sxEnd, ty - 46); ctx.stroke();
+          const X0 = x0 + 40, X1 = x1 - 40, Xe = lerp(X0, X1, strike);
+          ctx.lineCap = 'round';
+          for (const [lw, col] of [[44, 'rgba(20,12,8,0.88)'], [28, PAL.overlayAmber]]) {
+            ctx.strokeStyle = col; ctx.lineWidth = lw;
+            ctx.beginPath(); ctx.moveTo(X0, ty - 86); ctx.lineTo(Xe, ty + 86); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(X0, ty + 86); ctx.lineTo(Xe, ty - 86); ctx.stroke();
+          }
         }
         ctx.restore();
-      }
-      // dust puffs kicked up by the strike (keeps the tail moving to the cut)
-      { const rngDu = makeRng('m03-s25-dust');
-        for (let i = 0; i < 18; i++) {
-          const x0p = rngDu.range(540, 1400), vx = rngDu.range(-150, 150), vy = rngDu.range(-210, -60), rr = rngDu.range(5, 11), life = rngDu.range(2.2, 2.8);
-          const age = t - 131.45; if (age < 0 || age > life) continue;
-          const px = x0p + vx * age, py = 470 + vy * age + 130 * age * age;
-          const al = 0.8 * Math.min(1, age / 0.08) * Math.min(1, (life - age) / 0.5);
-          ctx.fillStyle = rgba('#E8D2A6', al); ctx.beginPath(); ctx.arc(px, py, rr, 0, TAU); ctx.fill();
-        }
       }
       motes(ctx, t, 10, 'm03-s25-motes', 600, 900);
       ctx.restore();
       plate(ctx, 140, 140, 600, 94, 'a local quarrel', 'normal colonies, a few metres apart', PAL.overlayCyan, smoothstep(128.3, 128.8, t));
-      chip(ctx, 960, 336, 'not a 30-mile militarized border', PAL.overlayAmber, smoothstep(131.1, 131.5, t), 27);
+      chip(ctx, 960, 380, 'not a 30-mile militarized border', PAL.overlayAmber, smoothstep(131.1, 131.5, t), 27);
+      chip(ctx, 960, 760, 'just a few metres between nests', PAL.overlayCyan, smoothstep(131.6, 132.0, t) * (1 - smoothstep(132.9, 133.3, t)), 24);
     },
   };
 }
@@ -682,7 +672,7 @@ function buildS30(env) {
       motes(ctx, t, 6, 'm03-s30-motes', 300, 620);
       ctx.restore();
       plate(ctx, 140, 140, 620, 94, 'not great for real estate', 'the nest is under water', PAL.overlayAmber, smoothstep(152.35, 152.85, t));
-      chip(ctx, 330, 320, 'a flood means the colony drowns', PAL.overlayCyan, smoothstep(153.4, 153.8, t) * (1 - smoothstep(155.7, 155.95, t)), 23);
+      chip(ctx, 330, 380, 'a flood means the colony drowns', PAL.overlayCyan, smoothstep(153.4, 153.8, t) * (1 - smoothstep(155.7, 155.95, t)), 23);
     },
   };
 }
@@ -803,7 +793,7 @@ function buildS32(env) {
       motes(ctx, t, 10, 'm03-s32-motes', 600, 880);
       ctx.restore();
       plate(ctx, 140, 140, 700, 94, 'normal ants: highly territorial', 'any ant from a neighbouring nest is killed', PAL.overlayAmber, smoothstep(159.35, 159.85, t));
-      chip(ctx, 960, 336, 'instantly', PAL.overlayAmber, smoothstep(162.7, 163.0, t), 26);
+      chip(ctx, 960, 380, 'instantly', PAL.overlayAmber, smoothstep(162.7, 163.0, t), 26);
     },
   };
 }
@@ -819,7 +809,8 @@ function buildS33(env) {
   // small floating raft that forms beside them (14 tiny bodies)
   const rng = makeRng('m03-s33-raft');
   const raftBodies = [];
-  for (let i = 0; i < 14; i++) { const a = i * 2.399; const r = 10 + i * 3.2; raftBodies.push({ dx: Math.cos(a) * r * 1.5, dy: Math.sin(a) * r * 0.6, rot: rng.range(-0.6, 0.6), ph: rng.range(0, 1) }); }
+  for (let i = 0; i < 14; i++) { const a = i * 2.399; const r = 10 + i * 3.2; raftBodies.push({ dx: Math.cos(a) * r * 1.7, dy: Math.sin(a) * r * 0.7, rot: rng.range(-0.6, 0.6), ph: rng.range(0, 1) }); }
+  const raftAnts = raftBodies.map((_, i) => new TopDownAnt(3300 + i));
   tracker.add('fg', 'gathering_workers', 2); tracker.add('fg', 'raft_workers', 14); tracker.add('fg', 'rain_streaks', 38); tracker.add('fg', 'splash_rings', 14); tracker.add('fg', 'bubbles', 12); tracker.add('fg', 'silt_dots', 16); tracker.add('fg', 'surface_glints', 14); tracker.add('fg', 'floating_debris', 8);
   const rngB = makeRng('m03-s33-bub');
   const bub = Array.from({ length: 12 }, (_, i) => ({ x: 260 + i * 70, y0: 760 + (i % 4) * 50, ph: rngB.range(0, 1), sp: rngB.range(0.4, 0.7), r: rngB.range(4, 8) }));
@@ -832,13 +823,8 @@ function buildS33(env) {
       const z = 1 + 0.055 * clamp((t - 165) / 6, 0, 1);
       ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(world.layer, 0, 0, W, H);
-      // drifting cloud shadows from the first frame (opening motion before the workers arrive)
-      for (let i = 0; i < 2; i++) {
-        const sx = ((t - 165) * 195 + i * 1500) % 3000 - 400, sy = 340 + i * 330;
-        const cg = ctx.createRadialGradient(sx, sy, 30, sx, sy, 360);
-        cg.addColorStop(0, 'rgba(8,20,18,0.32)'); cg.addColorStop(0.6, 'rgba(8,20,18,0.17)'); cg.addColorStop(1, 'rgba(8,20,18,0)');
-        ctx.save(); ctx.translate(sx, sy); ctx.scale(1, 0.6); ctx.translate(-sx, -sy); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(sx, sy, 360, 0, TAU); ctx.fill(); ctx.restore();
-      }
+      // drifting clouds (clearly shaped clouds, not dark smudges; FIXES item 6)
+      driftingClouds(ctx, t, 165, 195, 0.42, { y0: 330, dy: 320, scale: 0.92 });
       const rainAmt = smoothstep(166.8, 168.0, t);
       const rise = easeInOut(clamp((t - 169.5) / 1.6, 0, 1));
       const yW = lerp(world.riverY, 420, rise);
@@ -860,12 +846,9 @@ function buildS33(env) {
       const raftA = smoothstep(170.0, 170.6, t);
       if (raftA > 0.01) {
         const rfp = Math.sin(TAU * 0.5 * t) * 5;
-        for (const b of raftBodies) {
-          ctx.save(); ctx.globalAlpha = raftA * smoothstep(170.0, 170.5, t);
-          ctx.translate(700 + b.dx, 414 + b.dy + rfp); ctx.rotate(b.rot + 0.05 * Math.sin(TAU * 1.2 * t + b.ph));
-          ctx.fillStyle = b.ph > 0.5 ? PAL.antMid : PAL.antDark; ctx.beginPath(); ctx.ellipse(0, 0, 11, 5, 0, 0, TAU); ctx.fill();
-          ctx.fillStyle = PAL.antLight; ctx.beginPath(); ctx.ellipse(8, 1, 4, 3, 0, 0, TAU); ctx.fill();
-          ctx.restore();
+        for (let bi = 0; bi < raftBodies.length; bi++) {
+          const b = raftBodies[bi];
+          raftAnts[bi].draw(ctx, { x: 700 + b.dx, y: 414 + b.dy + rfp, ang: b.rot + 0.07 * Math.sin(TAU * 1.2 * t + b.ph), scale: 1.2, t, ph: b.ph, alpha: raftA });
         }
       }
       // two workers: walk in, antenna-tap, stay together
@@ -900,8 +883,8 @@ function buildS33(env) {
       }
       ctx.restore();
       plate(ctx, 140, 140, 660, 94, 'Argentine ants: they cooperate', 'neighbours meet and do not kill', PAL.overlayCyan, smoothstep(165.35, 165.85, t) * (1 - smoothstep(170.75, 170.98, t)));
-      chip(ctx, 330, 320, 'instead of fighting, they join', PAL.overlayCyan, smoothstep(168.1, 168.5, t) * (1 - smoothstep(170.75, 170.98, t)), 24);
-      chip(ctx, 1560, 320, 'the water is rising', PAL.overlayAmber, smoothstep(169.7, 170.1, t) * (1 - smoothstep(170.75, 170.98, t)), 24);
+      chip(ctx, 330, 380, 'instead of fighting, they join', PAL.overlayCyan, smoothstep(168.1, 168.5, t) * (1 - smoothstep(170.75, 170.98, t)), 24);
+      chip(ctx, 1560, 380, 'the water is rising', PAL.overlayAmber, smoothstep(169.7, 170.1, t) * (1 - smoothstep(170.75, 170.98, t)), 24);
     },
   };
 }
@@ -926,7 +909,8 @@ function buildS34(env) {
   const pts = raftLattice();
   tracker.add('fg', 'raft_workers', pts.length);
   tracker.add('fg', 'queens', 3); tracker.add('fg', 'rain_streaks', 46); tracker.add('fg', 'splash_rings', 16); tracker.add('fg', 'ripple_waves', 12); tracker.add('fg', 'drifting_motes', 10);
-  const qRigs = [new AntRig(3501), new AntRig(3502), new AntRig(3503)];
+  const ptRigs = pts.map((_, i) => new TopDownAnt(3600 + i));
+  const qRigs = [new TopDownAnt(3501), new TopDownAnt(3502), new TopDownAnt(3503)];
   const rngS = makeRng('m03-s34-spl');
   const spl = Array.from({ length: 16 }, (_, i) => ({ x: rngS.range(80, W - 80), y: rngS.range(80, H - 80), ph: rngS.range(0, 1), r: rngS.range(6, 15) }));
   return {
@@ -961,34 +945,22 @@ function buildS34(env) {
       ctx.beginPath(); ctx.ellipse(0, 14, 470 * (0.72 + 0.28 * u), 268 * (0.78 + 0.22 * u), 0, 0, TAU); ctx.fill();
       ctx.strokeStyle = rgba('#CFE8E2', 0.35 * seedA); ctx.lineWidth = 5; ctx.setLineDash([26, 16]); ctx.lineDashOffset = -t * 22;
       ctx.beginPath(); ctx.ellipse(0, 10, 490 * (0.72 + 0.28 * u), 282 * (0.78 + 0.22 * u), 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
-      for (const p of pts) {
+      for (let pi = 0; pi < pts.length; pi++) {
+        const p = pts[pi];
         const side = p.hx < 0 ? -1 : 1;
         // before the merge: each half is a compact disc at +-430; after: full ellipse
         const ox = side * 430 * (1 - u);
-        const comp = 1 - 0.62 * (1 - u); // compress the half toward its own centre
+        const comp = 1 - 0.62 * (1 - u);
         const x = p.hx * comp + ox + Math.sin(TAU * 0.9 * t + p.ph) * 2.4;
         const y = p.hy * comp * (1 - 0.2 * (1 - u)) + Math.sin(TAU * 0.7 * t + p.ph * 1.3) * 2.2;
-        const ang = Math.atan2(y, x); // body roughly tangent to the disc
-        ctx.save(); ctx.translate(x, y); ctx.rotate(ang + Math.PI / 2 + Math.sin(TAU * 1.1 * t + p.ph) * 0.12);
+        const ang = Math.atan2(y, x) + Math.PI / 2 + Math.sin(TAU * 1.1 * t + p.ph) * 0.12;
         const lig = 0.5 + 0.5 * Math.sin(TAU * 1.3 * t + p.ph);
-        // legs paddling
-        ctx.strokeStyle = '#2A1710'; ctx.lineWidth = 2; ctx.lineCap = 'round';
-        for (let k = 0; k < 3; k++) {
-          const lx = -8 + k * 8, kick = Math.sin(TAU * 2.2 * t + p.ph + k) * 5;
-          ctx.beginPath(); ctx.moveTo(lx, -3); ctx.lineTo(lx - 4 + kick, -14); ctx.moveTo(lx, 3); ctx.lineTo(lx + 4 - kick, 14); ctx.stroke();
-        }
-        // gaster, mesosoma, head
-        ctx.fillStyle = p.ph > 0.3 ? PAL.antMid : '#5A3020'; ctx.beginPath(); ctx.ellipse(-7, 0, 10, 6.2, 0, 0, TAU); ctx.fill();
-        ctx.fillStyle = PAL.antDark; ctx.beginPath(); ctx.ellipse(1, 0, 5.6, 4.2, 0, 0, TAU); ctx.fill();
-        ctx.fillStyle = '#7A452A'; ctx.beginPath(); ctx.ellipse(8, 0, 4.8, 3.8, 0, 0, TAU); ctx.fill();
-        ctx.strokeStyle = rgba(PAL.antRim, 0.35 + 0.3 * lig); ctx.lineWidth = 1.3; ctx.beginPath(); ctx.ellipse(-7, 0, 10, 6.2, 0, -1.2, -0.2); ctx.stroke();
-        ctx.strokeStyle = '#2A1710'; ctx.lineWidth = 1.3;
-        ctx.beginPath(); ctx.moveTo(11, -2); ctx.lineTo(17, -5 + Math.sin(TAU * 1.8 * t + p.ph) * 2); ctx.moveTo(11, 2); ctx.lineTo(17, 5 - Math.sin(TAU * 1.8 * t + p.ph) * 2); ctx.stroke();
-        ctx.restore();
+        // real top-down ant bodies with six legs, elbowed antennae and a linked grip line to the neighbour
+        ptRigs[pi].draw(ctx, { x, y, ang, scale: 1.42, t, ph: p.ph, alpha: 0.86 + 0.14 * lig });
       }
       // queens: walk into the protected centre once the raft has formed
       const qIn = easeInOut(clamp((t - 174.0) / 1.3, 0, 1));
-      const qTargets = [{ x: -118, y: 14 }, { x: 0, y: -34 }, { x: 118, y: 16 }];
+      const qTargets = [{ x: -158, y: 0 }, { x: 0, y: 10 }, { x: 158, y: 0 }];
       const qStarts = [{ x: -330, y: 110 }, { x: 0, y: 178 }, { x: 330, y: 112 }];
       const qA = smoothstep(174.0, 174.3, t);
       if (qA > 0.01) {
@@ -1003,9 +975,8 @@ function buildS34(env) {
         for (let i = 0; i < 3; i++) {
           const qx = lerp(qStarts[i].x, qTargets[i].x, qIn), qy = lerp(qStarts[i].y, qTargets[i].y, qIn);
           const moving = qIn < 0.98;
-          qRigs[i].draw(ctx, { x: qx, groundY: qy + 16, scale: 2.0, dir: i === 0 ? 1 : i === 2 ? -1 : (qIn < 0.5 ? 1 : -1), t, dist: qIn * 60 + 8 + i * 3, quality: 0, bodyHeight: 33 * 2.15, shadow: true, walk: moving,
-            pose: { crouch: moving ? 2 : 3, lean: moving ? 0.3 : 0.18, brace: moving ? 0 : 0.55, mandible: 0.12 + 0.06 * Math.sin(TAU * 1.4 * t + i), headTilt: 0.04 * Math.sin(TAU * 1.1 * t + i),
-              antNear: { base: moving ? 1.0 : 0.82 + 0.05 * Math.sin(TAU * 2.2 * t + i), fun: 0.06 + 0.14 * Math.sin(TAU * 2.6 * t + i), curl: -0.22 }, antFar: { base: moving ? 0.88 : 0.7, fun: 0.14 + 0.1 * Math.sin(TAU * 2.4 * t + i + 0.7), curl: -0.26 } } });
+          const heading = i === 0 ? 0 : i === 2 ? Math.PI : (qIn < 0.5 ? 0 : Math.PI);
+          qRigs[i].draw(ctx, { x: qx + (moving ? 3 * Math.sin(TAU * 1.4 * t + i) : 0), y: qy + (moving ? 2 * Math.cos(TAU * 1.1 * t + i) : 0), ang: heading, scale: 2.05, t, ph: i * 0.7, queen: true });
         }
       } else {
         ctx.restore();
@@ -1014,9 +985,10 @@ function buildS34(env) {
       motes(ctx, t, 10, 'm03-s34-motes', 200, 900);
       rain(ctx, t, 46, 'm03-s34-rain', 0.95, H);
       ctx.restore();
-      plate(ctx, 140, 140, 700, 94, 'a raft of their own bodies', 'colonies merge when the water rises', PAL.overlayAmber, smoothstep(171.35, 171.85, t));
-      chip(ctx, 330, 320, 'the queens are kept safe inside', PAL.goldPale, smoothstep(174.6, 175.1, t), 24);
-      chip(ctx, 1560, 320, 'genius. and deeply horrifying.', PAL.overlayCyan, smoothstep(178.3, 178.8, t), 24);
+      const ent = easeOutCubic(clamp((t - 171.35) / 0.5, 0, 1));
+      plate(ctx, lerp(-620, 140, ent), 140, 700, 94, 'a raft of their own bodies', 'colonies merge when the water rises', PAL.overlayAmber, smoothstep(171.35, 171.7, t));
+      chip(ctx, 330, 380, 'the queens are kept safe inside', PAL.goldPale, smoothstep(174.6, 175.1, t), 24);
+      chip(ctx, 1560, 380, 'genius. and deeply horrifying.', PAL.overlayCyan, smoothstep(178.3, 178.8, t), 24);
     },
   };
 }

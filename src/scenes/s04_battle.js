@@ -232,16 +232,19 @@ function buildS06() {
   };
   const t0 = 22.42, t1 = 30.0;
   // body heap members (static positions around the landmark pebble)
+  // Staggered body heap: 12 fallen workers spread over three depth rows so the heap reads as
+  // separate bodies, never one dark blob (FIXES item 2).
+  // Row-staggered heap: 3 depth rows, minPitch-safe x spacing inside every row (FIXES item 2).
   const heap = [
-    [-86, 4, 1.5, 0.15, 2], [-58, 16, 1.3, -0.4, 1], [-32, -2, 1.55, 0.5, 3], [-6, 14, 1.35, 0.1, 2],
-    [22, 2, 1.5, -0.25, 1], [52, 16, 1.25, 0.35, 2], [78, 0, 1.4, -0.15, 0], [-70, 26, 1.2, 0.6, 1],
-    [4, 26, 1.25, -0.5, 2], [40, 30, 1.15, 0.2, 1], [-22, 30, 1.2, -0.1, 0], [94, 22, 1.1, 0.3, 1],
+    [-165, 0, 1.28, 0.15, 2, 0], [-55, 0, 1.3, 0.5, 3, 0], [55, 0, 1.26, -0.25, 1, 0], [165, 0, 1.24, -0.15, 0, 0],
+    [-170, 28, 1.2, -0.4, 1, 1], [-60, 28, 1.18, 0.1, 2, 1], [50, 28, 1.16, 0.35, 2, 1], [160, 28, 1.14, 0.6, 1, 1],
+    [-165, 56, 1.06, 0.3, 1, 2], [-55, 56, 1.08, -0.5, 2, 2], [55, 56, 1.04, 0.2, 1, 2], [165, 56, 1.02, -0.1, 0, 2],
   ];
   function drawHeap(ctx, t, cx, cy, growth) {
     const active = Math.min(heap.length, Math.ceil(heap.length * growth));
     for (let i = 0; i < active; i++) {
       const [dx, dy, s, rot, marks] = heap[i];
-      ctx.save(); ctx.translate(cx + dx * 1.08, cy + dy * 0.8 + 10 * (1 - growth + 0.1)); ctx.scale(s * 2.4, s * 2.4);
+      ctx.save(); ctx.translate(cx + dx, cy + dy + 10 * (1 - growth + 0.1)); ctx.scale(s * 2.05, s * 2.05);
       drawFallenWorkerSmall(ctx, { rot, marks }, 1);
       ctx.restore();
     }
@@ -256,19 +259,19 @@ function buildS06() {
     const heapCx = 870, heapCy = 806;
 
     // fighting pairs spread across the line
-    drawPair(ctx, t, rig.f1a, rig.f1b, 1210, 748, 1.42, 0.2, { intensity: 1.0 });
-    drawPair(ctx, t, rig.f2a, rig.f2b, 1430, 770, 1.14, 1.1, { intensity: 0.9 });
-    drawPair(ctx, t, rig.f3a, rig.f3b, 420, 806, 1.2, 0.7, { intensity: 0.9 });
-    drawPair(ctx, t, rig.f4a, rig.f4b, 640, 722, 0.9, 1.9, { intensity: 0.75 });
+    drawPair(ctx, t, rig.f1a, rig.f1b, 1380, 710, 1.12, 0.2, { intensity: 1.0 });
+    drawPair(ctx, t, rig.f2a, rig.f2b, 1620, 782, 1.0, 1.1, { intensity: 0.9 });
+    drawPair(ctx, t, rig.f3a, rig.f3b, 910, 858, 1.06, 0.7, { intensity: 0.9 });
+    drawPair(ctx, t, rig.f4a, rig.f4b, 640, 716, 0.86, 1.9, { intensity: 0.75 });
 
     // supply / corpse-return columns crossing the depth planes
     const cols = [
-      { x0: 240, y: 776, s: 0.86, v: 34, dir: 1, carry: null },
-      { x0: 1460, y: 792, s: 0.92, v: -30, dir: -1, carry: { type: 'husk' } },
-      { x0: 500, y: 714, s: 0.7, v: 26, dir: 1, carry: { type: 'husk' } },
-      { x0: 1250, y: 704, s: 0.68, v: -24, dir: -1, carry: null },
-      { x0: 1680, y: 812, s: 0.86, v: -36, dir: -1, carry: null },
-      { x0: 150, y: 818, s: 0.84, v: 32, dir: 1, carry: null },
+      { x0: 180, y: 792, s: 0.82, v: 34, dir: 1, carry: null },
+      { x0: 1520, y: 800, s: 0.86, v: -30, dir: -1, carry: { type: 'husk' } },
+      { x0: 420, y: 700, s: 0.66, v: 26, dir: 1, carry: { type: 'husk' } },
+      { x0: 1320, y: 690, s: 0.64, v: -24, dir: -1, carry: null },
+      { x0: 1780, y: 836, s: 0.78, v: -36, dir: -1, carry: null },
+      { x0: 60, y: 842, s: 0.78, v: 32, dir: 1, carry: null },
     ];
     cols.forEach((c, i) => {
       const x = c.x0 + c.v * (t - t0);
@@ -284,7 +287,7 @@ function buildS06() {
     const growth = 0.62 + 0.2 * growth1 + 0.18 * growth2;
     drawHeap(ctx, t, heapCx, heapCy - 26, growth);
     // fine dust over the heap
-    drawDust(ctx, t, 6, heapCx, heapCy, 150, 0.12);
+    drawDust(ctx, t, 4, heapCx, heapCy, 210, 0.07);
 
     // carrier 1: arrives from the right carrying a fallen nestmate, deposits at ~25.3, turns back
     {
@@ -321,7 +324,25 @@ function buildS06() {
     ctx.fillRect(0, 0, W, H);
     ctx.restore();
   }
-  return { id: 'S06', draw, summary: () => tracker.summary() };
+  return {
+    id: 'S06', draw, summary: () => tracker.summary(),
+    // QA crowd-overlap sample: heap bodies (row 0..2) + walking columns, in design coordinates
+    crowdAt(t) {
+      const pan = easeInOut(clamp((t - t0) / (t1 - t0)));
+      const ox = lerp(46, -46, pan);
+      const growth = 0.62 + 0.2 * smoothstep(25.15, 25.7, t) + 0.18 * smoothstep(27.65, 28.15, t);
+      const active = Math.min(heap.length, Math.ceil(heap.length * growth));
+      const pts = [];
+      for (let i = 0; i < active; i++) pts.push({ x: ox + 870 + heap[i][0], y: 780 + heap[i][1], s: heap[i][2], row: heap[i][5] });
+      const cSpan = t - t0;
+      for (const c of cols) {
+        const x = c.x0 + c.v * cSpan;
+        if (x < -80 || x > 2000) continue;
+        pts.push({ x: ox + x, y: c.y, s: c.s, row: 10 + Math.round(c.y) });
+      }
+      return pts;
+    },
+  };
 }
 
 // ---------- S07 ----------
@@ -330,9 +351,9 @@ function buildS07() {
   const env = { createCanvas: require('@napi-rs/canvas').createCanvas, tracker };
   const pav = buildPavement(env, { seed: 'm01-s07-dry', wet: false, sunX: 380, crack: CRACK, landmark: [640, 806, 86, 52] });
   const pairs = [
-    [810, 754, 1.26, 0], [1010, 736, 1.1, 1.2], [600, 790, 1.08, 2.2], [1230, 780, 1.14, 0.6],
-    [1420, 750, 0.96, 1.7], [390, 812, 1.0, 0.3], [1640, 800, 0.9, 2.6], [283, 752, 0.82, 1.1],
-    [1160, 718, 0.76, 0.8], [740, 712, 0.72, 1.9], [1510, 724, 0.7, 2.4], [480, 736, 0.66, 0.5],
+    [960, 780, 1.16, 0], [1180, 742, 1.0, 1.2], [760, 736, 0.98, 2.2], [1400, 810, 1.06, 0.6],
+    [1600, 756, 0.88, 1.7], [560, 836, 0.94, 0.3], [1780, 818, 0.82, 2.6], [380, 760, 0.76, 1.1],
+    [1280, 700, 0.7, 0.8], [880, 694, 0.66, 1.9], [1520, 700, 0.64, 2.4], [600, 700, 0.62, 0.5],
   ];
   const rigs = pairs.map((p, i) => [new AntRig(700 + i * 2), new AntRig(701 + i * 2)]);
   const columns = [
@@ -359,7 +380,7 @@ function buildS07() {
       colRigs[i].draw(ctx, { x, groundY: c[1], scale: c[2], dir: c[3], t, dist: d, quality: 2, shadow: true, pose: { crouch: 2, lean: 0.5, mandible: 0.2 } });
     });
     // dust haze across the battlefield
-    drawDust(ctx, t, 10, 960, 800, 620, 0.10);
+    drawDust(ctx, t, 6, 960, 800, 640, 0.06);
     drawMotes(ctx, t, 18);
     // warm backlight breath
     const g = ctx.createRadialGradient(360, 520, 60, 360, 520, 1200);
@@ -368,7 +389,13 @@ function buildS07() {
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.restore();
   }
-  return { id: 'S07', draw, summary: () => tracker.summary() };
+  return {
+    id: 'S07', draw, summary: () => tracker.summary(),
+    // QA crowd-overlap sample: one footprint per fighting pair (a locked pair is 2 ants wide)
+    crowdAt() {
+      return pairs.map((p) => ({ x: p[0], y: p[1], s: p[2] * 1.6, row: Math.round(p[1]) }));
+    },
+  };
 }
 
 module.exports = { buildS04, buildS05, buildS06, buildS07, drawPair, drawDust, drawMotes, CRACK };

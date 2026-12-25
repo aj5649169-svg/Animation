@@ -4,31 +4,17 @@
 const { PAL, rgba, mix } = require('../art/palette');
 const { clamp, lerp, smoothstep, easeInOut, easeOutCubic, pulse, TAU } = require('../engine/util');
 const { drawText, roundRect, softEllipse, registerFonts } = require('../engine/draw');
+const { drawPlate, drawChip } = require('../engine/type');
 const { DetailTracker } = require('../engine/detail');
 const { buildTerritory, buildSurvey, buildWarMap } = require('../art/m02maps');
 
 const W = 1920, H = 1080;
 
 function plate(ctx, x, y, w, h, title, sub, accent, alpha, align) {
-  if (alpha <= 0.004) return;
-  ctx.save(); ctx.globalAlpha = alpha;
-  ctx.fillStyle = 'rgba(10,32,38,0.86)'; ctx.strokeStyle = rgba(accent, 0.75); ctx.lineWidth = 2;
-  roundRect(ctx, x, y, w, h, 10); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = accent; roundRect(ctx, x, y + 10, 5, h - 20, 2); ctx.fill();
-  drawText(ctx, title, x + 22, y + (sub ? h * 0.40 : h * 0.58), { font: '600 28px "Inter"', fill: PAL.parchment, baseline: 'middle', align: align || 'left' });
-  if (sub) drawText(ctx, sub, x + 22, y + h * 0.74, { font: 'italic 500 21px "EB Garamond Italic"', fill: rgba(PAL.parchment, 0.82), baseline: 'middle', align: align || 'left' });
-  ctx.restore();
+  return drawPlate(ctx, x, y, w, h, title, sub, accent, alpha, align || 'left');
 }
 function chip(ctx, cx, cy, text, accent, alpha, size) {
-  if (alpha <= 0.004) return;
-  size = size || 22;
-  ctx.save(); ctx.globalAlpha = alpha;
-  ctx.font = `600 ${size}px "Inter"`;
-  const w = ctx.measureText(text).width + 34, h = size + 22;
-  ctx.fillStyle = 'rgba(10,32,38,0.88)'; ctx.strokeStyle = rgba(accent, 0.8); ctx.lineWidth = 1.8;
-  roundRect(ctx, cx - w / 2, cy - h / 2, w, h, 7); ctx.fill(); ctx.stroke();
-  drawText(ctx, text, cx, cy + 1, { font: `600 ${size}px "Inter"`, fill: PAL.parchment, align: 'center', baseline: 'middle' });
-  ctx.restore();
+  return drawChip(ctx, cx, cy, text, accent, alpha, size);
 }
 
 // =====================================================================================

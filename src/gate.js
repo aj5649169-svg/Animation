@@ -95,10 +95,17 @@ function checkMasterEvidence(cp, prev, exp, cpDirRoot, reasons) {
   }
 }
 
-// Verify the audio-free review proxy in review/ (hash, size, stream layout).
-function checkReviewProxy(cp, repoRoot, reasons, doProbe) {
+// RULES v4 proxy evidence: review/<M>_proxy.json (no video in the public repo).
+// The JSON holds the build-machine path and Drive folder id; the video stays off the repo.
+// Existing M01-M04 checkpoints that record a committed review/<M>_proxy.mp4 stay grandfathered.
+const GRANDFATHERED_LEGACY_PROXY = new Set(['M01', 'M02', 'M03', 'M04']);
+
+function checkLegacyReviewProxy(cp, repoRoot, reasons, doProbe) {
   const p = cp.reviewProxy;
-  if (!p || typeof p !== 'object') { reasons.push(`${cp.minute} checkpoint records no review proxy`); return; }
+  if (!GRANDFATHERED_LEGACY_PROXY.has(cp.minute)) {
+    reasons.push(`${cp.minute} legacy committed proxy video is not allowed; record review/${cp.minute}_proxy.json instead`);
+    return;
+  }
   if (typeof p.path !== 'string' || !/^review\/[A-Za-z0-9._-]+\.mp4$/.test(p.path)) { reasons.push(`${cp.minute} review proxy path must be under review/ (got ${JSON.stringify(p.path)})`); return; }
   if (!/^[0-9a-f]{64}$/.test(String(p.sha256 || ''))) { reasons.push(`${cp.minute} review proxy has no valid sha256`); return; }
   if (!(Number(p.bytes) > 0) || Number(p.bytes) >= PROXY_MAX_BYTES) { reasons.push(`${cp.minute} review proxy bytes ${p.bytes} not under 4 MB (${PROXY_MAX_BYTES})`); }
@@ -112,7 +119,7 @@ function checkReviewProxy(cp, repoRoot, reasons, doProbe) {
   if (h !== p.sha256) reasons.push(`${cp.minute} review proxy sha256 mismatch`);
   const w = Number(p.width), ht = Number(p.height);
   if (!((w === 960 && ht === 540) || (w === 1280 && ht === 720))) reasons.push(`${cp.minute} review proxy size ${w}x${ht} (must be 960x540 or 1280x720)`);
-  if (p.fps !== '60/1') reasons.push(`${cp.minute} review proxy fps ${JSON.stringify(p.fps)} (must be 60/1)`);
+  if (p.fps !== '60/1') reasons.push(`${cp.minute} legacy review proxy fps ${JSON.stringify(p.fps)} (must be 60/1)`);
   const exp = MINUTES[cp.minute];
   if (Number(p.frames) !== exp.end - exp.start) reasons.push(`${cp.minute} review proxy frames ${p.frames} != ${exp.end - exp.start}`);
   if (p.audioStreams !== 0) reasons.push(`${cp.minute} review proxy must have 0 audio streams (recorded ${p.audioStreams})`);
@@ -129,6 +136,84 @@ function checkReviewProxy(cp, repoRoot, reasons, doProbe) {
     const pa = ffprobeJson(['-select_streams', 'a', '-show_entries', 'stream=codec_type', file]);
     if (!pa) reasons.push(`${cp.minute} review proxy audio check failed`);
     else if (Array.isArray(pa.streams) && pa.streams.length > 0) reasons.push(`${cp.minute} review proxy has ${pa.streams.length} audio stream(s) (must be audio-free)`);
+  }
+}
+
+function checkReviewProxy(cp, repoRoot, reasons, doProbe) {
+  const m = cp.minute;
+  const p = cp.reviewProxy;
+  if (!p || typeof p !== 'object') { reasons.push(`${m} checkpoint records no review proxy`); return; }
+  if (typeof p.path === 'string' && /\.mp4$/.test(p.path)) { checkLegacyReviewProxy(cp, repoRoot, reasons, doProbe); return; }
+  const rel = `review/${m}_proxy.json`;
+  if (p.path !== rel) reasons.push(`${m} reviewProxy.path must be ${rel} (got ${JSON.stringify(p.path)})`);
+  if (!/^[0-9a-f]{64}$/.test(String(p.jsonSha256 || ''))) reasons.push(`${m} checkpoint reviewProxy records no proxy JSON sha256 (jsonSha256)`);
+  const jf = path.join(repoRoot, rel);
+  if (!fs.existsSync(jf)) { reasons.push(`${m} proxy JSON missing in repo: ${rel}`); return; }
+  const jSha = sha256File(jf);
+  if (/^[0-9a-f]{64}$/.test(String(p.jsonSha256 || '')) && p.jsonSha256 !== jSha) reasons.push(`${m} proxy JSON tampered or checkpoint stale: sha256(${rel}) does not match reviewProxy.jsonSha256`);
+  let pj;
+  try { pj = JSON.parse(fs.readFileSync(jf, 'utf8')); } catch (e) { reasons.push(`${m} proxy JSON is invalid JSON: ${rel}`); return; }
+  const exp = MINUTES[m];
+  const dur = (exp.end - exp.start) / 60;
+  if (pj.minute !== m) reasons.push(`${m} proxy JSON minute ${JSON.stringify(pj.minute)} != ${m}`);
+  if (pj.repoPath !== null) reasons.push(`${m} proxy JSON must record repoPath null (no video in the public repo)`);
+  if (typeof pj.fileName !== 'string' || !pj.fileName) reasons.push(`${m} proxy JSON records no file name`);
+  if (!/^[0-9a-f]{64}$/.test(String(pj.sha256 || ''))) reasons.push(`${m} proxy JSON has no valid file sha256`);
+  if (!(Number(pj.bytes) > 0)) reasons.push(`${m} proxy JSON bytes must be > 0`);
+  if (Math.abs(Number(pj.durationSeconds) - dur) > 0.05) reasons.push(`${m} proxy JSON durationSeconds ${pj.durationSeconds} != ${dur}`);
+  if (Number(pj.width) !== 1280 || Number(pj.height) !== 720) reasons.push(`${m} proxy JSON size ${pj.width}x${pj.height} must be 1280x720`);
+  if (pj.fps !== '30/1' || pj.avgFps !== '30/1') reasons.push(`${m} proxy JSON frame rate must be 30/1 (fps ${JSON.stringify(pj.fps)}, avg ${JSON.stringify(pj.avgFps)})`);
+  if (Number(pj.frames) !== dur * 30) reasons.push(`${m} proxy JSON frames ${pj.frames} != ${dur * 30}`);
+  const v = pj.video || {};
+  if (v.codec_name !== 'h264') reasons.push(`${m} proxy JSON video codec ${JSON.stringify(v.codec_name)} (expected h264)`);
+  if (Number(v.width) !== 1280 || Number(v.height) !== 720) reasons.push(`${m} proxy JSON ffprobe video size ${v.width}x${v.height} != 1280x720`);
+  if (v.r_frame_rate !== '30/1' || v.avg_frame_rate !== '30/1') reasons.push(`${m} proxy JSON ffprobe video frame rate ${JSON.stringify(v.r_frame_rate)}/${JSON.stringify(v.avg_frame_rate)} must be 30/1`);
+  if (String(v.nb_read_frames) !== String(dur * 30)) reasons.push(`${m} proxy JSON ffprobe frames ${v.nb_read_frames} != ${dur * 30}`);
+  if (Math.abs(parseFloat(v.duration) - dur) > 0.05) reasons.push(`${m} proxy JSON ffprobe video duration ${v.duration} != ${dur}`);
+  if (!Array.isArray(pj.audio)) reasons.push(`${m} proxy JSON records no audio stream info from ffprobe`);
+  else if (pj.audio.length !== 0) reasons.push(`${m} proxy JSON must have 0 audio streams (got ${pj.audio.length})`);
+  if (Number(pj.audioStreams) !== 0) reasons.push(`${m} proxy JSON audioStreams ${pj.audioStreams} must be 0`);
+  const d = pj.decode || {};
+  if (d.exitCode !== 0 || d.pass !== true) reasons.push(`${m} proxy JSON decode check did not pass (exit ${JSON.stringify(d.exitCode)})`);
+  if (p.audioStreams !== 0 && p.audioStreams !== undefined) reasons.push(`${m} review proxy must have 0 audio streams (recorded ${p.audioStreams})`);
+  if (typeof pj.localPath !== 'string' || !pj.localPath.startsWith('/')) reasons.push(`${m} proxy JSON records no absolute build-machine path (localPath)`);
+  if (!/^[A-Za-z0-9_-]{10,}$/.test(String(pj.driveFolderId || ''))) reasons.push(`${m} proxy JSON records no valid Drive folder id`);
+  // cross-check checkpoint record against the JSON file
+  if (Number(p.width) !== 1280 || Number(p.height) !== 720) reasons.push(`${m} review proxy size ${p.width}x${p.height} must be 1280x720 (checkpoint vs proxy JSON)`);
+  if (p.fps !== '30/1') reasons.push(`${m} review proxy fps ${JSON.stringify(p.fps)} must be 30/1 (checkpoint vs proxy JSON)`);
+  if (Number(p.frames) !== dur * 30) reasons.push(`${m} review proxy frames ${p.frames} != ${dur * 30} (checkpoint vs proxy JSON)`);
+  if (p.sha256 !== pj.sha256) reasons.push(`${m} review proxy sha256 mismatch (checkpoint vs proxy JSON)`);
+  if (Number(p.bytes) !== Number(pj.bytes)) reasons.push(`${m} review proxy bytes mismatch (checkpoint vs proxy JSON)`);
+  // when the proxy file exists on this build machine, verify it against the recorded hash and facts
+  const local = typeof pj.localPath === 'string' && pj.localPath.startsWith('/') ? pj.localPath : null;
+  const localExists = !!(local && fs.existsSync(local));
+  if (localExists) {
+    const st = fs.statSync(local);
+    if (st.size !== Number(pj.bytes)) reasons.push(`${m} local proxy file size ${st.size} != proxy JSON bytes ${pj.bytes}`);
+    if (sha256File(local) !== pj.sha256) reasons.push(`${m} proxy JSON sha256 does not match the local proxy file (wrong hash)`);
+    if (doProbe) {
+      const pr = ffprobeJson(['-count_frames', '-show_entries', 'stream=codec_type,codec_name,width,height,r_frame_rate,nb_read_frames', local]);
+      const sv = pr && Array.isArray(pr.streams) ? pr.streams.find((x) => x.codec_type === 'video') : null;
+      if (!sv) reasons.push(`${m} local proxy not readable by ffprobe`);
+      else {
+        if (Number(sv.width) !== 1280 || Number(sv.height) !== 720) reasons.push(`${m} local proxy ffprobe size ${sv.width}x${sv.height} != 1280x720`);
+        if (sv.r_frame_rate !== '30/1') reasons.push(`${m} local proxy ffprobe r_frame_rate ${sv.r_frame_rate} != 30/1`);
+        if (String(sv.nb_read_frames) !== String(dur * 30)) reasons.push(`${m} local proxy ffprobe frames ${sv.nb_read_frames} != ${dur * 30}`);
+      }
+    }
+  }
+  // optional fixed-range previews recorded in the same JSON: internal facts must be consistent
+  if (pj.fixedRangePreviews !== undefined) {
+    if (!Array.isArray(pj.fixedRangePreviews)) reasons.push(`${m} proxy JSON fixedRangePreviews must be an array`);
+    else for (const r of pj.fixedRangePreviews) {
+      if (!r || typeof r !== 'object') { reasons.push(`${m} proxy JSON has an invalid fixed-range preview entry`); continue; }
+      if (!/^[0-9a-f]{64}$/.test(String(r.sha256 || ''))) reasons.push(`${m} fixed-range preview records no valid sha256`);
+      if (!(Number(r.bytes) > 0)) reasons.push(`${m} fixed-range preview records no bytes`);
+      if (Number(r.width) !== 1280 || Number(r.height) !== 720) reasons.push(`${m} fixed-range preview must be 1280x720`);
+      if (r.fps !== '30/1' || r.avgFps !== '30/1') reasons.push(`${m} fixed-range preview must be 30/1`);
+      if (!(r.decode && r.decode.exitCode === 0 && r.decode.pass === true)) reasons.push(`${m} fixed-range preview decode did not pass`);
+      if (Number(r.audioStreams) !== 0) reasons.push(`${m} fixed-range preview must be audio-free`);
+    }
   }
 }
 
@@ -278,4 +363,4 @@ function remoteRefContains(sha, ref, cwd = process.cwd()) {
   return anc.status === 0;
 }
 
-module.exports = { checkGate, validatePass, previousMinute, batchFor, requiredFor, batchMembers, BATCHES, remoteRefContains, sha256File, MIN_ORDER, TOTAL_FRAMES, PROXY_MAX_BYTES };
+module.exports = { checkGate, validatePass, previousMinute, batchFor, requiredFor, batchMembers, BATCHES, remoteRefContains, sha256File, MIN_ORDER, TOTAL_FRAMES, PROXY_MAX_BYTES, GRANDFATHERED_LEGACY_PROXY };

@@ -8,6 +8,7 @@ const crypto = require('crypto');
 const { spawn, spawnSync } = require('child_process');
 const { shotsForMinute, FPS, MINUTES } = require('./shots/m01');
 const { parseArgs, sha256 } = require('./render');
+const fix = require('./qa_fixchecks');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -139,6 +140,18 @@ async function main() {
   const unexpectedJumps = jumps.filter((j) => !cutFrames.has(j.frame) && Math.abs(j.frame - Math.round(j.frame)) === 0 && !cutFrames.has(j.frame - 1) && !cutFrames.has(j.frame + 1));
   report.checks.motion.unexpectedJumps = unexpectedJumps;
   if (unexpectedJumps.length > 6) report.issues.push({ severity: 'medium', stage: 'picture', detail: `many abrupt jumps off cuts: ${unexpectedJumps.length}` });
+
+  // 4b. FIXES-M01-M04 regression checks: partial black band, crowd blob, label size, empty sky
+  try {
+    const fixRes = fix.runMinuteChecks(minute, file, shots);
+    report.checks.fixChecks = fixRes;
+    for (const k of ['partialBlackBand', 'crowdLayout', 'labelSize', 'emptySky']) {
+      if (fixRes[k] && fixRes[k].pass === false) report.issues.push({ severity: 'high', stage: 'fixcheck', check: k, detail: JSON.stringify(fixRes[k]).slice(0, 900) });
+    }
+  } catch (e) {
+    report.checks.fixChecks = { pass: false, error: String(e && e.message || e) };
+    report.issues.push({ severity: 'high', stage: 'fixcheck', detail: report.checks.fixChecks.error });
+  }
 
   // 5. contact sheets at 1 s intervals (6 sheets of 10 s)
   const sheets = [];

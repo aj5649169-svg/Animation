@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+'use strict';
+// Writes qa/<M>/QA_<M>.md for a re-rendered minute after the RULES v4 fix pass, from
+// qa_automated.json, render_manifest.json and review/<M>_proxy.json (proxy + fixed-range previews).
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.join(__dirname, '..');
+
+const SHOTS = {
+  M01: 'S01–S12, [0, 3600) = 00:00.000–01:00.000',
+  M02: 'S13–S22, [3600, 7200) = 01:00.000–02:00.000',
+  M03: 'S23–S34, [7200, 10800) = 02:00.000–03:00.000',
+  M04: 'S35–S46, [10800, 14400) = 03:00.000–04:00.000',
+  M05: 'S47 hand-off range 240.0–241.73 s only ([14400, 14504)) — M05 batch NOT started',
+};
+
+const FIXES = {
+  M01: [
+    'Item 1 — S02 dive camera: `src/scenes/s02_drop.js` background now extends by 420 design px on every side (layer canvas 2760×1920 design = 5520×3840 native content) so the dropping camera never exposes the frame edge. No bottom black band.',
+    'Item 2 — S06/S07 crowd blob: `src/scenes/s04_battle.js` — body heap re-laid into 3 depth rows with safe within-row pitch (`src/engine/crowd.js` minPitch) and spread wider; fighting pairs spread across the line; carrier columns and dust reduced. S07 pair layout spread out.',
+    'Item 10 — Typography: shared `src/engine/type.js` (`drawText` clamps every font to MIN_LABEL_PX = 56 design px and records labels; `drawPlate`/`drawChip` shared, auto-size/wrap; map/art direct fonts clamped via `clampFont`).',
+  ],
+  M02: [
+    'Item 3 — S20/S21/S22 dense rows: `src/scenes/m02_side.js` — S20 3 depth rows re-pitched (min 134 px); S21 4 depth rows (y 794/826/860/896), 6 per side per row at pitch 116 px and safe 58·s front offset; workers walk in their own lanes (travel constant per row) so lanes never converge. S22 re-laid as 4 depth rows of pre-computed slots (12 old + 20 arrivals + 6 holders), all within-row pitches above minPitch and row gaps >= 24 px.',
+    'Item 11 — S22 closer framing: camera zoom raised to 1.24–1.32 centred at y 560 (less empty sky, larger ants); background is the shared `src/art/pavement.js` layer.',
+    'Item 10 — Labels at 56 px minimum via shared typography; title plates auto-height and chips moved below plates (no plate/chip overlap).',
+  ],
+  M03: [
+    'Item 10 — Typography: all labels now >= 56 design px (10.5 px em at 360 px wide, 56 px at 1080p) via `src/engine/type.js`; shared `drawPlate`/`drawChip` replaced the three local copies.',
+    'Item 11 — S23–S25 closer framing (zoom 1.12–1.19 centred y 580–600) + shared garden asset `src/art/m03art.js` buildGarden enriched with 14 treeline canopies, 18 fence posts + rails, 16 climbing plants/flowers, overhanging branches and leaf clusters (bg detail 250–264, up from 101–120 in these shots).',
+    'Item 12 — S25 crossed-out 30-mile border: `src/scenes/m03_scenes.js` redraws a clear measuring tape between two nest stakes with ticks, then a bold amber X with dark casing; chip "not a 30-mile militarized border" moved below the plate; second chip "just a few metres between nests".',
+    'Item 4 + 5 — S33/S34 raft: `src/rig/topdown.js` TopDownAnt bodies replace the red dash/ellipse lattice in S33 (14 workers) and S34 (linked worker raft, scale 1.42 in lattice spacing 54×46; 3 amber queens with crown and wing pads at scale 2.05, spread ±158 px so each is distinct). S34 plate now slides in from the left with easeOutCubic over 0.5 s at 171.35 s and is fully on screen by 171.85 s (auto width/height, readable).',
+    'Item 6 — S33 drifting sky smudges replaced by shared `src/engine/atmosphere.js` `driftingClouds` (shaped cream cloud + soft offset shadow).',
+  ],
+  M04: [
+    'Item 5 — S35/S36 raft: S35 inherits the redrawn S34 raft (TopDownAnt workers + 3 amber crowned queens); S36 small raft on the South America chart draws 16 TopDownAnt workers + 3 TopDownAnt queens (`src/scenes/m04_scenes.js`).',
+    'Item 6 — S36/S37/S40/S42 sky smudges replaced by shared `driftingClouds` from `src/engine/atmosphere.js` (recognisable cloud forms with offset shadows, never soft dark blobs).',
+    'Item 7 — S38 crate words: `COFFEE`/`PRODUCE`/`SUGAR` stencil boards are now drawn after the ants on opaque dark boards at 64 px, and worker climb is limited to 24 px, so words stay fully clear.',
+    'Item 8 — S39 stowaways: shared `TopDownAnt` rig (legs, elbowed antennae, mandibles, gaster) on a staggered 10×3 grid at scale 1.5 inside the crate, replacing the brown ellipse placeholders.',
+    'Item 9 — S46 swarm: new shared asset `src/art/swarm.js` buildSwarm — 46 workers across four depth planes (y 792/820/852/892, scale 0.92–1.36, 11–12 per plane, pitch 250–332 design px), slow pull-back, dust between layers. S46 and the M05 hand-off use the same asset.',
+    'Item 11 — S41–S43 closer framing (zoom 1.12–1.20 centred y 600–620), larger natives (0.96–1.02) and Argentine workers (1.5–1.58) in S42, richer shared garden background (treeline/fence/planting).',
+    'Item 10 — Labels at 56 px minimum via shared typography; plates auto-size and no plate/chip overlap.',
+    'Hand-off defect (240.0–241.7 s): `src/scenes/m05_scenes.js` S47 now continues the shared swarm march (same absolute-time motion and camera as S46 exit) from 240.0 to 241.42 s, then cross-dissolves to the world chart over 241.42–241.72 s; chart rings/plate start after 241.73 s. The M04 master itself still ends at 240.0 s; the continuation lives in M05 S47 (batch M05 not started otherwise).',
+  ],
+  M05: [
+    'Hand-off defect (240.0–241.7 s): M05 S47 opens with the shared `src/art/swarm.js` swarm march (continues S46 exactly, absolute time) through the narration tail (ends 241.29 s), then cross-dissolves to the illustrative world chart at 241.42–241.72 s; plate enters at 241.85 s. Only a 240.0–241.7 s preview was rendered; M05 is NOT rendered, QAed as a minute, or PASSed.',
+  ],
+};
+
+function main() {
+  const minute = process.argv[2];
+  if (!minute) throw new Error('usage: node scripts/make_qa_report.js <M01..M05>');
+  const qaDir = path.join(ROOT, 'qa', minute);
+  const qa = JSON.parse(fs.readFileSync(path.join(qaDir, 'qa_automated.json'), 'utf8'));
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'out', minute, 'render_manifest.json'), 'utf8'));
+  const final = manifest.final;
+  const proxy = JSON.parse(fs.readFileSync(path.join(ROOT, 'review', `${minute}_proxy.json`), 'utf8'));
+  const det = JSON.parse(fs.readFileSync(path.join(qaDir, 'scene_details.json'), 'utf8'));
+  const fc = qa.checks.fixChecks || {};
+  const L = [];
+  L.push(`# QA report — Minute ${minute} (${SHOTS[minute]})`);
+  L.push('');
+  L.push('RULES v4 re-pass after the FIXES-M01-M04 pass (supervisor Buffy, 2026-12-26 IST).');
+  L.push('');
+  L.push('| Field | Value |');
+  L.push('|---|---|');
+  L.push(`| Deliverable | \`out/${minute}/${minute}.mp4\` (private 4K60 master; not stored in the public repo) |`);
+  L.push(`| SHA-256 | \`${final.sha256}\` |`);
+  L.push(`| Bytes | ${final.bytes.toLocaleString('en-US')} |`);
+  L.push(`| Render manifest | built ${manifest.final.builtAt || manifest.final.renderedAt || 'n/a'}; ${manifest.chunks.length} chunks of ${manifest.chunks[0] ? manifest.chunks[0].end - manifest.chunks[0].start : 900} frames; fpsSustained ${final.fpsSustained} |`);
+  L.push(`| Audio muxed | ${final.audioMuxed ? 'yes — private/input/narration.mp3, AAC 48 kHz stereo' : 'no'} |`);
+  L.push(`| Automated QA | \`${qa.status}\` — checked ${qa.checkedAt} by \`src/qa.js\` |`);
+  L.push(`| Proxy evidence (committed JSON) | \`review/${minute}_proxy.json\` — file \`${proxy.fileName}\` (off-repo: build machine \`${proxy.localPath}\` + Drive folder \`${proxy.driveFolderId}\`), ${proxy.width}×${proxy.height}, ${proxy.fps} fps, ${proxy.frames} frames, ${proxy.durationSeconds} s, ${proxy.bytes.toLocaleString('en-US')} B, sha256 \`${proxy.sha256}\`, audio streams ${proxy.audioStreams}, decode pass ${proxy.decode.pass} |`);
+  L.push(`| Review proxy video | Not in the public repo (repoPath null). Build machine path: \`${proxy.localPath}\`. Drive folder: Review (\`${proxy.driveFolderId}\`). |`);
+  L.push(`| Scene detail counts | ${det.shots.map((s) => `${s.shotId} ${s.details.foreground.total}/${s.details.background.total}`).join(', ')} |`);
+  L.push('');
+  L.push('## 1. Format conformance (ffprobe + decode)');
+  L.push('');
+  L.push('| Check | Measured | Result |');
+  L.push('|---|---|---|');
+  const st = qa.checks.stream;
+  const pv = qa.probe.video, pa = qa.probe.audio;
+  L.push(`| Video | ${pv.codec_name} ${pv.profile}@${pv.level}, ${pv.width}×${pv.height}, ${pv.pix_fmt}, ${pv.color_space || 'n/a'} | ${st.codec_h264 && st.profile_high && st.level_5_2 && st.width_3840 && st.height_2160 && st.pix_fmt_yuv420p} |`);
+  L.push(`| Frame rate / frames / duration | ${pv.r_frame_rate} / ${pv.avg_frame_rate}, ${pv.nb_read_frames} frames, ${pv.duration} s | ${st.r_frame_rate_60 && st.avg_frame_rate_60 && st.frame_count && st.duration} |`);
+  L.push(`| Audio | ${pa ? `${pa.codec_name} ${pa.sample_rate} Hz ${pa.channels} ch ${pa.duration} s` : 'none'} | ${pa ? st.codec_aac && st.sample_rate_48000 && st.stereo && st.duration : 'n/a'} |`);
+  L.push(`| A/V drift | ${st.av_drift_frames} frames | ${st.av_drift_within_one_frame} |`);
+  L.push(`| Full decode | exit ${qa.checks.full_decode.exitCode}, stderr ${JSON.stringify(qa.checks.full_decode.stderr)} | ${qa.checks.full_decode.pass} |`);
+  L.push(`| PTS | monotonic ${qa.checks.pts.monotonic}, min gap ${qa.checks.pts.minGap}, max gap ${qa.checks.pts.maxGap}, max deviation ${qa.checks.pts.maxDeviationFrom_1_60} | ${qa.checks.pts.pass} |`);
+  L.push(`| Motion | mean luma ${qa.checks.motion.meanLumaMin}–${qa.checks.motion.meanLumaMax}; black frames ${qa.checks.motion.blackFrames}; diff median ${qa.checks.motion.diffMedian}; frozen runs ${JSON.stringify(qa.checks.motion.frozenRuns)}; abrupt jumps >28: ${qa.checks.motion.jumpsOver28} | ${qa.checks.motion.blackFrames === 0 ? 'ok' : 'check'} |`);
+  L.push(`| Automated issues | ${qa.issues.length ? JSON.stringify(qa.issues) : 'none'} | ${qa.issues.length === 0 ? 'PASS' : 'CHECK'} |`);
+  L.push('');
+  L.push('## 2. New RULES v4 fix regression checks (src/qa_fixchecks.js)');
+  L.push('');
+  const pb = fc.partialBlackBand || {}, cl = fc.crowdLayout || {}, ls = fc.labelSize || {}, es = fc.emptySky || {};
+  L.push(`- **Partial black band on camera moves**: ranges ${JSON.stringify(pb.ranges || [])}; ${pb.framesChecked} frames sampled at 2 fps (320×180 gray); edge-band threshold < 16 luma with centre >= 50; hits: **${pb.hitCount}** → ${pb.pass ? 'PASS' : 'FAIL'}.`);
+  L.push(`- **Crowd overlap/blob**: shots ${JSON.stringify(cl.shots || [])}; ${cl.samplesChecked} live scene layout samples (scene.crowdAt), up to ${cl.maxWorkers} workers each; minPitch inside each depth row and ROW_MIN_GAP (24 px) between rows sharing horizontal space; hits: **${cl.hitCount}** → ${cl.pass ? 'PASS' : 'FAIL'}.`);
+  L.push(`- **Label size at 360 px wide and 1080p**: ${ls.checked} unique labels captured from live scene draws (${ls.framesDrawn} frames); minimum design size ${ls.minDesignPx} px → ${ls.minAt360EmPx} px em at 360 px wide (min 10) and ${ls.minAt1080Px} px at 1080p (min 56); violations: **${ls.violationCount}** → ${ls.pass ? 'PASS' : 'FAIL'}.`);
+  if (es.skipped) L.push(`- **Empty-sky check**: skipped for this minute (${es.reason || 'no item-11 times'}).`);
+  else L.push(`- **Empty-sky check** on the FIXES item 11 times ${JSON.stringify(es.ranges || [])}: ${es.framesChecked} frames; upper-right sky band (x 0.46–0.98, y 0.01–0.17) needs edge fraction >= ${es.minEdgeAllowed} or std >= ${es.minStdAllowed}; worst frame ${JSON.stringify(es.worst)}; flagged: **${es.flaggedCount}** → ${es.pass ? 'PASS' : 'FAIL'}.`);
+  L.push('');
+  L.push('## 3. Fixed-range 1280×720 30 fps previews (build machine, hashed in review/' + minute + '_proxy.json)');
+  L.push('');
+  if (proxy.fixedRangePreviews && proxy.fixedRangePreviews.length) {
+    L.push('| Item | Range | File (work/fix_previews) | Frames | Seconds | Bytes | SHA-256 | Decode |');
+    L.push('|---|---|---|---|---|---|---|---|');
+    for (const r of proxy.fixedRangePreviews) {
+      L.push(`| ${r.item} | ${r.startSeconds}–${r.endSeconds} s | \`${r.fileName}\` | ${r.frames} | ${r.durationSeconds} | ${r.bytes.toLocaleString('en-US')} | \`${r.sha256}\` | ${r.decode && r.decode.pass ? 'pass' : 'FAIL'} |`);
+    }
+  } else L.push('No fixed-range previews recorded for this minute.');
+  L.push('');
+  L.push('## 4. FIXES-M01-M04 changes applied in this minute');
+  L.push('');
+  for (const f of FIXES[minute] || []) L.push(`- ${f}`);
+  L.push('');
+  L.push('## 5. Review status and limits');
+  L.push('');
+  L.push('- Audio listen: **UNVERIFIED** (agent cannot listen; stream/decode/drift checks only). Needs a human listen on the private master.');
+  L.push('- Visual review: agent review of rendered preview frames and the fixed-range 1280×720 30 fps preview clips (not human playback).');
+  L.push('- Drive QA bundle: `qa/' + minute + '/drive_bundle.json` keeps the earlier real Drive upload entries for this minute; no new Drive upload was made during the fix pass, so the bundle is the historical QA bundle, not a re-upload of this re-pass.');
+  L.push('- No video file was added to the public repo: the proxy and fixed-range previews stay under gitignored `work/` on the build machine and in the Drive Review folder.');
+  L.push('');
+  L.push('## 6. Evidence files in this folder');
+  L.push('');
+  const files = fs.readdirSync(qaDir).filter((f) => !['frames', 'crops', 'checkpoint.json'].includes(f)).sort();
+  L.push(files.map((f) => '`' + f + '`').join(', ') + ', `checkpoint.json`, `frames/` (' + (qa.boundaryFrames ? qa.boundaryFrames.length : 0) + ' shot-boundary frames), `crops/`.');
+  L.push('');
+  fs.writeFileSync(path.join(qaDir, `QA_${minute}.md`), L.join('\n'));
+  console.log('wrote', path.relative(ROOT, path.join(qaDir, `QA_${minute}.md`)), fs.statSync(path.join(qaDir, `QA_${minute}.md`)).size, 'bytes');
+}
+main();

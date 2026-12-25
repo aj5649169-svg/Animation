@@ -12,6 +12,7 @@ const art3 = require('../art/m03art');
 const art4 = require('../art/m04art');
 const scn3 = require('./m03_scenes');
 const { plate, chip, motes } = scn3.helpers;
+const { buildSwarm } = require('../art/swarm');
 
 const W = 1920, H = 1080;
 const cyan = PAL.overlayCyan, amber = PAL.overlayAmber, clay = '#BD5933';
@@ -144,30 +145,40 @@ function buildS47(env) {
   registerFonts();
   const tracker = env.tracker;
   const world = art4.buildTradeMap({ createCanvas, tracker });
+  // Hand-off from M04 S46 (FIXES 240.0-241.7 s): the swarm march continues on screen for the
+  // narration tail, then cross-dissolves into the world chart. Uses the same shared swarm asset as S46.
+  const sw = buildSwarm({ createCanvas, tracker });
   tracker.add('fg', 'region_rings', 3); tracker.add('fg', 'ring_ticks', 24); tracker.add('fg', 'route_dashes', 36);
   tracker.add('fg', 'wave_marks', 14); tracker.add('fg', 'gulls', 8); tracker.add('fg', 'label_chips', 3); tracker.add('fg', 'tick_marks', 20);
-  const spots = [{ p: [268, 300], r: 96, label: 'California', t0: 241.9 }, { p: [980, 330], r: 104, label: 'Europe', t0: 244.3 }, { p: [1630, 310], r: 92, label: 'Japan', t0: 245.1 }];
+  const spots = [{ p: [268, 300], r: 96, label: 'California', t0: 242.4 }, { p: [980, 330], r: 104, label: 'Europe', t0: 244.3 }, { p: [1630, 310], r: 92, label: 'Japan', t0: 245.1 }];
   const origin = [700, 640];
+  const T_CHART = 241.73; // chart starts to appear after the S46 hand-off range
   return {
     id: 'S47', layer: world.layer, tracker,
-    summary: 'Illustrative world chart: three separate dashed rings around California, Europe and Japan, each named as its own supercolony; dashed sea arcs from South America; plate "a reasonable assumption"',
+    summary: 'Hand-off: S46 swarm march continues 240.0-241.7 s, then cross-dissolves to the illustrative world chart: three separate dashed rings around California, Europe and Japan, dashed sea arcs from South America; plate "a reasonable assumption"',
+    crowdAt(t) { return t >= 240 && t < 241.72 ? sw.crowdAt(t) : []; },
     draw(ctx, t) {
-      const z = 1 + 0.045 * clamp((t - 240) / 5.67, 0, 1);
-      ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
-      ctx.drawImage(world.layer, 0, 0, W, H);
-      waves(ctx, t, 14, 420, 920);
-      mapShade(ctx, t, 240, 300, 0.26);
-      for (let i = 0; i < 8; i++) gull(ctx, ((i * 271 + t * 34) % 1900) + 10, 150 + ((i * 67) % 220), t, i);
-      for (let i = 0; i < 20; i++) { const x = 120 + i * 90, y = 990; ctx.strokeStyle = rgba('#F5DFAC', 0.35); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - (i % 2 ? 12 : 20)); ctx.stroke(); }
-      for (let i = 0; i < spots.length; i++) {
-        const s = spots[i], prog = smoothstep(240.2 + i * 0.5, 241.2 + i * 0.5, t);
-        arcDashes(ctx, origin, [(origin[0] + s.p[0]) / 2, Math.min(origin[1], s.p[1]) - 90], s.p, prog, 12, cyan, 0.75, 4);
-        ringDashes(ctx, s.p[0], s.p[1], s.r, amber, 0.9, t, 10, i * 0.4 + 0.1 * t);
-        ringTicks(ctx, s.p[0], s.p[1], s.r, 8, amber, 0.8, 0.2 * t);
+      const chartA = smoothstep(241.42, 241.72, t);
+      if (chartA < 1) sw.draw(ctx, t, { alpha: 1 - chartA });
+      if (chartA > 0) {
+        const z = 1 + 0.045 * clamp((t - T_CHART) / 3.94, 0, 1);
+        ctx.save(); ctx.globalAlpha = chartA;
+        ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
+        ctx.drawImage(world.layer, 0, 0, W, H);
+        waves(ctx, t, 14, 420, 920);
+        mapShade(ctx, t, 240, 300, 0.26);
+        for (let i = 0; i < 8; i++) gull(ctx, ((i * 271 + t * 34) % 1900) + 10, 150 + ((i * 67) % 220), t, i);
+        for (let i = 0; i < 20; i++) { const x = 120 + i * 90, y = 990; ctx.strokeStyle = rgba('#F5DFAC', 0.35); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - (i % 2 ? 12 : 20)); ctx.stroke(); }
+        for (let i = 0; i < spots.length; i++) {
+          const s = spots[i], prog = smoothstep(241.8 + i * 0.5, 242.4 + i * 0.5, t);
+          arcDashes(ctx, origin, [(origin[0] + s.p[0]) / 2, Math.min(origin[1], s.p[1]) - 90], s.p, prog, 12, cyan, 0.75, 4);
+          ringDashes(ctx, s.p[0], s.p[1], s.r, amber, 0.9, t, 10, i * 0.4 + 0.1 * t);
+          ringTicks(ctx, s.p[0], s.p[1], s.r, 8, amber, 0.8, 0.2 * t);
+        }
+        ctx.restore();
+        plate(ctx, 140, 140, 820, 94, 'a reasonable assumption', 'three separate supercolonies, far apart', amber, smoothstep(241.85, 242.3, t));
+        petriLabels(ctx, t, spots.map((s) => ({ x: s.p[0] - 60, y: s.p[1] + s.r + 18, label: s.label, t0: s.t0 })));
       }
-      ctx.restore();
-      plate(ctx, 140, 140, 820, 94, 'a reasonable assumption', 'three separate supercolonies, far apart', amber, smoothstep(241.2, 241.7, t));
-      petriLabels(ctx, t, spots.map((s) => ({ x: s.p[0] - 60, y: s.p[1] + s.r + 18, label: s.label, t0: s.t0 })));
     },
   };
 }

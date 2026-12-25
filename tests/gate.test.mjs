@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { checkGate, PROXY_MAX_BYTES } = require('../src/gate.js');
+const { checkGate, validatePass, PROXY_MAX_BYTES } = require('../src/gate.js');
 
 function tmpdir() { return fs.mkdtempSync(path.join(os.tmpdir(), 'gate-test-')); }
 function sha(file) { return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'); }
@@ -25,7 +25,49 @@ function fixtureProxy() {
   return file;
 }
 
-// Build a complete, valid PASS checkpoint directory (repoRoot/qa/M01 + repoRoot/review/M01_proxy.mp4).
+
+// One real tiny 1280x720 30/1 h264 mp4 with 1800 frames (no audio) for proxy JSON tests (made once).
+let FIXTURE_PROXY30 = null;
+function fixtureProxy30() {
+  if (FIXTURE_PROXY30) return FIXTURE_PROXY30;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-proxy30-fixture-'));
+  const file = path.join(dir, 'proxy30.mp4');
+  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=1280x720:r=30', '-frames:v', '1800',
+    '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '51', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', file], { encoding: 'utf8' });
+  assert.equal(r.status, 0, 'ffmpeg proxy30 fixture failed: ' + r.stderr);
+  FIXTURE_PROXY30 = file;
+  return file;
+}
+
+// Write a valid RULES v4 review/<M>_proxy.json (no video in the repo). The video lives on the
+// build machine at localPath (created here so the gate can verify its hash) and in Drive.
+function makeProxyJson(repoRoot, minute, frames, dur, overrides = {}) {
+  const reviewDir = path.join(repoRoot, 'review');
+  fs.mkdirSync(reviewDir, { recursive: true });
+  const localDir = fs.mkdtempSync(path.join(os.tmpdir(), 'proxy-local-'));
+  const fileName = `${minute}_review_1280x720_30fps.mp4`;
+  const localPath = path.join(localDir, fileName);
+  if (dur === 60) fs.copyFileSync(fixtureProxy30(), localPath);
+  else fs.writeFileSync(localPath, Buffer.from('virtual review proxy ' + minute + ' ' + frames));
+  const bytes = fs.statSync(localPath).size;
+  const pj = {
+    minute, repoPath: null, fileName, bytes, sha256: sha(localPath),
+    durationSeconds: dur, width: 1280, height: 720, fps: '30/1', avgFps: '30/1',
+    frames: dur * 30,
+    video: { codec_type: 'video', codec_name: 'h264', width: 1280, height: 720, pix_fmt: 'yuv420p', r_frame_rate: '30/1', avg_frame_rate: '30/1', nb_read_frames: String(dur * 30), duration: String(dur) },
+    audio: [], audioStreams: 0,
+    decode: { cmd: 'ffmpeg -v error -xerror -i FILE -f null -', exitCode: 0, stderr: '', pass: true },
+    localPath, driveFolderId: '1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ', driveFolderName: 'Review',
+    fixedRangePreviews: [],
+    recordedAt: '2026-12-26T00:00:00Z',
+  };
+  deepMerge(pj, overrides);
+  const jsonPath = path.join(reviewDir, `${minute}_proxy.json`);
+  fs.writeFileSync(jsonPath, JSON.stringify(pj, null, 2));
+  return { jsonPath, pj, localPath, bytes, sha256: pj.sha256 };
+}
+
+// Build a complete, valid PASS checkpoint directory (repoRoot/qa/M01 + repoRoot/review/M01_proxy.json).
 function validPass(overrides = {}) {
   const repoRoot = tmpdir();
   const qaDir = path.join(repoRoot, 'qa');
@@ -33,8 +75,8 @@ function validPass(overrides = {}) {
   fs.mkdirSync(path.join(repoRoot, 'review'), { recursive: true });
   const audio = path.join(repoRoot, 'narration.mp3');
   fs.writeFileSync(audio, 'restored audio bytes');
-  const proxyFile = path.join(repoRoot, 'review', 'M01_proxy.mp4');
-  fs.copyFileSync(fixtureProxy(), proxyFile);
+  const px = makeProxyJson(repoRoot, 'M01', 3600, 60);
+  const proxyFile = px.jsonPath;
   const outHash = 'a'.repeat(64);
   const outBytes = 105901366;
   const qa = {
@@ -64,7 +106,7 @@ function validPass(overrides = {}) {
       probe: { video: qa.probe.video, audio: qa.probe.audio },
       qaJson: { path: 'qa/M01/qa_automated.json', sha256: sha(path.join(qaDir, 'M01', 'qa_automated.json')) },
     },
-    reviewProxy: { path: 'review/M01_proxy.mp4', sha256: sha(proxyFile), bytes: fs.statSync(proxyFile).size, width: 1280, height: 720, fps: '60/1', frames: 3600, audioStreams: 0, sizeUnder4MB: true },
+    reviewProxy: { path: 'review/M01_proxy.json', jsonSha256: sha(proxyFile), sha256: px.sha256, bytes: px.bytes, width: 1280, height: 720, fps: '30/1', frames: 1800, audioStreams: 0 },
     driveBundle: [
       { kind: 'qa_report', name: 'M01_QA_M01.md', driveId: '1ucPLHbObe-Vuub9WU9agLrB-zZ7WtAS2', link: 'https://drive.google.com/file/d/1ucPLHbObe-Vuub9WU9agLrB-zZ7WtAS2/view', mime: 'text/plain' },
       { kind: 'qa_json', name: 'M01_qa_automated.json', driveId: '1AbCdEfGhIjKlMnOpQrStUvWxYz012345', link: 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view', mime: 'application/json' },
@@ -77,7 +119,7 @@ function validPass(overrides = {}) {
   };
   deepMerge(cp, overrides);
   fs.writeFileSync(path.join(qaDir, 'M01', 'checkpoint.json'), JSON.stringify(cp, null, 2));
-  return { repoRoot, qaDir, audio, cp, proxyFile, outHash, outBytes };
+  return { repoRoot, qaDir, audio, cp, proxyFile, proxyLocalPath: px.localPath, outHash, outBytes };
 }
 function deepMerge(dst, src) {
   for (const [k, v] of Object.entries(src)) {
@@ -168,18 +210,19 @@ test('gate refuses PASS when the stored QA report does not match the master hash
   assert.match(res.reasons.join(' '), /stored QA JSON hash does not match outputHash/);
 });
 
-test('gate refuses PASS when the review proxy is missing, tampered, has audio or is too big', () => {
+test('gate refuses PASS when the review proxy JSON is missing, tampered, has audio or is too big', () => {
   let fx = validPass();
-  fs.unlinkSync(path.join(fx.repoRoot, 'review', 'M01_proxy.mp4'));
+  fs.unlinkSync(path.join(fx.repoRoot, 'review', 'M01_proxy.json'));
   let res = gate(fx);
   assert.equal(res.allowed, false);
-  assert.match(res.reasons.join(' '), /review proxy missing in repo/);
+  assert.match(res.reasons.join(' '), /proxy JSON missing in repo/);
 
+  // tampered JSON: file changes after the checkpoint recorded its hash
   fx = validPass();
-  fs.appendFileSync(path.join(fx.repoRoot, 'review', 'M01_proxy.mp4'), Buffer.from([0]));
+  fs.appendFileSync(path.join(fx.repoRoot, 'review', 'M01_proxy.json'), '\n');
   res = gate(fx);
   assert.equal(res.allowed, false);
-  assert.match(res.reasons.join(' '), /review proxy sha256 mismatch/);
+  assert.match(res.reasons.join(' '), /proxy JSON tampered/);
 
   fx = validPass({ reviewProxy: { audioStreams: 1 } });
   res = gate(fx);
@@ -189,17 +232,99 @@ test('gate refuses PASS when the review proxy is missing, tampered, has audio or
   fx = validPass({ reviewProxy: { bytes: PROXY_MAX_BYTES + 1 } });
   res = gate(fx);
   assert.equal(res.allowed, false);
-  assert.match(res.reasons.join(' '), /not under 4 MB/);
+  assert.match(res.reasons.join(' '), /bytes mismatch \(checkpoint vs proxy JSON\)/);
 
   fx = validPass({ reviewProxy: { width: 1920, height: 1080 } });
   res = gate(fx);
   assert.equal(res.allowed, false);
-  assert.match(res.reasons.join(' '), /must be 960x540 or 1280x720/);
+  assert.match(res.reasons.join(' '), /must be 1280x720|checkpoint vs proxy JSON/);
 
-  fx = validPass({ reviewProxy: { path: 'qa/M01_proxy.mp4' } });
+  fx = validPass({ reviewProxy: { path: 'qa/M01_proxy.json' } });
   res = gate(fx);
   assert.equal(res.allowed, false);
-  assert.match(res.reasons.join(' '), /must be under review\//);
+  assert.match(res.reasons.join(' '), /reviewProxy\.path must be review\/M01_proxy\.json/);
+});
+
+test('gate accepts a PASS with a valid review/<M>_proxy.json (1280x720 30/1, decode pass, build path + Drive folder id, no video in repo)', () => {
+  const fx = validPass();
+  assert.equal(fs.existsSync(path.join(fx.repoRoot, 'review', 'M01_proxy.mp4')), false, 'no video may be needed in the repo');
+  const res = gate(fx, { probeProxy: false });
+  assert.equal(res.allowed, true, res.reasons.join('; '));
+});
+
+test('gate refuses PASS when the proxy JSON records a wrong hash for the local proxy file', () => {
+  const fx = validPass();
+  // change the local file so its bytes no longer match the recorded sha256
+  fs.appendFileSync(fx.proxyLocalPath, Buffer.from('tamper'));
+  // keep the JSON and checkpoint consistent with each other, but the file hash is wrong
+  const jsonPath = path.join(fx.repoRoot, 'review', 'M01_proxy.json');
+  const pj = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+  pj.bytes = fs.statSync(fx.proxyLocalPath).size;
+  fs.writeFileSync(jsonPath, JSON.stringify(pj));
+  const cpPath = path.join(fx.qaDir, 'M01', 'checkpoint.json');
+  const cp = JSON.parse(fs.readFileSync(cpPath, 'utf8'));
+  cp.reviewProxy.jsonSha256 = sha(jsonPath);
+  cp.reviewProxy.bytes = pj.bytes;
+  fs.writeFileSync(cpPath, JSON.stringify(cp));
+  const res = gate(fx, { probeProxy: false });
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /proxy JSON sha256 does not match the local proxy file \(wrong hash\)/);
+
+  // wrong hash between checkpoint and proxy JSON is also refused
+  const fx2 = validPass({ reviewProxy: { sha256: 'c'.repeat(64) } });
+  const res2 = gate(fx2, { probeProxy: false });
+  assert.equal(res2.allowed, false);
+  assert.match(res2.reasons.join(' '), /review proxy sha256 mismatch \(checkpoint vs proxy JSON\)/);
+});
+
+test('gate refuses PASS when proxy JSON facts are wrong (frame rate, audio streams, decode, repo path, Drive folder)', () => {
+  const cases = [
+    [{ avgFps: '60/1' }, /frame rate must be 30\/1/],
+    [{ audioStreams: 1, audio: [{ codec_type: 'audio', codec_name: 'aac' }] }, /must have 0 audio streams/],
+    [{ decode: { exitCode: 1, stderr: 'error', pass: false } }, /decode check did not pass/],
+    [{ repoPath: 'review/M01_proxy.mp4' }, /repoPath null/],
+    [{ driveFolderId: '' }, /valid Drive folder id/],
+    [{ localPath: 'relative/path.mp4' }, /absolute build-machine path/],
+  ];
+  for (const [ov, re] of cases) {
+    const fx = validPass();
+    const jsonPath = path.join(fx.repoRoot, 'review', 'M01_proxy.json');
+    const pj = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+    deepMerge(pj, ov);
+    fs.writeFileSync(jsonPath, JSON.stringify(pj));
+    const cpPath = path.join(fx.qaDir, 'M01', 'checkpoint.json');
+    const cp = JSON.parse(fs.readFileSync(cpPath, 'utf8'));
+    cp.reviewProxy.jsonSha256 = sha(jsonPath);
+    fs.writeFileSync(cpPath, JSON.stringify(cp));
+    const res = gate(fx, { probeProxy: false });
+    assert.equal(res.allowed, false, JSON.stringify(ov));
+    assert.match(res.reasons.join(' '), re, JSON.stringify(ov) + ' -> ' + res.reasons.join('; '));
+  }
+});
+
+test('legacy committed review/<M>_proxy.mp4 checkpoints stay valid for M01-M04 only (grandfathered)', () => {
+  const fx = validPass();
+  // rebuild the old-style record with the real fixture mp4
+  fs.copyFileSync(fixtureProxy(), path.join(fx.repoRoot, 'review', 'M01_proxy.mp4'));
+  fs.unlinkSync(path.join(fx.repoRoot, 'review', 'M01_proxy.json'));
+  const cpPath = path.join(fx.qaDir, 'M01', 'checkpoint.json');
+  const cp = JSON.parse(fs.readFileSync(cpPath, 'utf8'));
+  cp.reviewProxy = { path: 'review/M01_proxy.mp4', sha256: sha(path.join(fx.repoRoot, 'review', 'M01_proxy.mp4')), bytes: fs.statSync(path.join(fx.repoRoot, 'review', 'M01_proxy.mp4')).size, width: 1280, height: 720, fps: '60/1', frames: 3600, audioStreams: 0, sizeUnder4MB: true };
+  fs.writeFileSync(cpPath, JSON.stringify(cp));
+  let res = gate(fx, { probeProxy: true });
+  assert.equal(res.allowed, true, res.reasons.join('; '));
+
+  // a new minute cannot use a committed mp4 any more
+  const fx2 = validPassFor('M05');
+  fs.cpSync(path.join(fx2.repoRoot, 'qa', 'M05'), path.join(fx.qaDir, 'M05'), { recursive: true });
+  fs.copyFileSync(fixtureProxy(), path.join(fx.repoRoot, 'review', 'M05_proxy.mp4'));
+  const cp2Path = path.join(fx.qaDir, 'M05', 'checkpoint.json');
+  const cp2 = JSON.parse(fs.readFileSync(cp2Path, 'utf8'));
+  cp2.reviewProxy = { path: 'review/M05_proxy.mp4', sha256: sha(path.join(fx.repoRoot, 'review', 'M05_proxy.mp4')), bytes: fs.statSync(path.join(fx.repoRoot, 'review', 'M05_proxy.mp4')).size, width: 1280, height: 720, fps: '60/1', frames: 3600, audioStreams: 0 };
+  fs.writeFileSync(cp2Path, JSON.stringify(cp2));
+  res = validatePass('M05', { repoRoot: fx.repoRoot, checkpointDir: fx.qaDir, inputs: { 'narration.mp3': fx.audio }, remoteCheck: () => true, probeProxy: false });
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /M05 legacy committed proxy video is not allowed/);
 });
 
 test('gate refuses PASS when the Drive QA bundle is missing, has fake ids/links, no images, or video entries', () => {
@@ -286,10 +411,10 @@ function validPassFor(minute, overrides = {}) {
   fs.mkdirSync(path.join(repoRoot, 'review'), { recursive: true });
   const audio = path.join(repoRoot, 'narration.mp3');
   fs.writeFileSync(audio, 'restored audio bytes');
-  const proxyFile = path.join(repoRoot, 'review', `${minute}_proxy.mp4`);
-  fs.copyFileSync(fixtureProxy(), proxyFile);
   const exp = SHOT_MINUTES[minute];
   const frames = exp.end - exp.start;
+  const px = makeProxyJson(repoRoot, minute, frames, frames / 60);
+  const proxyFile = px.jsonPath;
   const outHash = 'a'.repeat(64), outBytes = 105901366;
   const qa = {
     minute, file: `out/${minute}/${minute}.mp4`, sha256: outHash, bytes: outBytes, status: 'AUTOMATED_CHECKS_PASS_REVIEW_PENDING',
@@ -318,7 +443,7 @@ function validPassFor(minute, overrides = {}) {
       probe: { video: qa.probe.video, audio: qa.probe.audio },
       qaJson: { path: `qa/${minute}/qa_automated.json`, sha256: sha(path.join(qaDir, minute, 'qa_automated.json')) },
     },
-    reviewProxy: { path: `review/${minute}_proxy.mp4`, sha256: sha(proxyFile), bytes: fs.statSync(proxyFile).size, width: 1280, height: 720, fps: '60/1', frames, audioStreams: 0, sizeUnder4MB: true },
+    reviewProxy: { path: `review/${minute}_proxy.json`, jsonSha256: sha(proxyFile), sha256: px.sha256, bytes: px.bytes, width: 1280, height: 720, fps: '30/1', frames: frames / 2, audioStreams: 0 },
     driveBundle: [
       { kind: 'qa_report', name: `${minute}_QA_${minute}.md`, driveId: '1ucPLHbObe-Vuub9WU9agLrB-zZ7WtAS2', link: 'https://drive.google.com/file/d/1ucPLHbObe-Vuub9WU9agLrB-zZ7WtAS2/view', mime: 'text/plain' },
       { kind: 'qa_json', name: `${minute}_qa_automated.json`, driveId: '1AbCdEfGhIjKlMnOpQrStUvWxYz012345', link: 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view', mime: 'application/json' },
@@ -331,7 +456,7 @@ function validPassFor(minute, overrides = {}) {
   };
   deepMerge(cp, overrides);
   fs.writeFileSync(path.join(qaDir, minute, 'checkpoint.json'), JSON.stringify(cp, null, 2));
-  return { repoRoot, qaDir, audio, cp, proxyFile, minute };
+  return { repoRoot, qaDir, audio, cp, proxyFile, proxyLocalPath: px.localPath, minute };
 }
 
 test('batch structure matches RULES v4 (M05-M07, M08-M10, M11-M13, M14-M16)', () => {
@@ -429,10 +554,10 @@ test('batch gate validates the full PASS evidence of the previous batch (not onl
   const fx = validPassFor('M07');
   fs.cpSync(path.join(fx.repoRoot, 'qa', 'M07'), path.join(repo.qaDir, 'M07'), { recursive: true });
   fs.cpSync(path.join(fx.repoRoot, 'review'), path.join(repo.repoRoot, 'review'), { recursive: true });
-  fs.appendFileSync(path.join(repo.repoRoot, 'review', 'M07_proxy.mp4'), Buffer.from([0]));
+  fs.appendFileSync(path.join(repo.repoRoot, 'review', 'M07_proxy.json'), ' ');
   let res = checkGate('M08', { repoRoot: repo.repoRoot, checkpointDir: repo.qaDir, inputs: repo.inputs, remoteCheck: () => true, probeProxy: false });
   assert.equal(res.allowed, false);
-  assert.match(res.reasons.join(' '), /M07 review proxy sha256 mismatch|M07 review proxy size/);
+  assert.match(res.reasons.join(' '), /M07 proxy JSON tampered|M07 review proxy sha256 mismatch/);
   // and a stale verified commit for M06 also keeps M08 locked
   const cpPath = path.join(repo.qaDir, 'M06', 'checkpoint.json');
   const cp = JSON.parse(fs.readFileSync(cpPath, 'utf8'));

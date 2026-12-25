@@ -4,6 +4,7 @@
 const { PAL, rgba, mix, shade } = require('./palette');
 const { makeRng, clamp, lerp, TAU } = require('../engine/util');
 const { makeGrainTile, applyGrain, drawText } = require('../engine/draw');
+const { clampFont } = require('../engine/type');
 
 const W = 1920, H = 1080;
 
@@ -66,7 +67,7 @@ function drawGraticule(g, proj, step, alpha = 0.22, label = true) {
   if (label) {
     const inside = label === 'inside'; // keep labels inside the map plate (5 % margin, no clipped graph marks)
     g.fillStyle = inside ? rgba(PAL.parchment, 0.62) : rgba(PAL.inkSoft, 0.65);
-    g.font = '500 17px "Inter"'; g.textBaseline = 'middle';
+    g.font = clampFont('500 17px "Inter"'); g.textBaseline = 'middle';
     for (let lon = Math.ceil(lonMin / step) * step; lon <= lonMax; lon += step) {
       const x = proj.x(lon); if (x < x0 || x > x1) continue;
       const labelTxt = `${Math.abs(lon)}°${lon < 0 ? 'W' : lon > 0 ? 'E' : ''}`;

@@ -5,6 +5,9 @@
 const { PAL, rgba } = require('../art/palette');
 const { clamp, lerp, smoothstep, easeInOut, easeOutCubic, TAU, makeRng } = require('../engine/util');
 const { drawText, roundRect, registerFonts } = require('../engine/draw');
+const { driftingClouds } = require('../engine/atmosphere');
+const { TopDownAnt } = require('../rig/topdown');
+const { buildSwarm } = require('../art/swarm');
 const { AntRig } = require('../rig/ant');
 const art3 = require('../art/m03art');
 const art4 = require('../art/m04art');
@@ -50,6 +53,8 @@ function buildS36(env) {
   tracker.add('fg', 'flood_ripples', 12); tracker.add('fg', 'basin_pins', 4); tracker.add('fg', 'basin_wave_marks', 14);
   const rng = makeRng('m04-s36');
   const raftB = Array.from({ length: 16 }, (_, i) => { const a = i * 2.399, r = 8 + i * 2.6; return { dx: Math.cos(a) * r * 1.6, dy: Math.sin(a) * r * 0.7, ph: rng.range(0, 1) }; });
+  const raftRigs = raftB.map((_, i) => new TopDownAnt(4800 + i));
+  const raftQueens = [new TopDownAnt(4851), new TopDownAnt(4852), new TopDownAnt(4853)];
   const bx = 1404, by = 690;
   return {
     id: 'S36', layer: world.layer, tracker,
@@ -58,13 +63,8 @@ function buildS36(env) {
       const z = 1 + 0.05 * clamp((t - 184.33) / 5.7, 0, 1);
       ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(world.layer, 0, 0, W, H);
-      // drifting cloud shadows
-      for (let i = 0; i < 2; i++) {
-        const sx = ((t - 184) * 170 + i * 1500) % 3000 - 400, sy = 330 + i * 320;
-        const cg = ctx.createRadialGradient(sx, sy, 30, sx, sy, 350);
-        cg.addColorStop(0, 'rgba(8,22,18,0.30)'); cg.addColorStop(0.6, 'rgba(8,22,18,0.15)'); cg.addColorStop(1, 'rgba(8,22,18,0)');
-        ctx.save(); ctx.translate(sx, sy); ctx.scale(1, 0.6); ctx.translate(-sx, -sy); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(sx, sy, 350, 0, TAU); ctx.fill(); ctx.restore();
-      }
+      // drifting shaped clouds over the chart (clear cloud forms, not smudges; FIXES item 6)
+      driftingClouds(ctx, t, 184, 170, 0.5, { y0: 330, dy: 320, scale: 0.9 });
       // floodwater rising inside the basin outline (clipped to the basin polygon)
       const rise = easeInOut(clamp((t - 184.6) / 2.4, 0, 1));
       const wy = lerp(760, 600, rise);
@@ -82,8 +82,8 @@ function buildS36(env) {
       const rA = smoothstep(186.4, 186.9, t);
       ctx.save(); ctx.globalAlpha = rA;
       ctx.fillStyle = 'rgba(6,18,22,0.5)'; ctx.beginPath(); ctx.ellipse(bx, by + 4, 50, 24, 0, 0, TAU); ctx.fill();
-      for (const b of raftB) { ctx.save(); ctx.translate(bx + b.dx, by + b.dy + 3 * Math.sin(TAU * 0.5 * t + b.ph)); ctx.rotate(b.ph * 3 + 0.2 * Math.sin(TAU * 0.9 * t + b.ph)); ctx.fillStyle = b.ph > 0.5 ? PAL.antMid : PAL.antDark; ctx.beginPath(); ctx.ellipse(0, 0, 7, 3.4, 0, 0, TAU); ctx.fill(); ctx.restore(); }
-      for (let k = 0; k < 3; k++) { ctx.fillStyle = PAL.clay || '#BD5933'; ctx.beginPath(); ctx.ellipse(bx - 14 + k * 14, by - 3 + (k % 2) * 6, 9, 5, 0.2, 0, TAU); ctx.fill(); ctx.strokeStyle = rgba('#2A140C', 0.8); ctx.lineWidth = 1.4; ctx.stroke(); }
+      for (let bi = 0; bi < raftB.length; bi++) { const b = raftB[bi]; raftRigs[bi].draw(ctx, { x: bx + b.dx, y: by + b.dy + 3 * Math.sin(TAU * 0.5 * t + b.ph), ang: b.ph * 3 + 0.2 * Math.sin(TAU * 0.9 * t + b.ph), scale: 0.72, t, ph: b.ph }); }
+      for (let k = 0; k < 3; k++) { raftQueens[k].draw(ctx, { x: bx - 10 + k * 10, y: by - 2 + (k % 2) * 4, ang: 0.2 * k, scale: 0.92, t, ph: k * 0.7, queen: true }); }
       ctx.restore();
       // expanding basin pulse rings
       for (let k = 0; k < 3; k++) { const ph = (((t - 184.5) * 0.7 + k / 3) % 1 + 1) % 1; ctx.strokeStyle = rgba(cyan, 0.7 * (1 - ph) * smoothstep(184.4, 184.8, t)); ctx.lineWidth = 3.4; ctx.beginPath(); ctx.arc(bx, by, 26 + 90 * ph, 0, TAU); ctx.stroke(); }
@@ -136,8 +136,8 @@ function buildS37(env) {
       const z = 1 + 0.045 * clamp((t - 190) / 5.73, 0, 1);
       ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(world.layer, 0, 0, W, H);
-      // clouds over the chart
-      for (let i = 0; i < 2; i++) { const sx = ((t - 190) * 150 + i * 1500) % 3000 - 400, sy = 240 + i * 420; const cg = ctx.createRadialGradient(sx, sy, 30, sx, sy, 320); cg.addColorStop(0, 'rgba(6,18,22,0.26)'); cg.addColorStop(1, 'rgba(6,18,22,0)'); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(sx, sy, 320, 0, TAU); ctx.fill(); }
+      // shaped clouds over the chart (FIXES item 6)
+      driftingClouds(ctx, t, 190, 150, 0.46, { y0: 250, dy: 420, scale: 0.85 });
       // route draw-on
       const rp = clamp((t - 190.25) / 2.6, 0, 1);
       if (rp > 0.01) {
@@ -195,8 +195,6 @@ function buildS38(env) {
       const lg = ctx.createRadialGradient(90, 240, 20, 90, 240, 900);
       lg.addColorStop(0, 'rgba(255,196,110,' + (0.16 + 0.05 * Math.sin(TAU * 0.8 * t)).toFixed(3) + ')'); lg.addColorStop(1, 'rgba(255,196,110,0)');
       ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
-      // crate stencil labels drawn live in the registered font (the layer holds the dark bands)
-      for (const c of world.crates) drawText(ctx, c.label, c.x + c.w / 2, c.y + 168, { font: '700 50px "Inter"', fill: '#F5DFAC', align: 'center', tracking: 4 });
       // moving straw fibres on the foreground plane
       for (let i = 0; i < 20; i++) { const x = 200 + i * 78 + 10 * Math.sin(TAU * 0.6 * t + i), y = 1040 + 8 * Math.sin(TAU * 0.9 * t + i * 1.7); ctx.strokeStyle = rgba('#F2DCA8', 0.7); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 26 * Math.cos(i * 0.7 + 0.2 * Math.sin(TAU * 0.5 * t + i)), y - 10); ctx.stroke(); }
       // hemp fibres hanging from the shelf
@@ -210,8 +208,15 @@ function buildS38(env) {
         const u = clamp((t - r.t0) / 2.6, 0, 1);
         const x = r.x0 - (190 + r.dx) * easeInOut(u) + 6 * Math.sin(TAU * 1.4 * t + r.ph);
         const up = clamp((t - r.t0 - 1.3) / 1.6, 0, 1);
-        const y = r.y - 46 * easeInOut(up);
+        const y = r.y - 24 * easeInOut(up);
         r.rig.draw(ctx, { x, groundY: y, scale: r.s, dir: -1, t, dist: 12 + r.ph * 8, quality: 0, bodyHeight: 33 * r.s, shadow: true, walk: up < 0.95, pose: up > 0.9 ? tapPose(t, r.ph) : walkPose() });
+      }
+      // crate stencil boards drawn last, so crawling workers never cover the words (FIXES item 7)
+      for (const c of world.crates) {
+        ctx.fillStyle = 'rgba(46,27,14,0.96)';
+        roundRect(ctx, c.x + 34, c.y + 100, c.w - 68, 100, 8); ctx.fill();
+        ctx.strokeStyle = rgba(amber, 0.55); ctx.lineWidth = 3; ctx.stroke();
+        drawText(ctx, c.label, c.x + c.w / 2, c.y + 170, { font: '700 64px "Inter"', fill: '#F5DFAC', align: 'center', tracking: 4 });
       }
       // wood chips and rope knots on the hold floor
       for (let i = 0; i < 8; i++) { const cx = 260 + i * 190 + 8 * Math.sin(TAU * 0.7 * t + i), cy = 908 + (i % 3) * 22; ctx.save(); ctx.translate(cx, cy); ctx.rotate(i * 0.8 + 0.2 * Math.sin(TAU * 0.5 * t + i)); ctx.fillStyle = i % 2 ? '#C9A46A' : '#A97C48'; ctx.strokeStyle = '#2B1B10'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-14, -5); ctx.lineTo(14, -2); ctx.lineTo(10, 7); ctx.lineTo(-12, 4); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
@@ -238,7 +243,13 @@ function buildS39(env) {
   tracker.add('fg', 'stowaway_ants', 30); tracker.add('fg', 'nest_straw', 16); tracker.add('fg', 'crate_slats', 8);
   tracker.add('fg', 'crumb_specks', 16); tracker.add('fg', 'glint_marks', 6); tracker.add('fg', 'label_chips', 2); tracker.add('fg', 'lid_nails', 6);
   const rng = makeRng('m04-s39');
-  const ants = Array.from({ length: 30 }, (_, i) => ({ x: rng.range(-300, 300), y: rng.range(-120, 150), ph: rng.range(0, 1), r: rng.range(0, TAU), sx: rng.range(0.7, 1.15) }));
+  // 30 stowaways on a staggered 10 x 3 grid, drawn with the shared top-down ant rig (FIXES item 8)
+  const ants = [];
+  for (let i = 0; i < 30; i++) {
+    const col = i % 10, row = Math.floor(i / 10);
+    ants.push({ x: -315 + col * 70 + (row % 2 ? 26 : -6) + rng.range(-8, 8), y: -150 + row * 146 + rng.range(-14, 14), ph: rng.range(0, 1), r: rng.range(-0.5, 0.5) + (col % 2 ? 0.4 : -0.4), row, col });
+  }
+  const tdRigs = ants.map((_, i) => new TopDownAnt(4700 + i));
   const straw = Array.from({ length: 16 }, () => ({ x: rng.range(-330, 330), y: rng.range(-140, 170), a: rng.range(0, 3), l: rng.range(30, 70) }));
   return {
     id: 'S39', layer: world.layer, tracker,
@@ -261,18 +272,12 @@ function buildS39(env) {
       for (const s of straw) { const wob = 0.2 * Math.sin(TAU * 0.6 * t + s.x); ctx.strokeStyle = s.x > 0 ? 'rgba(240,220,160,0.85)' : 'rgba(214,186,120,0.85)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + Math.cos(s.a + wob) * s.l, s.y + Math.sin(s.a + wob) * s.l); ctx.stroke(); }
       // crumbs
       for (let i = 0; i < 16; i++) { const cx = -300 + i * 40 + 8 * Math.sin(TAU * 0.4 * t + i), cy = ((i * 137) % 360) - 180 + 6 * Math.cos(TAU * 0.5 * t + i); ctx.fillStyle = 'rgba(110,72,38,0.9)'; ctx.beginPath(); ctx.arc(cx, cy, 5 + (i % 3), 0, TAU); ctx.fill(); }
-      // thirty workers crawling in the straw
-      for (const a of ants) {
-        const px = a.x + 26 * Math.sin(TAU * 0.55 * t + a.ph * 6), py = a.y + 14 * Math.cos(TAU * 0.7 * t + a.ph * 5);
-        ctx.save(); ctx.translate(px, py); ctx.rotate(a.r + 0.4 * Math.sin(TAU * 0.8 * t + a.ph * 4)); ctx.scale(a.sx, a.sx);
-        ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(0, 6, 18, 5, 0, 0, TAU); ctx.fill();
-        ctx.strokeStyle = '#26150D'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
-        for (let k = 0; k < 3; k++) { const wig = Math.sin(TAU * 2.2 * t + a.ph * 9 + k) * 4; ctx.beginPath(); ctx.moveTo(-6 + k * 6, -4); ctx.lineTo(-10 + k * 6 + wig, -15); ctx.moveTo(-6 + k * 6, 4); ctx.lineTo(-2 + k * 6 - wig, 15); ctx.stroke(); }
-        ctx.fillStyle = PAL.antMid; ctx.beginPath(); ctx.ellipse(-8, 0, 12, 7.4, 0, 0, TAU); ctx.fill();
-        ctx.fillStyle = PAL.antLight; ctx.beginPath(); ctx.ellipse(4, -1, 7, 5, 0, 0, TAU); ctx.fill();
-        ctx.fillStyle = PAL.antDark; ctx.beginPath(); ctx.ellipse(13, 0, 6, 5, 0, 0, TAU); ctx.fill();
-        ctx.strokeStyle = '#E8D2A6'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(16, -3); ctx.quadraticCurveTo(24, -10, 30, -6); ctx.stroke();
-        ctx.restore();
+      // thirty workers crawling in the straw, drawn with the shared top-down ant rig
+      for (let ai = 0; ai < ants.length; ai++) {
+        const a = ants[ai];
+        const px = a.x + 20 * Math.sin(TAU * 0.5 * t + a.ph * 6), py = a.y + 12 * Math.cos(TAU * 0.62 * t + a.ph * 5);
+        const ang = a.r + 0.42 * Math.sin(TAU * 0.7 * t + a.ph * 4);
+        tdRigs[ai].draw(ctx, { x: px, y: py, ang, scale: 1.5, t, ph: a.ph });
       }
       // lid slides on and darkens as the crate is closed
       if (lid > 0.01) {
@@ -316,7 +321,7 @@ function buildS40(env) {
       const z = 1 + 0.045 * clamp((t - 205.8) / 5.2, 0, 1);
       ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
       ctx.drawImage(world.layer, 0, 0, W, H);
-      for (let i = 0; i < 2; i++) { const sx = ((t - 205) * 160 + i * 1500) % 3000 - 400, sy = 250 + i * 420; const cg = ctx.createRadialGradient(sx, sy, 30, sx, sy, 320); cg.addColorStop(0, 'rgba(6,18,22,0.26)'); cg.addColorStop(1, 'rgba(6,18,22,0)'); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(sx, sy, 320, 0, TAU); ctx.fill(); }
+      driftingClouds(ctx, t, 205, 160, 0.46, { y0: 250, dy: 420, scale: 0.85 });
       // origin pin pulse
       for (let k = 0; k < 2; k++) { const ph = ((t * 0.8 + k / 2) % 1); ctx.strokeStyle = rgba(amber, 0.75 * (1 - ph)); ctx.lineWidth = 3.4; ctx.beginPath(); ctx.arc(sa[0], sa[1], 20 + 70 * ph, 0, TAU); ctx.stroke(); }
       for (const d of dests) {
@@ -371,8 +376,8 @@ function buildS41(env) {
     id: 'S41', layer: world.layer, tracker,
     summary: 'Dry sunlit garden soil: big sun with twelve rays, dry soil cracks, heat shimmer; one worker walks across open ground with no rain and no flood',
     draw(ctx, t) {
-      const z = 1 + 0.04 * clamp((t - 211) / 5, 0, 1);
-      ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
+      const z = 1.14 + 0.06 * clamp((t - 211) / 5, 0, 1);
+      ctx.save(); ctx.translate(960, 620); ctx.scale(z, z); ctx.translate(-960, -620);
       ctx.drawImage(world.layer, 0, 0, W, H);
       // sun disc and rays
       const sx = 1580, sy = 196, sr = 84 + 4 * Math.sin(TAU * 0.5 * t);
@@ -409,22 +414,17 @@ function buildS42(env) {
   const rng = makeRng('m04-s42-food');
   const crumbs = Array.from({ length: 20 }, () => ({ x: 960 + rng.range(-150, 150), y: 838 + rng.range(-26, 26), r: rng.range(5, 11), a: rng.range(0, 3) }));
   const seeds = Array.from({ length: 10 }, () => ({ x: 960 + rng.range(-120, 120), y: 834 + rng.range(-18, 18), r: rng.range(5, 8), a: rng.range(0, 3) }));
-  const natives = [{ rig: new AntRig(4321), x0: 420, y: 816, s: 0.8, ph: 0.2 }, { rig: new AntRig(4322), x0: 330, y: 828, s: 0.84, ph: 0.7 }, { rig: new AntRig(4323), x0: 460, y: 836, s: 0.78, ph: 1.1 }];
-  const arg = [{ rig: new AntRig(4331), x0: 1620, y: 818, s: 1.36, ph: 0.4 }, { rig: new AntRig(4332), x0: 1700, y: 832, s: 1.3, ph: 0.9 }];
+  const natives = [{ rig: new AntRig(4321), x0: 420, y: 816, s: 0.98, ph: 0.2 }, { rig: new AntRig(4322), x0: 330, y: 828, s: 1.02, ph: 0.7 }, { rig: new AntRig(4323), x0: 460, y: 838, s: 0.96, ph: 1.1 }];
+  const arg = [{ rig: new AntRig(4331), x0: 1620, y: 818, s: 1.58, ph: 0.4 }, { rig: new AntRig(4332), x0: 1700, y: 836, s: 1.5, ph: 0.9 }];
   return {
     id: 'S42', layer: world.layer, tracker,
     summary: 'Sunny garden floor: a pile of crumbs, seeds and honeydew drops at centre; three small native ants approach from the left, two larger Argentine workers advance from the right',
     draw(ctx, t) {
-      const z = 1 + 0.04 * clamp((t - 216) / 5, 0, 1);
-      ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
+      const z = 1.12 + 0.06 * clamp((t - 216) / 5, 0, 1);
+      ctx.save(); ctx.translate(960, 600); ctx.scale(z, z); ctx.translate(-960, -600);
       ctx.drawImage(world.layer, 0, 0, W, H);
-      // drifting cloud shadows (large soft motion across the whole shot, incl. 220.2-221.0)
-      for (let i = 0; i < 2; i++) {
-        const sx = ((t - 216) * 195 + i * 1500) % 3000 - 400, sy = 300 + i * 290;
-        const cg = ctx.createRadialGradient(sx, sy, 30, sx, sy, 340);
-        cg.addColorStop(0, 'rgba(20,16,8,0.34)'); cg.addColorStop(0.6, 'rgba(20,16,8,0.17)'); cg.addColorStop(1, 'rgba(20,16,8,0)');
-        ctx.save(); ctx.translate(sx, sy); ctx.scale(1, 0.6); ctx.translate(-sx, -sy); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(sx, sy, 340, 0, TAU); ctx.fill(); ctx.restore();
-      }
+      // shaped drifting clouds (clearly clouds, not smudges; FIXES item 6)
+      driftingClouds(ctx, t, 216, 195, 0.46, { y0: 300, dy: 290, scale: 0.95 });
       // warm sunlight pool over the food pile
       const lg = ctx.createRadialGradient(960, 830, 20, 960, 830, 420);
       lg.addColorStop(0, 'rgba(255,232,170,' + (0.28 + 0.06 * Math.sin(TAU * 0.6 * t)).toFixed(3) + ')'); lg.addColorStop(1, 'rgba(255,232,170,0)');
@@ -469,8 +469,8 @@ function buildS43(env) {
     id: 'S43', layer: world.layer, tracker,
     summary: 'Two workers from neighbouring nests walk toward each other across open soil, touch antennae without fighting and stay side by side under a cyan contact glint',
     draw(ctx, t) {
-      const z = 1 + 0.05 * clamp((t - 221) / 6, 0, 1);
-      ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
+      const z = 1.14 + 0.06 * clamp((t - 221) / 6, 0, 1);
+      ctx.save(); ctx.translate(960, 600); ctx.scale(z, z); ctx.translate(-960, -600);
       ctx.drawImage(world.layer, 0, 0, W, H);
       const meet = t >= tMeet;
       const lx = meet ? 916 + 10 * easeInOut(clamp((t - tMeet - 0.3) / 1.4, 0, 1)) : 420 + 120 * (t - 221);
@@ -639,31 +639,15 @@ function buildS45(env) {
 function buildS46(env) {
   registerFonts();
   const tracker = env.tracker;
-  const world = art3.buildGarden({ createCanvas: require('@napi-rs/canvas').createCanvas, tracker }, { seed: 'm04-g5', groundY: 800, grainSeed: 111 });
-  tracker.add('fg', 'swarm_workers', 46); tracker.add('fg', 'dust_puffs', 14); tracker.add('fg', 'label_chips', 1);
-  const rng = makeRng('m04-s46');
-  const rows = [{ y: 806, s: 1.16, sp: 150 }, { y: 822, s: 1.28, sp: 165 }, { y: 842, s: 1.42, sp: 182 }];
-  const swarm = [];
-  for (let i = 0; i < 46; i++) { const row = rows[i % 3]; const ph = rng.range(0, 1); swarm.push({ rig: new AntRig(4500 + i), y: row.y + rng.range(-4, 4), s: row.s * rng.range(0.95, 1.05), sp: row.sp * rng.range(0.95, 1.06), off: ph * 2500, ph }); }
-  const dust = Array.from({ length: 14 }, (_, i) => ({ y: 798 + (i % 4) * 18, ph: rng.range(0, 1), r: rng.range(6, 13) }));
+  const sw = buildSwarm({ createCanvas: require('@napi-rs/canvas').createCanvas, tracker });
   return {
-    id: 'S46', layer: world.layer, tracker,
-    summary: 'Wide garden ground: forty-six workers march right in one dense column, dust rolling behind them; slow pull-back; "a single swarm / workers acting as one"',
+    id: 'S46', layer: sw.layer, tracker,
+    summary: 'Wide garden ground: forty-six workers march right across four depth planes (far, mid-far, mid-near, near), dust rolling between the layers; slow pull-back; "a single swarm / workers acting as one"',
+    crowdAt(t) { return sw.crowdAt(t); },
     draw(ctx, t) {
-      const z = 1.12 - 0.10 * clamp((t - 236) / 4, 0, 1);
-      ctx.save(); ctx.translate(960, 620); ctx.scale(z, z); ctx.translate(-960, -620);
-      ctx.drawImage(world.layer, 0, 0, W, H);
-      // dust rolling behind the column
-      for (const d of dust) { const dx = ((t * 210 + d.ph * 2400) % 2400) - 240; ctx.fillStyle = rgba('#E8D2A6', 0.26 + 0.1 * Math.sin(TAU * 1.1 * t + d.ph * 7)); ctx.beginPath(); ctx.arc(dx, d.y, d.r, 0, TAU); ctx.fill(); }
-      // marching column
-      for (const w of swarm) {
-        const x = ((w.off + t * w.sp) % 2500) - 260;
-        w.rig.draw(ctx, { x, groundY: w.y, scale: w.s, dir: 1, t, dist: (t - 236) * w.sp / w.s + w.ph * 30, quality: 0, bodyHeight: 33 * w.s, shadow: true, walk: true, pose: walkPose() });
-      }
-      motes(ctx, t, 10, 'm04-s46-motes', 300, 860);
-      ctx.restore();
+      sw.draw(ctx, t);
       plate(ctx, 140, 140, 680, 94, 'a single swarm', 'workers acting as one', amber, smoothstep(236.4, 236.9, t));
-      chip(ctx, 1580, 1010, 'sweeping across continents', cyan, smoothstep(238.0, 238.5, t), 24);
+      chip(ctx, 1560, 1000, 'sweeping across continents', cyan, smoothstep(238.0, 238.5, t), 24);
     },
   };
 }

@@ -4,6 +4,7 @@
 const { PAL, rgba, mix } = require('./palette');
 const { makeRng, clamp, lerp, smoothstep, easeInOut, TAU } = require('../engine/util');
 const { makeGrainTile, roundRect } = require('../engine/draw');
+const { clampFont } = require('../engine/type');
 
 const W = 1920, H = 1080;
 
@@ -53,6 +54,61 @@ function buildGarden(env, cfg) {
     g.fillStyle = ['#E8B45C', '#E9D7A2', '#D98A55'][i % 3]; g.beginPath(); g.arc(x, y - 4, 7 + rng.range(0, 3), 0, TAU); g.fill();
     g.fillStyle = 'rgba(60,40,20,0.45)'; g.beginPath(); g.arc(x, y - 4, 3, 0, TAU); g.fill();
     tracker.add('bg', 'flowers');
+  }
+  // distant tree line behind the fence: dark and mid-green canopy clusters with lit tops
+  for (let i = 0; i < 14; i++) {
+    const cx = 40 + i * 142 + rng.range(-24, 24), baseY = 318 + rng.range(-14, 14), rr = rng.range(62, 96);
+    g.fillStyle = rgba(mix(PAL.leafDark, '#2E4430', 0.35), 0.82);
+    for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(cx - rr * 0.6 + k * rr * 0.3, baseY + Math.sin(k * 1.7 + i) * 14, rr * (0.56 + 0.1 * (k % 2)), 0, TAU); g.fill(); }
+    g.fillStyle = rgba(mix(PAL.leaf, PAL.leafDark, 0.25), 0.7);
+    for (let k = 0; k < 4; k++) { g.beginPath(); g.ellipse(cx - rr * 0.45 + k * rr * 0.3, baseY - rr * 0.34 + (k % 2) * 8, rr * 0.3, rr * 0.18, -0.4, 0, TAU); g.fill(); }
+    g.fillStyle = rgba(PAL.leafLight, 0.3);
+    g.beginPath(); g.ellipse(cx - rr * 0.2, baseY - rr * 0.5, rr * 0.22, rr * 0.09, -0.5, 0, TAU); g.fill();
+    tracker.add('bg', 'treeline_canopies');
+  }
+  // garden fence and border planting (real background for the side views; FIXES item 11)
+  for (let i = 0; i < 18; i++) {
+    const fx = 36 + i * 108;
+    g.fillStyle = mix('#7A5A3A', '#5A3E26', i % 2 ? 0.4 : 0.1);
+    g.fillRect(fx, 356 + (i % 3) * 6, 54, 164);
+    g.fillStyle = 'rgba(28,18,10,0.35)'; g.fillRect(fx + 44, 356 + (i % 3) * 6, 10, 164);
+    g.fillStyle = 'rgba(255,236,196,0.18)'; g.fillRect(fx + 3, 360 + (i % 3) * 6, 6, 156);
+    tracker.add('bg', 'garden_fence_posts');
+  }
+  for (const ry of [388, 438]) {
+    g.fillStyle = '#6E4E30'; g.fillRect(20, ry, W - 40, 18);
+    g.fillStyle = 'rgba(255,232,186,0.2)'; g.fillRect(20, ry, W - 40, 4);
+    tracker.add('bg', 'garden_fence_rails');
+  }
+  for (let i = 0; i < 16; i++) {
+    const x = 70 + i * 118 + rng.range(-16, 16), h = rng.range(110, 220);
+    g.strokeStyle = rgba(PAL.leafDark, 0.75); g.lineWidth = 4; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x, 520); g.quadraticCurveTo(x + rng.range(-24, 24), 520 - h * 0.55, x + rng.range(-30, 30), 520 - h); g.stroke();
+    for (let k = 0; k < 5; k++) {
+      const t = 0.25 + k * 0.16, lx = x + Math.sin(t * 3 + i) * 18, ly = 520 - h * t;
+      g.fillStyle = rgba(mix(PAL.leaf, PAL.leafDark, k % 2 ? 0.45 : 0.1), 0.82);
+      g.beginPath(); g.ellipse(lx + (k % 2 ? 16 : -16), ly, 15, 7, k % 2 ? 0.5 : -0.5, 0, TAU); g.fill();
+      tracker.add('bg', 'climbing_leaves');
+    }
+    if (i % 2 === 0) {
+      g.fillStyle = i % 4 === 0 ? '#E8B45C' : '#E9D7A2';
+      g.beginPath(); g.arc(x, 520 - h - 4, 10, 0, TAU); g.fill();
+      tracker.add('bg', 'climbing_flowers');
+    }
+  }
+  // hanging branch with leaf clusters in the top corners
+  for (const side of [0, 1]) {
+    const bx0 = side ? W - 40 : 40;
+    g.strokeStyle = '#5A3E26'; g.lineWidth = 9; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(bx0, 30); g.quadraticCurveTo(bx0 + (side ? -260 : 260), 70, bx0 + (side ? -420 : 420), 150); g.stroke();
+    tracker.add('bg', 'overhanging_branches');
+    for (let k = 0; k < 9; k++) {
+      const lx = bx0 + (side ? -1 : 1) * (50 + k * 42), ly = 52 + k * 11 + (k % 2) * 14;
+      g.fillStyle = rgba(mix(PAL.leaf, PAL.leafDark, k % 3 === 0 ? 0.5 : 0.15), 0.9);
+      g.beginPath(); g.ellipse(lx, ly, 30, 13, side ? 0.5 : -0.5, 0, TAU); g.fill();
+      g.strokeStyle = rgba(PAL.leafLight, 0.35); g.lineWidth = 2; g.beginPath(); g.moveTo(lx - 22, ly + 10); g.lineTo(lx + 22, ly - 10); g.stroke();
+      tracker.add('bg', 'overhanging_leaves');
+    }
   }
   // ground: soil from the surface line down
   const gy = cfg.groundY || 780;
@@ -322,17 +378,17 @@ function buildSouthAmerica(env) {
   g.strokeStyle = rgba(PAL.ink, 0.8); g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, 52, 0, TAU); g.stroke();
   g.fillStyle = PAL.ink; g.beginPath(); g.moveTo(cx, cy - 62); g.lineTo(cx + 12, cy); g.lineTo(cx - 12, cy); g.closePath(); g.fill();
   g.fillStyle = rgba(PAL.ink, 0.5); g.beginPath(); g.moveTo(cx, cy + 60); g.lineTo(cx + 10, cy); g.lineTo(cx - 10, cy); g.closePath(); g.fill();
-  g.fillStyle = PAL.ink; g.font = '700 26px "Inter"'; g.textAlign = 'center'; g.fillText('N', cx, cy - 74);
+  g.fillStyle = PAL.ink; g.font = clampFont('700 26px "Inter"'); g.textAlign = 'center'; g.fillText('N', cx, cy - 74);
   tracker.add('fg', 'compass_rose', 4);
   g.fillStyle = 'rgba(10,32,38,0.86)'; roundRect(g, 840, 846, 330, 42, 6); g.fill();
   g.fillStyle = PAL.parchment; g.fillRect(856, 862, 120, 6); g.fillStyle = PAL.parchmentShade; g.fillRect(916, 862, 60, 6);
-  g.fillStyle = PAL.goldPale; g.font = '600 15px "Inter"'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.fillStyle = PAL.goldPale; g.font = clampFont('600 15px "Inter"'); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   g.fillText('0', 854, 858); g.fillText('approx. 1000 km', 986, 872);
   tracker.add('fg', 'scale_bar');
   // map frame
   g.strokeStyle = rgba(PAL.ink, 0.9); g.lineWidth = 4; g.strokeRect(70, 70, 1780, 940);
   g.strokeStyle = rgba(PAL.ink, 0.5); g.lineWidth = 1.6; g.strokeRect(79, 79, 1762, 922);
-  g.fillStyle = rgba(PAL.inkSoft, 0.9); g.font = '600 19px "Inter"'; g.textAlign = 'right';
+  g.fillStyle = rgba(PAL.inkSoft, 0.9); g.font = clampFont('600 19px "Inter"'); g.textAlign = 'right';
   g.fillText('SOUTH AMERICA \u00b7 PARAN\u00c1 BASIN \u00b7 ILLUSTRATIVE', 1790, 992);
   g.restore();
   return { layer, BASIN, RIVER, SA };

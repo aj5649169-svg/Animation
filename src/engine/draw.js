@@ -3,6 +3,7 @@ const path = require('path');
 const { GlobalFonts } = require('@napi-rs/canvas');
 const { PAL, rgba } = require('../art/palette');
 const { makeRng, clamp, TAU } = require('./util');
+const { clampFont, recordLabel } = require('./type');
 
 let fontsReady = false;
 function registerFonts() {
@@ -77,9 +78,11 @@ function drawText(ctx, text, x, y, opt = {}) {
   }
   const { font = '400 32px "EB Garamond"', fill = PAL.ink, alpha = 1, align = 'left', baseline = 'alphabetic',
     tracking = 0, stroke = null, strokeWidth = 2, shadow = null, rotate = 0 } = opt;
+  const baseFont = opt.min === 0 ? font : clampFont(font, opt.min || undefined);
   ctx.save();
   ctx.globalAlpha *= alpha;
-  ctx.font = font;
+  ctx.font = baseFont;
+  recordLabel(text, baseFont);
   ctx.textBaseline = baseline;
   ctx.textAlign = tracking ? 'left' : align;
   ctx.translate(x, y);

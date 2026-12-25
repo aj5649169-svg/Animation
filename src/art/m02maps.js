@@ -5,6 +5,7 @@
 const { PAL, rgba, mix } = require('./palette');
 const { makeRng, clamp, lerp, smoothstep, easeInOut, easeOutCubic, TAU } = require('../engine/util');
 const { makeGrainTile, roundRect } = require('../engine/draw');
+const { clampFont } = require('../engine/type');
 
 const W = 1920, H = 1080;
 
@@ -163,7 +164,7 @@ function buildTerritory(env) {
     tracker.add('fg', 'milestone_ticks');
     if (k % 5 === 0 && k < 30) {
       const lp = P(k * MI - MI * 0.5);
-      g.fillStyle = rgba(PAL.ink, 0.82); g.font = '600 15px "Inter"'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = rgba(PAL.ink, 0.82); g.font = clampFont('600 15px "Inter"'); g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(String(k), lp[0] + tx / tl * 22, lp[1] + ty / tl * 22 + (k < 15 ? -2 : 2));
       tracker.add('fg', 'milestone_labels');
     }
@@ -180,15 +181,15 @@ function buildTerritory(env) {
   g.fillStyle = PAL.parchment; g.fillRect(sbx, sby, miPx * 5, 6);
   g.fillStyle = PAL.parchmentShade; g.fillRect(sbx + miPx * 2.5, sby, miPx * 2.5, 6);
   for (let i = 0; i <= 5; i++) { g.fillStyle = PAL.parchment; g.fillRect(sbx + i * miPx - 1, sby - 5, 2, 16); }
-  g.fillStyle = PAL.goldPale; g.font = '600 15px "Inter"'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.fillStyle = PAL.goldPale; g.font = clampFont('600 15px "Inter"'); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   g.fillText('0', sbx - 2, sby - 8); g.fillText('5 mi', sbx + miPx * 5 - 20, sby - 8);
-  g.fillStyle = rgba(PAL.parchment, 0.8); g.font = 'italic 400 14px "EB Garamond Italic"'; g.fillText('approximate block scale', sbx + miPx * 5 + 16, sby + 4);
+  g.fillStyle = rgba(PAL.parchment, 0.8); g.font = clampFont('italic 400 14px "EB Garamond Italic"'); g.fillText('approximate block scale', sbx + miPx * 5 + 16, sby + 4);
   tracker.add('fg', 'scale_bar');
   g.restore(); // window clip
 
   mapFrame(g, 60, 60, 1860, 1020);
   // footer
-  g.fillStyle = rgba(PAL.inkSoft, 0.9); g.font = '600 19px "Inter"'; g.textAlign = 'right'; g.textBaseline = 'alphabetic';
+  g.fillStyle = rgba(PAL.inkSoft, 0.9); g.font = clampFont('600 19px "Inter"'); g.textAlign = 'right'; g.textBaseline = 'alphabetic';
   g.fillText('TERRITORY MAP · ILLUSTRATIVE FRONT LINE', 1770, 964);
   g.restore();
   return { layer, line, P, total, MI, closest: (pt) => { let best = 0, bd = 1e9; for (let d = 0; d <= total; d += 8) { const p = P(d); const dd = Math.hypot(p[0] - pt[0], p[1] - pt[1]); if (dd < bd) { bd = dd; best = d; } } return best; } };
@@ -228,8 +229,8 @@ function buildSurvey(env) {
   }
   // title
   g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-  g.fillStyle = PAL.parchment; g.font = '600 44px "EB Garamond"'; g.fillText('Surveying the front line', 140, 172);
-  g.fillStyle = rgba(PAL.parchment, 0.75); g.font = 'italic 500 23px "EB Garamond Italic"'; g.fillText('illustrative transect diagram · not to scale', 142, 204);
+  g.fillStyle = PAL.parchment; g.font = clampFont('600 44px "EB Garamond"'); g.fillText('Surveying the front line', 140, 172);
+  g.fillStyle = rgba(PAL.parchment, 0.75); g.font = clampFont('italic 500 23px "EB Garamond Italic"'); g.fillText('illustrative transect diagram · not to scale', 142, 204);
   // transect band
   const BX0 = 140, BX1 = 1780, BY0 = 330, BY1 = 600, CY = 465;
   const bandG = g.createLinearGradient(0, BY0, 0, BY1);
@@ -287,20 +288,20 @@ function buildSurvey(env) {
   // lower-left readout panel
   g.fillStyle = 'rgba(7,26,31,0.72)'; g.strokeStyle = rgba(PAL.goldPale, 0.45); g.lineWidth = 2;
   roundRect(g, 140, 660, 960, 280, 12); g.fill(); g.stroke();
-  g.fillStyle = rgba(PAL.parchment, 0.82); g.font = '600 22px "Inter"'; g.textAlign = 'left';
+  g.fillStyle = rgba(PAL.parchment, 0.82); g.font = clampFont('600 22px "Inter"'); g.textAlign = 'left';
   g.fillText('ESTIMATED CASUALTIES ALONG THIS FRONT LINE', 176, 702);
-  g.fillStyle = PAL.goldPale; g.font = '600 78px "EB Garamond"'; g.textAlign = 'left';
+  g.fillStyle = PAL.goldPale; g.font = clampFont('600 78px "EB Garamond"'); g.textAlign = 'left';
   g.fillText('≈ 30,000,000', 172, 796);
-  g.fillStyle = rgba(PAL.parchment, 0.86); g.font = 'italic 500 25px "EB Garamond Italic"'; g.fillText('workers a year, by researchers\u2019 estimate', 176, 838);
-  g.fillStyle = rgba(PAL.parchment, 0.55); g.font = '400 19px "Inter"'; g.fillText('published figures vary · a modelled estimate, not a census', 176, 900);
+  g.fillStyle = rgba(PAL.parchment, 0.86); g.font = clampFont('italic 500 25px "EB Garamond Italic"'); g.fillText('workers a year, by researchers\u2019 estimate', 176, 838);
+  g.fillStyle = rgba(PAL.parchment, 0.55); g.font = clampFont('400 19px "Inter"'); g.fillText('published figures vary · a modelled estimate, not a census', 176, 900);
   // estimate badge (pulsing outline)
   g.strokeStyle = rgba(PAL.overlayAmber, 0.9); g.lineWidth = 2.4; roundRect(g, 846, 674, 218, 40, 8); g.stroke();
-  g.fillStyle = PAL.overlayAmber; g.font = '600 20px "Inter"'; g.textAlign = 'center'; g.fillText('ESTIMATE', 955, 701);
+  g.fillStyle = PAL.overlayAmber; g.font = clampFont('600 20px "Inter"'); g.textAlign = 'center'; g.fillText('ESTIMATE', 955, 701);
   tracker.add('fg', 'estimate_badge');
   // lower-right tally sheet panel
   g.fillStyle = 'rgba(7,26,31,0.72)'; g.strokeStyle = rgba(PAL.overlayCyan, 0.4); g.lineWidth = 2;
   roundRect(g, 1140, 660, 640, 280, 12); g.fill(); g.stroke();
-  g.fillStyle = rgba(PAL.parchment, 0.82); g.font = '600 21px "Inter"'; g.textAlign = 'left'; g.fillText('FIELD TALLIES · ILLUSTRATIVE SAMPLE', 1168, 702);
+  g.fillStyle = rgba(PAL.parchment, 0.82); g.font = clampFont('600 21px "Inter"'); g.textAlign = 'left'; g.fillText('FIELD TALLIES · ILLUSTRATIVE SAMPLE', 1168, 702);
   // tally strokes (28 strokes in 7 groups of 4)
   for (let grp = 0; grp < 7; grp++) {
     const gx = 1180 + grp * 82, gy = 742 + (grp % 2) * 64;
@@ -311,7 +312,7 @@ function buildSurvey(env) {
     }
   }
   g.strokeStyle = rgba(PAL.parchment, 0.4); g.lineWidth = 1.4; g.beginPath(); g.moveTo(1168, 880); g.lineTo(1752, 880); g.stroke();
-  g.fillStyle = rgba(PAL.parchment, 0.55); g.font = 'italic 400 18px "EB Garamond Italic"'; g.fillText('each group = one sampling station at the border', 1168, 910);
+  g.fillStyle = rgba(PAL.parchment, 0.55); g.font = clampFont('italic 400 18px "EB Garamond Italic"'); g.fillText('each group = one sampling station at the border', 1168, 910);
   tracker.add('fg', 'tally_sheet');
   for (let i = 0; i < 12; i++) { // corner registration marks on the panels
     const cx = i < 6 ? 140 + (i % 2) * 940 : 1160 + (i % 2) * 600, cy = i % 2 === 0 ? 676 : 924;
@@ -414,7 +415,7 @@ function buildWarMap(env) {
     tracker.add('fg', 'parcel_stakes');
   }
   mapFrame(g, 60, 60, 1860, 1020);
-  g.fillStyle = rgba(PAL.inkSoft, 0.9); g.font = '600 19px "Inter"'; g.textAlign = 'right'; g.textBaseline = 'alphabetic';
+  g.fillStyle = rgba(PAL.inkSoft, 0.9); g.font = clampFont('600 19px "Inter"'); g.textAlign = 'right'; g.textBaseline = 'alphabetic';
   g.fillText('GENERIC WAR MAP · ILLUSTRATIVE', 1768, 960);
   g.restore();
   return { layer, tiles, TX0, TY0, TW, TH, COLS, ROWS };

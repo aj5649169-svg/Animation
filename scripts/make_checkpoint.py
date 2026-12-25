@@ -8,8 +8,9 @@ Usage:
       [--audio-reviewer UNVERIFIED] [--visual-reviewer "..."] [--evidence-link URL ...] \
       [--defect-json '[]'] [--blocking ""]
 PASS requires: master hash + ffprobe/decode evidence (from the manifest and qa_automated.json),
-a review proxy (review/<M>_proxy.mp4 + json), a Drive QA bundle (real ids/links; no video) and a
-written QA report qa/<M>/QA_<M>.md. The gate (src/gate.js) enforces all of this.
+a review proxy JSON review/<M>_proxy.json (no video in the repo; the proxy stays on the build
+machine and in Drive), a Drive QA bundle (real ids/links; no video) and a written QA report
+qa/<M>/QA_<M>.md. The gate (src/gate.js) enforces all of this.
 """
 import argparse, hashlib, json, os, subprocess, sys, time
 
@@ -86,24 +87,62 @@ def main():
         "audioBitrate": int(pa["bit_rate"]),
         "avDriftFrames": qa["checks"]["stream"].get("av_drift_frames"),
         "qaJson": {"path": f"qa/{a.minute}/qa_automated.json", "sha256": sha256(os.path.join(qa_dir, "qa_automated.json"))},
-        "note": "4K master stays local and private (contains private narration audio); its hash and ffprobe/decode evidence are the record. A watchable audio-free proxy is committed at review/.",
+        "note": "4K master stays local and private (contains private narration audio); its hash and ffprobe/decode evidence are the record. Proxy evidence is review/<M>_proxy.json; the preview video stays on the build machine and in Drive.",
     }
 
     review_proxy = None
-    if a.proxy:
-        pp = a.proxy if os.path.isabs(a.proxy) else os.path.join(ROOT, a.proxy)
-        if pp.endswith(".json"):
-            pj = json.load(open(pp))
-        else:
-            pj = json.load(open(os.path.join(ROOT, "review", f"{a.minute}_proxy.json")))
-        mp4 = os.path.join(ROOT, pj["path"])
+    proxy_rel = f"review/{a.minute}_proxy.json"
+    proxy_arg = a.proxy
+    if proxy_arg and proxy_arg.endswith(".mp4"):
+        sys.exit("RULES v4: a committed proxy mp4 is no longer accepted; pass review/%s_proxy.json" % a.minute)
+    if proxy_arg:
+        pp = proxy_arg if os.path.isabs(proxy_arg) else os.path.join(ROOT, proxy_arg)
+    else:
+        pp = os.path.join(ROOT, proxy_rel)
+    if os.path.exists(pp):
+        pj = json.load(open(pp))
+        jrel = "review/" + os.path.basename(pp)
+        errs = []
+        if pj.get("minute") != a.minute: errs.append("minute mismatch")
+        if pj.get("repoPath") is not None: errs.append("repoPath must be null (no video in the repo)")
+        if not pj.get("fileName"): errs.append("fileName missing")
+        if not (isinstance(pj.get("sha256"), str) and len(pj["sha256"]) == 64): errs.append("sha256 invalid")
+        if not (isinstance(pj.get("bytes"), (int, float)) and pj["bytes"] > 0): errs.append("bytes invalid")
+        if int(pj.get("width", 0)) != 1280 or int(pj.get("height", 0)) != 720: errs.append("size must be 1280x720")
+        if pj.get("fps") != "30/1" or pj.get("avgFps") != "30/1": errs.append("fps must be 30/1")
+        dur = (fr[1] - fr[0]) / 60.0
+        if abs(float(pj.get("durationSeconds", -1)) - dur) > 0.05: errs.append("durationSeconds mismatch")
+        if int(pj.get("frames", 0)) != dur * 30: errs.append("frames mismatch")
+        v = pj.get("video") or {}
+        if v.get("codec_name") != "h264" or int(v.get("width", 0)) != 1280 or int(v.get("height", 0)) != 720: errs.append("video ffprobe info invalid")
+        if v.get("r_frame_rate") != "30/1" or v.get("avg_frame_rate") != "30/1": errs.append("video ffprobe frame rate invalid")
+        if str(v.get("nb_read_frames")) != str(int(dur * 30)): errs.append("video ffprobe frame count invalid")
+        if pj.get("audioStreams") != 0 or pj.get("audio") != []: errs.append("audio stream info invalid (must be empty)")
+        d = pj.get("decode") or {}
+        if d.get("exitCode") != 0 or d.get("pass") is not True: errs.append("decode check did not pass")
+        if not (isinstance(pj.get("localPath"), str) and pj["localPath"].startswith("/")): errs.append("localPath must be absolute")
+        if not (isinstance(pj.get("driveFolderId"), str) and len(pj["driveFolderId"]) >= 10): errs.append("driveFolderId missing")
+        if os.path.exists(pj.get("localPath", "")):
+            if os.path.getsize(pj["localPath"]) != pj["bytes"]: errs.append("local proxy bytes mismatch")
+            if sha256(pj["localPath"]) != pj["sha256"]: errs.append("local proxy sha256 mismatch (wrong hash)")
+        for r in pj.get("fixedRangePreviews", []):
+            if int(r.get("width", 0)) != 1280 or int(r.get("height", 0)) != 720 or r.get("fps") != "30/1" or r.get("avgFps") != "30/1": errs.append("fixed-range preview facts invalid: " + str(r.get("label")))
+            if not ((r.get("decode") or {}).get("pass") is True and (r.get("decode") or {}).get("exitCode") == 0): errs.append("fixed-range preview decode failed: " + str(r.get("label")))
+            if int(r.get("audioStreams", -1)) != 0: errs.append("fixed-range preview must be audio-free")
+            if os.path.exists(r.get("localPath", "")):
+                if sha256(r["localPath"]) != r.get("sha256") or os.path.getsize(r["localPath"]) != r.get("bytes"): errs.append("fixed-range preview local hash mismatch: " + str(r.get("label")))
+        if errs:
+            sys.exit("invalid proxy JSON " + jrel + ": " + "; ".join(errs))
         review_proxy = {
-            "path": pj["path"], "sha256": sha256(mp4), "bytes": os.path.getsize(mp4),
-            "width": pj["width"], "height": pj["height"], "fps": pj["fps"], "frames": pj["frames"],
-            "codec": pj["codec"], "profile": pj.get("profile"), "pixFmt": pj.get("pixFmt"),
-            "audioStreams": pj["audioStreams"], "sizeUnder4MB": pj["bytes"] < 4000000,
-            "bitrateKbps": pj.get("bitrateKbps"), "passes": pj.get("passes"),
-            "note": "Audio-free review proxy committed on the branch; watch from GitHub. No video is uploaded to Drive and no Drive video link is claimed.",
+            "format": "proxy-json", "path": jrel, "jsonSha256": sha256(pp),
+            "fileName": pj["fileName"], "sha256": pj["sha256"], "bytes": pj["bytes"],
+            "durationSeconds": pj["durationSeconds"], "width": pj["width"], "height": pj["height"],
+            "fps": pj["fps"], "avgFps": pj["avgFps"], "frames": pj["frames"],
+            "video": pj["video"], "audio": pj["audio"], "audioStreams": pj["audioStreams"],
+            "decode": pj["decode"], "localPath": pj["localPath"],
+            "driveFolderId": pj["driveFolderId"], "driveFolderName": pj.get("driveFolderName"),
+            "fixedRangePreviews": pj.get("fixedRangePreviews", []),
+            "note": "RULES v4: proxy evidence JSON committed; the audio-free 1280x720 30 fps preview stays on the build machine and in Drive, never in the public repo.",
         }
 
     drive_bundle = []
@@ -146,7 +185,7 @@ def main():
 
     if a.status == "PASS":
         missing = []
-        if not review_proxy: missing.append("review proxy (--proxy)")
+        if not review_proxy: missing.append("review/<M>_proxy.json proxy evidence (--proxy)")
         if not drive_bundle: missing.append("Drive QA bundle (--drive-bundle)")
         if not qa_report: missing.append("QA report file " + qa_report_path)
         if qa.get("status") not in ("AUTOMATED_CHECKS_PASS_REVIEW_PENDING", "PASS"): missing.append("passing automated QA status")

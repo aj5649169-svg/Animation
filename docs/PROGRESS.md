@@ -146,10 +146,16 @@ ffmpeg -y -v error -ss <localSec> -i out/M05/M05.mp4 -vf crop=w:h:x:y -frames:v 
 # localSec = absolute seconds - 240; view qa/M05/contact_00_10.jpg … contact_50_60.jpg, frames/, crops/
 ```
 
-Proxy:
+Proxy and fix-check evidence (RULES v4 rule 10 amended 2026-12-26: no video in the public repo):
 ```bash
-node scripts/make_proxy.js --minute M05        # writes review/M05_proxy.mp4 + review/M05_proxy.json, <4 MB, no audio
+node scripts/make_fix_previews.js --minute M01     # 1280x720 30 fps fixed-range previews -> work/fix_previews/
+node scripts/make_proxy_v4.js --minute M01 --ranges work/fix_previews/M01_ranges.json
+#   builds work/proxies/M01_review_1280x720_30fps.mp4 (audio-free, build machine + Drive only)
+#   and writes review/M01_proxy.json (repoPath null, bytes, sha256, ffprobe facts, decode pass, localPath, driveFolderId, fixedRangePreviews)
+node src/qa_fixchecks.js --minute M01 --file out/M01/M01.mp4 --out qa/M01/fixchecks.json
 ```
+The audio-free proxy mp4 never goes into the repo; only `review/<M>_proxy.json` is committed. Old
+`review/M01…M04_proxy.mp4` stay as grandfathered legacy records.
 
 QA report, Drive bundle and checkpoint (copy the M04 templates in `work/`, which are local only):
 ```bash
