@@ -63,6 +63,16 @@ const PREVIEWS = {
     { item: 10, label: 'S103 plate moved bottom-left clear of the annotation label', startSeconds: 589.7, endSeconds: 592.5 },
     { item: 10, label: 'S104 volume chart labels scaled explicitly and inside the frame', startSeconds: 595.5, endSeconds: 598.5 },
   ],
+  M11: [
+    { item: 10, label: 'S106 plate moved bottom-left clear of the annotation label', startSeconds: 606.0, endSeconds: 609.0 },
+    { item: 10, label: 'S108 plate moved left clear of the map label', startSeconds: 620.2, endSeconds: 623.2 },
+  ],
+  M12: [
+    { item: 10, label: 'S115 planned shot: labels inside the frame, camera and action move', startSeconds: 661.0, endSeconds: 664.0 },
+  ],
+  M13: [
+    { item: 10, label: 'S126 planned shot: labels inside the frame, reticle and camera move', startSeconds: 721.0, endSeconds: 724.0 },
+  ],
 };
 
 function sha256(file) { return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'); }

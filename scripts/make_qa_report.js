@@ -17,6 +17,9 @@ const SHOTS = {
   M08: 'S78–S87, [25200, 28800) = 07:00.000–08:00.000',
   M09: 'S88–S95, [28800, 32400) = 08:00.000–09:00.000',
   M10: 'S96–S104, [32400, 36000) = 09:00.000–10:00.000',
+  M11: 'S105–S114, [36000, 39600) = 10:00.000–11:00.000',
+  M12: 'S115–S124, [39600, 43200) = 11:00.000–12:00.000',
+  M13: 'S126–S136, [43200, 46800) = 12:00.000–13:00.000',
 };
 
 const FIXES = {
@@ -67,6 +70,15 @@ const FIXES = {
   M10: [
     'Planned shots S96–S104 rendered at 4K60 through the planned-shot bridge. Label-layout pass: S99 and S103 title plates moved to bottom-left (y 880) so they clear the top annotation labels; overlay.chartVolume in S104 now scales its coordinates explicitly so "1,000,000 dead workers", "≈" and "a couple of standard trash bags" stay inside the frame. Audit after the moves: 27 frames, 96 labels, 0 overflow, 0 overlap.',
   ],
+  M11: [
+    'Planned shots S105–S114 rendered at 4K60 through the planned-shot bridge. Label-layout pass: S106 title plate moved bottom-left (y 880) clear of the top annotation; S108 title plate moved to x 1010 clear of the map label "30-mile front · one year of casualties". Audit after the moves: 30 frames, 87 labels, 0 overflow, 0 overlap.',
+  ],
+  M12: [
+    'Planned shots S115–S124 rendered at 4K60 through the planned-shot bridge. Label-layout audit before render: 30 frames, 81 labels, 0 overflow, 0 overlap.',
+  ],
+  M13: [
+    'Planned shots S126–S136 rendered at 4K60 through the planned-shot bridge. Label-layout audit before render: 33 frames, 97 labels, 0 overflow, 0 overlap.',
+  ],
 };
 
 // What the medium frozen-run findings mean, per minute and shot. Agent frame check 2026-12-26:
@@ -84,6 +96,12 @@ const FROZEN_NOTES = {
   },
   M09: {
     S92: 'short 0.33–0.43 s lulls within the S92 scaled-map push-in (1.00→1.06); the picture changes from start to end and is not a static hold.',
+  },
+  M11: {
+    S105: 'slow push-in 1.00→1.04 on the top-down sidewalk with tiny workers; the picture changes from start to end; flat pavement keeps the per-frame luma change under 0.08.',
+    S107: 'short 0.5 s lulls in the S107 volume diagram while the handheld drift moves over the dark backdrop; the picture changes from start to end.',
+    S110: 'short 0.4 s lull inside the S110 fallen-pile close-up; the camera push and scavengers keep the picture moving.',
+    S113: 'short 0.5–0.7 s lulls inside the S113 refuse-chamber push-in while the carrier moves slowly; the picture changes from start to end.',
   },
   M10: {
     S96: 'short 0.35 s lull inside the S96 diagram; handheld drift and the front-line action keep the picture moving.',

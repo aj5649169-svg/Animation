@@ -1,0 +1,387 @@
+{
+  "minute": "M11",
+  "fps": 60,
+  "shots": [
+    {
+      "shotId": "S105",
+      "startFrame": 36000,
+      "endFrame": 36300,
+      "start": 600,
+      "end": 605,
+      "title": "Thirty million a year: counter and estimate badge over the city sidewalk",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 101,
+          "families": {
+            "crack_spine": 1,
+            "hairline_cracks": 18,
+            "weeds": 21,
+            "mineral_chips": 30,
+            "leaf_litter": 22,
+            "damp_stains": 8,
+            "landmark_pebble": 1
+          }
+        },
+        "background": {
+          "total": 66,
+          "families": {
+            "concrete_grain": 1,
+            "slab_seams": 5,
+            "aggregate_patches": 16,
+            "upper_hairlines": 12,
+            "seam_moss": 10,
+            "gum_spots": 8,
+            "slab_stains": 8,
+            "seam_weeds": 6
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S106",
+      "startFrame": 36300,
+      "endFrame": 36660,
+      "start": 605,
+      "end": 611,
+      "title": "Why not tripping over bodies? A worker is smaller than a sidewalk grain",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 155,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "water_beads": 22,
+            "moss_tufts": 24,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S107",
+      "startFrame": 36660,
+      "endFrame": 37188,
+      "start": 611,
+      "end": 619.8,
+      "title": "A million dead workers fill about two standard trash bags: volume gauge",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S108",
+      "startFrame": 37188,
+      "endFrame": 37530,
+      "start": 619.8,
+      "end": 625.5,
+      "title": "Spread across a 30-mile border over a whole year, the bags occupy a thin band",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 119,
+          "families": {
+            "mile_ticks": 31,
+            "body_specks": 64,
+            "soil_pebbles": 20,
+            "year_marks": 4
+          }
+        },
+        "background": {
+          "total": 73,
+          "families": {
+            "grid_lines": 18,
+            "soil_strata": 18,
+            "panel_frame": 1,
+            "corner_marks": 4,
+            "gauge_ticks": 22,
+            "datum_bands": 6,
+            "paper_grain": 1,
+            "legend_swatches": 3
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S109",
+      "startFrame": 37530,
+      "endFrame": 37860,
+      "start": 625.5,
+      "end": 631,
+      "title": "Body density is far too low to visibly alter the landscape",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 109,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S110",
+      "startFrame": 37860,
+      "endFrame": 38280,
+      "start": 631,
+      "end": 638,
+      "title": "Bodies do not sit there: a fallen pile draws the first scavenger",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 102,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22
+          }
+        },
+        "background": {
+          "total": 264,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S111",
+      "startFrame": 38280,
+      "endFrame": 38700,
+      "start": 638,
+      "end": 645,
+      "title": "Spiders, beetles, centipedes and birds move in to scavenge the battlefield",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 102,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22
+          }
+        },
+        "background": {
+          "total": 264,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S112",
+      "startFrame": 38700,
+      "endFrame": 39090,
+      "start": 645,
+      "end": 651.5,
+      "title": "Casualties feed the local food web; worker carriers clean up the rest",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S113",
+      "startFrame": 39090,
+      "endFrame": 39390,
+      "start": 651.5,
+      "end": 656.5,
+      "title": "Workers drag the dead deep underground into refuse chambers",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 68,
+          "families": {
+            "root_fibres": 26,
+            "chamber_wall_pebbles": 10,
+            "hanging_root_tips": 10,
+            "tunnel_roots": 6,
+            "chamber_crumbs": 14,
+            "tunnel": 2
+          }
+        },
+        "background": {
+          "total": 81,
+          "families": {
+            "soil_grain": 1,
+            "soil_strata": 8,
+            "pebbles": 48,
+            "root_nodules": 10,
+            "buried_leaf_fragments": 8,
+            "mineral_veins": 6
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S114",
+      "startFrame": 39390,
+      "endFrame": 39600,
+      "start": 656.5,
+      "end": 660,
+      "title": "Refuse chambers decompose safely away from the main colony",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 68,
+          "families": {
+            "root_fibres": 26,
+            "chamber_wall_pebbles": 10,
+            "hanging_root_tips": 10,
+            "tunnel_roots": 6,
+            "chamber_crumbs": 14,
+            "tunnel": 2
+          }
+        },
+        "background": {
+          "total": 81,
+          "families": {
+            "soil_grain": 1,
+            "soil_strata": 8,
+            "pebbles": 48,
+            "root_nodules": 10,
+            "buried_leaf_fragments": 8,
+            "mineral_veins": 6
+          }
+        },
+        "pass": true
+      }
+    }
+  ]
+}
