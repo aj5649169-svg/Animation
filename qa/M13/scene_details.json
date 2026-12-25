@@ -1,0 +1,421 @@
+{
+  "minute": "M13",
+  "fps": 60,
+  "shots": [
+    {
+      "shotId": "S126",
+      "startFrame": 43200,
+      "endFrame": 43560,
+      "start": 720,
+      "end": 726,
+      "title": "Every clone shares the same weakness: one target reticle over the global network",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 118,
+          "families": {
+            "route_arcs": 35,
+            "port_nodes": 36,
+            "traveling_worker_glyphs": 20,
+            "frame_ticks": 24,
+            "compass_rose": 1,
+            "legend_symbols": 2
+          }
+        },
+        "background": {
+          "total": 204,
+          "families": {
+            "ocean_wave_hatches": 26,
+            "continent_hatches": 54,
+            "coastal_stipple": 36,
+            "mountain_glyphs": 36,
+            "forest_glyphs": 24,
+            "river_lines": 12,
+            "graticule_lines": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S127",
+      "startFrame": 43560,
+      "endFrame": 43920,
+      "start": 726,
+      "end": 732,
+      "title": "A hypothetical pathogen evolves past the colony defences; conceptual fungus overlay",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 109,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S128",
+      "startFrame": 43920,
+      "endFrame": 44220,
+      "start": 732,
+      "end": 737,
+      "title": "Nothing stops it: the hypothetical spread crosses the whole network unchecked",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 118,
+          "families": {
+            "route_arcs": 35,
+            "port_nodes": 36,
+            "traveling_worker_glyphs": 20,
+            "frame_ticks": 24,
+            "compass_rose": 1,
+            "legend_symbols": 2
+          }
+        },
+        "background": {
+          "total": 204,
+          "families": {
+            "ocean_wave_hatches": 26,
+            "continent_hatches": 54,
+            "coastal_stipple": 36,
+            "mountain_glyphs": 36,
+            "forest_glyphs": 24,
+            "river_lines": 12,
+            "graticule_lines": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S129",
+      "startFrame": 44220,
+      "endFrame": 44610,
+      "start": 737,
+      "end": 743.5,
+      "title": "Ants share food, groom each other and move freely between nests: contagion pathway",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S130",
+      "startFrame": 44610,
+      "endFrame": 44940,
+      "start": 743.5,
+      "end": 749,
+      "title": "A theoretical collapse in months: timeline marker with explicit scenario framing",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S131",
+      "startFrame": 44940,
+      "endFrame": 45270,
+      "start": 749,
+      "end": 754.5,
+      "title": "Strongest trait becomes the fatal flaw: barcode versus shield comparison",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 224,
+          "families": {
+            "corner_brackets": 24,
+            "frame_ticks": 48,
+            "orbit_dots": 40,
+            "scale_ticks": 80,
+            "ring_ticks": 32
+          }
+        },
+        "background": {
+          "total": 202,
+          "families": {
+            "grain": 2,
+            "light_rays": 24,
+            "star_dust": 120,
+            "dust_bands": 24,
+            "contour_arcs": 32
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S132",
+      "startFrame": 45270,
+      "endFrame": 45630,
+      "start": 754.5,
+      "end": 760.5,
+      "title": "While no super-fungus appears, the ants keep causing damage across habitats",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 82,
+          "families": {
+            "dry_grass": 30,
+            "stones": 26,
+            "shrubs": 10,
+            "crack_lines": 16
+          }
+        },
+        "background": {
+          "total": 68,
+          "families": {
+            "soft_clouds": 6,
+            "hills": 3,
+            "distant_scrub": 10,
+            "horizon_rocks": 8,
+            "distant_stalks": 10,
+            "erosion_lines": 8,
+            "soil_grain": 1,
+            "soil_patches": 12,
+            "pebble_drifts": 10
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S133",
+      "startFrame": 45630,
+      "endFrame": 45960,
+      "start": 760.5,
+      "end": 766,
+      "title": "Collateral damage: the spread overruns native ground and native workers retreat",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 102,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22
+          }
+        },
+        "background": {
+          "total": 264,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S134",
+      "startFrame": 45960,
+      "endFrame": 46260,
+      "start": 766,
+      "end": 771,
+      "title": "In a new area Argentine ants displace native ant species",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 102,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22
+          }
+        },
+        "background": {
+          "total": 264,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S135",
+      "startFrame": 46260,
+      "endFrame": 46530,
+      "start": 771,
+      "end": 775.5,
+      "title": "Massive ripple effects: concentric rings spread out from the invaded patch",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 129,
+          "families": {
+            "route_lines": 14,
+            "survey_crosses": 34,
+            "border_ticks": 18,
+            "frame_ticks": 24,
+            "route_nodes": 14,
+            "frame_ticks_bottom": 24,
+            "compass_rose": 1
+          }
+        },
+        "background": {
+          "total": 332,
+          "families": {
+            "ocean_engraving": 30,
+            "relief_hatching": 52,
+            "mountain_glyphs": 70,
+            "river_lines": 13,
+            "forest_glyphs": 45,
+            "contour_lines": 39,
+            "coastal_stipple": 65,
+            "city_dots": 18
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S136",
+      "startFrame": 46530,
+      "endFrame": 46800,
+      "start": 775.5,
+      "end": 780,
+      "title": "The ripple reaches chaparral specialists: native harvester workers on dry ground",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 82,
+          "families": {
+            "dry_grass": 30,
+            "stones": 26,
+            "shrubs": 10,
+            "crack_lines": 16
+          }
+        },
+        "background": {
+          "total": 68,
+          "families": {
+            "soft_clouds": 6,
+            "hills": 3,
+            "distant_scrub": 10,
+            "horizon_rocks": 8,
+            "distant_stalks": 10,
+            "erosion_lines": 8,
+            "soil_grain": 1,
+            "soil_patches": 12,
+            "pebble_drifts": 10
+          }
+        },
+        "pass": true
+      }
+    }
+  ]
+}

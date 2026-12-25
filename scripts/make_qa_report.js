@@ -97,6 +97,12 @@ const FROZEN_NOTES = {
   M09: {
     S92: 'short 0.33–0.43 s lulls within the S92 scaled-map push-in (1.00→1.06); the picture changes from start to end and is not a static hold.',
   },
+  M13: {
+    S129: 'short 0.45 s lull in the S129 diagram; handheld drift and the action.meet ants keep the picture moving.',
+    S130: '1.5 s lull in the S130 theoretical timeline; the camera push 1.00→1.04 and the timeline progress move the picture from start to end.',
+    S131: 'deliberate hold: still split-screen comparison (barcode and strength chart beside diversity chart and meter, title plate); start and end frames match, no action move is intended in this 5.5 s shot.',
+    S136: 'slow push-in 1.00→1.05 on the chaparral set with two harvester workers; the picture changes from start to end; flat dry ground keeps the per-frame luma change under 0.08.',
+  },
   M12: {
     S115: 'deliberate hold: still split-screen comparison (underground refuse chamber beside a clean sidewalk, title plate); start and end frames match, no action move is intended in this 7 s shot.',
     S117: 'short 0.33–0.55 s lulls inside the S117 world-map push-in (1.00→1.05); the picture changes from start to end and is not a static hold.',

@@ -1,0 +1,572 @@
+{
+  "minute": "M13",
+  "file": "out/M13/M13.mp4",
+  "checkedAt": "2026-12-25T23:33:03.473Z",
+  "expected": {
+    "frames": 3600,
+    "duration": 60,
+    "fps": "60/1",
+    "width": 3840,
+    "height": 2160,
+    "codec": "h264 High@5.2 yuv420p + AAC stereo 48 kHz"
+  },
+  "checks": {
+    "stream": {
+      "codec_h264": true,
+      "profile_high": true,
+      "level_5_2": true,
+      "width_3840": true,
+      "height_2160": true,
+      "pix_fmt_yuv420p": true,
+      "r_frame_rate_60": true,
+      "avg_frame_rate_60": true,
+      "frame_count": true,
+      "duration": true,
+      "color_bt709": true,
+      "codec_aac": true,
+      "sample_rate_48000": true,
+      "stereo": true,
+      "av_drift_frames": 0,
+      "av_drift_within_one_frame": true
+    },
+    "full_decode": {
+      "exitCode": 0,
+      "stderr": "",
+      "pass": true
+    },
+    "pts": {
+      "frames": 3600,
+      "monotonic": true,
+      "minGap": 0.016666,
+      "maxGap": 0.016667,
+      "maxDeviationFrom_1_60": 0.000001,
+      "pass": true
+    },
+    "motion": {
+      "framesAnalyzed": 3600,
+      "meanLumaMin": 49.43,
+      "meanLumaMax": 138.15,
+      "diffMedian": 0.113,
+      "diffMin": 0.003,
+      "diffMax": 90.666,
+      "blackFrames": 0,
+      "frozenRuns": [
+        {
+          "startFrame": 1098,
+          "endFrame": 1124,
+          "seconds": 0.45
+        },
+        {
+          "startFrame": 1410,
+          "endFrame": 1499,
+          "seconds": 1.5
+        },
+        {
+          "startFrame": 1500,
+          "endFrame": 1619,
+          "seconds": 2
+        },
+        {
+          "startFrame": 1620,
+          "endFrame": 1739,
+          "seconds": 2
+        },
+        {
+          "startFrame": 1740,
+          "endFrame": 1799,
+          "seconds": 1
+        },
+        {
+          "startFrame": 1800,
+          "endFrame": 1919,
+          "seconds": 2
+        },
+        {
+          "startFrame": 1920,
+          "endFrame": 2069,
+          "seconds": 2.5
+        },
+        {
+          "startFrame": 3330,
+          "endFrame": 3419,
+          "seconds": 1.5
+        },
+        {
+          "startFrame": 3420,
+          "endFrame": 3539,
+          "seconds": 2
+        },
+        {
+          "startFrame": 3540,
+          "endFrame": 3599,
+          "seconds": 1
+        }
+      ],
+      "abruptJumps": [
+        {
+          "frame": 360,
+          "diff": 80.66
+        },
+        {
+          "frame": 720,
+          "diff": 76.39
+        },
+        {
+          "frame": 1020,
+          "diff": 64.56
+        },
+        {
+          "frame": 2070,
+          "diff": 90.67
+        },
+        {
+          "frame": 2430,
+          "diff": 49.59
+        },
+        {
+          "frame": 2760,
+          "diff": 31.88
+        },
+        {
+          "frame": 3060,
+          "diff": 85.72
+        },
+        {
+          "frame": 3330,
+          "diff": 73.1
+        }
+      ],
+      "jumpsOver28": 8,
+      "unexpectedJumps": []
+    },
+    "fixChecks": {
+      "thresholds": {
+        "blackBandMean": 16,
+        "minContentCentre": 50,
+        "blobMaxFraction": 0.016,
+        "darkLuma": 58,
+        "skyMinEdgeFraction": 0.012,
+        "skyMinStd": 18,
+        "sampleWidth": 320,
+        "sampleHeight": 180
+      },
+      "partialBlackBand": {
+        "pass": true,
+        "framesChecked": 109,
+        "hits": [],
+        "hitCount": 0,
+        "ranges": [
+          "S126 720.00-726.00",
+          "S127 726.00-732.00",
+          "S128 732.00-737.00",
+          "S129 737.00-743.50",
+          "S130 743.50-749.00",
+          "S132 754.50-760.50",
+          "S133 760.50-766.00",
+          "S134 766.00-771.00",
+          "S135 771.00-775.50",
+          "S136 775.50-780.00"
+        ]
+      },
+      "crowdLayout": {
+        "pass": true,
+        "skipped": true,
+        "error": null,
+        "shots": [],
+        "samplesChecked": 0,
+        "maxWorkers": 0,
+        "sampled": [],
+        "hits": [],
+        "hitCount": 0,
+        "note": "Planned shot templates draw multi-ant actions through shared assets and do not expose crowdAt; no crowd layout assertion for this minute."
+      },
+      "labelSize": {
+        "pass": true,
+        "checked": 33,
+        "minDesignPx": 56,
+        "minAt360EmPx": 10.5,
+        "minAt1080Px": 56,
+        "violations": [],
+        "violationCount": 0,
+        "framesDrawn": 33
+      },
+      "labelLayout": {
+        "pass": true,
+        "checked": 97,
+        "framesChecked": 33,
+        "overflowCount": 0,
+        "overlapCount": 0,
+        "overflow": [],
+        "overlaps": [],
+        "note": "Per sampled frame: every label box stays inside 1920x1080 (5 px margin) and no two labels overlap by more than 25% of the smaller box.",
+        "framesDrawn": 33
+      },
+      "emptySky": {
+        "pass": true,
+        "skipped": true,
+        "reason": "no item-11 times in this minute"
+      },
+      "pass": true
+    }
+  },
+  "issues": [
+    {
+      "severity": "medium",
+      "stage": "picture",
+      "detail": "frozen runs >=0.33s: [{\"startFrame\":1098,\"endFrame\":1124,\"seconds\":0.45},{\"startFrame\":1410,\"endFrame\":1499,\"seconds\":1.5},{\"startFrame\":1500,\"endFrame\":1619,\"seconds\":2},{\"startFrame\":1620,\"endFrame\":1739,\"seconds\":2},{\"startFrame\":1740,\"endFrame\":1799,\"seconds\":1},{\"startFrame\":1800,\"endFrame\":1919,\"seconds\":2},{\"startFrame\":1920,\"endFrame\":2069,\"seconds\":2.5},{\"startFrame\":3330,\"endFrame\":3419,\"seconds\":1.5},{\"startFrame\":3420,\"endFrame\":3539,\"seconds\":2},{\"startFrame\":3540,\"endFrame\":3599,\"seconds\":1}]"
+    }
+  ],
+  "flags": {},
+  "probe": {
+    "video": {
+      "index": 0,
+      "codec_name": "h264",
+      "profile": "High",
+      "codec_type": "video",
+      "width": 3840,
+      "height": 2160,
+      "pix_fmt": "yuv420p",
+      "level": 52,
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "r_frame_rate": "60/1",
+      "avg_frame_rate": "60/1",
+      "duration": "60.000000",
+      "bit_rate": "10607707",
+      "nb_read_frames": "3600"
+    },
+    "audio": {
+      "index": 1,
+      "codec_name": "aac",
+      "profile": "LC",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "duration": "60.000000",
+      "bit_rate": "200409",
+      "nb_read_frames": "2813"
+    }
+  },
+  "contactSheets": [
+    "qa/M13/contact_00_10.jpg",
+    "qa/M13/contact_10_20.jpg",
+    "qa/M13/contact_20_30.jpg",
+    "qa/M13/contact_30_40.jpg",
+    "qa/M13/contact_40_50.jpg",
+    "qa/M13/contact_50_60.jpg"
+  ],
+  "boundaryFrames": [
+    {
+      "shot": "S126",
+      "label": "first",
+      "frame": 43200,
+      "time": 0,
+      "file": "qa/M13/frames/S126_first_f043200.jpg"
+    },
+    {
+      "shot": "S126",
+      "label": "mid",
+      "frame": 43380,
+      "time": 3,
+      "file": "qa/M13/frames/S126_mid_f043380.jpg"
+    },
+    {
+      "shot": "S126",
+      "label": "last",
+      "frame": 43559,
+      "time": 5.983,
+      "file": "qa/M13/frames/S126_last_f043559.jpg"
+    },
+    {
+      "shot": "S127",
+      "label": "first",
+      "frame": 43560,
+      "time": 6,
+      "file": "qa/M13/frames/S127_first_f043560.jpg"
+    },
+    {
+      "shot": "S127",
+      "label": "mid",
+      "frame": 43740,
+      "time": 9,
+      "file": "qa/M13/frames/S127_mid_f043740.jpg"
+    },
+    {
+      "shot": "S127",
+      "label": "last",
+      "frame": 43919,
+      "time": 11.983,
+      "file": "qa/M13/frames/S127_last_f043919.jpg"
+    },
+    {
+      "shot": "S128",
+      "label": "first",
+      "frame": 43920,
+      "time": 12,
+      "file": "qa/M13/frames/S128_first_f043920.jpg"
+    },
+    {
+      "shot": "S128",
+      "label": "mid",
+      "frame": 44070,
+      "time": 14.5,
+      "file": "qa/M13/frames/S128_mid_f044070.jpg"
+    },
+    {
+      "shot": "S128",
+      "label": "last",
+      "frame": 44219,
+      "time": 16.983,
+      "file": "qa/M13/frames/S128_last_f044219.jpg"
+    },
+    {
+      "shot": "S129",
+      "label": "first",
+      "frame": 44220,
+      "time": 17,
+      "file": "qa/M13/frames/S129_first_f044220.jpg"
+    },
+    {
+      "shot": "S129",
+      "label": "mid",
+      "frame": 44415,
+      "time": 20.25,
+      "file": "qa/M13/frames/S129_mid_f044415.jpg"
+    },
+    {
+      "shot": "S129",
+      "label": "last",
+      "frame": 44609,
+      "time": 23.483,
+      "file": "qa/M13/frames/S129_last_f044609.jpg"
+    },
+    {
+      "shot": "S130",
+      "label": "first",
+      "frame": 44610,
+      "time": 23.5,
+      "file": "qa/M13/frames/S130_first_f044610.jpg"
+    },
+    {
+      "shot": "S130",
+      "label": "mid",
+      "frame": 44775,
+      "time": 26.25,
+      "file": "qa/M13/frames/S130_mid_f044775.jpg"
+    },
+    {
+      "shot": "S130",
+      "label": "last",
+      "frame": 44939,
+      "time": 28.983,
+      "file": "qa/M13/frames/S130_last_f044939.jpg"
+    },
+    {
+      "shot": "S131",
+      "label": "first",
+      "frame": 44940,
+      "time": 29,
+      "file": "qa/M13/frames/S131_first_f044940.jpg"
+    },
+    {
+      "shot": "S131",
+      "label": "mid",
+      "frame": 45105,
+      "time": 31.75,
+      "file": "qa/M13/frames/S131_mid_f045105.jpg"
+    },
+    {
+      "shot": "S131",
+      "label": "last",
+      "frame": 45269,
+      "time": 34.483,
+      "file": "qa/M13/frames/S131_last_f045269.jpg"
+    },
+    {
+      "shot": "S132",
+      "label": "first",
+      "frame": 45270,
+      "time": 34.5,
+      "file": "qa/M13/frames/S132_first_f045270.jpg"
+    },
+    {
+      "shot": "S132",
+      "label": "mid",
+      "frame": 45450,
+      "time": 37.5,
+      "file": "qa/M13/frames/S132_mid_f045450.jpg"
+    },
+    {
+      "shot": "S132",
+      "label": "last",
+      "frame": 45629,
+      "time": 40.483,
+      "file": "qa/M13/frames/S132_last_f045629.jpg"
+    },
+    {
+      "shot": "S133",
+      "label": "first",
+      "frame": 45630,
+      "time": 40.5,
+      "file": "qa/M13/frames/S133_first_f045630.jpg"
+    },
+    {
+      "shot": "S133",
+      "label": "mid",
+      "frame": 45795,
+      "time": 43.25,
+      "file": "qa/M13/frames/S133_mid_f045795.jpg"
+    },
+    {
+      "shot": "S133",
+      "label": "last",
+      "frame": 45959,
+      "time": 45.983,
+      "file": "qa/M13/frames/S133_last_f045959.jpg"
+    },
+    {
+      "shot": "S134",
+      "label": "first",
+      "frame": 45960,
+      "time": 46,
+      "file": "qa/M13/frames/S134_first_f045960.jpg"
+    },
+    {
+      "shot": "S134",
+      "label": "mid",
+      "frame": 46110,
+      "time": 48.5,
+      "file": "qa/M13/frames/S134_mid_f046110.jpg"
+    },
+    {
+      "shot": "S134",
+      "label": "last",
+      "frame": 46259,
+      "time": 50.983,
+      "file": "qa/M13/frames/S134_last_f046259.jpg"
+    },
+    {
+      "shot": "S135",
+      "label": "first",
+      "frame": 46260,
+      "time": 51,
+      "file": "qa/M13/frames/S135_first_f046260.jpg"
+    },
+    {
+      "shot": "S135",
+      "label": "mid",
+      "frame": 46395,
+      "time": 53.25,
+      "file": "qa/M13/frames/S135_mid_f046395.jpg"
+    },
+    {
+      "shot": "S135",
+      "label": "last",
+      "frame": 46529,
+      "time": 55.483,
+      "file": "qa/M13/frames/S135_last_f046529.jpg"
+    },
+    {
+      "shot": "S136",
+      "label": "first",
+      "frame": 46530,
+      "time": 55.5,
+      "file": "qa/M13/frames/S136_first_f046530.jpg"
+    },
+    {
+      "shot": "S136",
+      "label": "mid",
+      "frame": 46665,
+      "time": 57.75,
+      "file": "qa/M13/frames/S136_mid_f046665.jpg"
+    },
+    {
+      "shot": "S136",
+      "label": "last",
+      "frame": 46799,
+      "time": 59.983,
+      "file": "qa/M13/frames/S136_last_f046799.jpg"
+    }
+  ],
+  "sha256": "aceaf439252df3ed4e772a0cc23ea15c4aa9f1bd7eea3023ca501ddbc745ff69",
+  "bytes": 81150221,
+  "sceneDetails": [
+    {
+      "shotId": "S126",
+      "pass": true,
+      "fg": 118,
+      "bg": 204
+    },
+    {
+      "shotId": "S127",
+      "pass": true,
+      "fg": 109,
+      "bg": 217
+    },
+    {
+      "shotId": "S128",
+      "pass": true,
+      "fg": 118,
+      "bg": 204
+    },
+    {
+      "shotId": "S129",
+      "pass": true,
+      "fg": 112,
+      "bg": 101
+    },
+    {
+      "shotId": "S130",
+      "pass": true,
+      "fg": 112,
+      "bg": 101
+    },
+    {
+      "shotId": "S131",
+      "pass": true,
+      "fg": 224,
+      "bg": 202
+    },
+    {
+      "shotId": "S132",
+      "pass": true,
+      "fg": 82,
+      "bg": 68
+    },
+    {
+      "shotId": "S133",
+      "pass": true,
+      "fg": 102,
+      "bg": 264
+    },
+    {
+      "shotId": "S134",
+      "pass": true,
+      "fg": 102,
+      "bg": 264
+    },
+    {
+      "shotId": "S135",
+      "pass": true,
+      "fg": 129,
+      "bg": 332
+    },
+    {
+      "shotId": "S136",
+      "pass": true,
+      "fg": 82,
+      "bg": 68
+    }
+  ],
+  "humanReview": {
+    "listenedToFullMinute": "UNVERIFIED (agent cannot listen; automated audio checks only)",
+    "audioCueAlignmentByEye": "REVIEW REQUIRED",
+    "labelLegibilityAt360px": "REVIEW REQUIRED",
+    "contactSheetReview": "REVIEW REQUIRED",
+    "boundaryFramesReview": "REVIEW REQUIRED"
+  },
+  "status": "AUTOMATED_CHECKS_PASS_REVIEW_PENDING"
+}
