@@ -131,3 +131,51 @@ test('empty sky: flat gradient sky fails, sky with clouds/trees passes', () => {
   assert.equal(fix.evaluateEmptySky([{ t: 1, gray: flat, w, h }]).pass, false);
   assert.equal(fix.evaluateEmptySky([{ t: 1, gray: rich, w, h }]).pass, true);
 });
+
+test('drawText: non-object 5th argument throws (old positional signature is rejected)', () => {
+  const { drawText } = require('../src/engine/draw.js');
+  const ctx = createCanvas(64, 64).getContext('2d');
+  assert.throws(() => drawText(ctx, 'label', 10, 20, '700 34px "Inter"'), /options object as the 5th argument/);
+  assert.throws(() => drawText(ctx, 'label', 10, 20, '#EAF6F4'), /options object as the 5th argument/);
+  assert.throws(() => drawText(ctx, 'label', 10, 20, null), /options object as the 5th argument/);
+  assert.throws(() => drawText(ctx, 'label', 10, 20, ['x']), /options object as the 5th argument/);
+  assert.doesNotThrow(() => drawText(ctx, 'label', 10, 20, { font: '700 20px "Inter"', fill: '#000' }));
+});
+
+test('drawText: every call in src/ passes an options object as the 5th argument', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const files = [];
+  (function walk(dir) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walk(p); else if (ent.name.endsWith('.js')) files.push(p);
+    }
+  })(path.join(process.cwd(), 'src'));
+  const bad = [];
+  for (const f of files) {
+    const s = fs.readFileSync(f, 'utf8');
+    let i = 0;
+    while ((i = s.indexOf('drawText(', i)) >= 0) {
+      if (/function\s+$/.test(s.slice(Math.max(0, i - 12), i))) { i += 9; continue; }
+      let j = i + 9, depth = 1, cur = '', q = null; const args = [];
+      for (; j < s.length && depth > 0; j++) {
+        const c = s[j];
+        if (q) { cur += c; if (c === '\\') { cur += s[++j]; continue; } if (c === q) q = null; continue; }
+        if (c === "'" || c === '"' || c === '`') { q = c; cur += c; continue; }
+        if (c === '(' || c === '[' || c === '{') { depth++; cur += c; continue; }
+        if (c === ')' || c === ']' || c === '}') { depth--; if (depth === 0) { args.push(cur.trim()); break; } cur += c; continue; }
+        if (c === ',' && depth === 1) { args.push(cur.trim()); cur = ''; continue; }
+        cur += c;
+      }
+      if (args.length >= 5) {
+        const a5 = args[4];
+        if (!(a5.startsWith('{') || a5.startsWith('...') || a5 === 'undefined' || a5 === 'opt')) {
+          bad.push(`${path.relative(process.cwd(), f)}: ${a5.slice(0, 40)}`);
+        }
+      }
+      i = j;
+    }
+  }
+  assert.deepEqual(bad, []);
+});

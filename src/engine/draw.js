@@ -76,6 +76,9 @@ function drawText(ctx, text, x, y, opt = {}) {
   if (typeof x !== 'number' || typeof y !== 'number' || !Number.isFinite(x) || !Number.isFinite(y)) {
     throw new TypeError(`drawText(${JSON.stringify(String(text))}) requires finite numeric x, y — got x=${JSON.stringify(x)}, y=${typeof y}`);
   }
+  if (opt === null || typeof opt !== 'object' || Array.isArray(opt)) {
+    throw new TypeError(`drawText(${JSON.stringify(String(text))}) requires an options object as the 5th argument — got ${opt === null ? 'null' : Array.isArray(opt) ? 'array' : typeof opt}. Use drawText(ctx, text, x, y, { font, fill, align, ... }).`);
+  }
   const { font = '400 32px "EB Garamond"', fill = PAL.ink, alpha = 1, align = 'left', baseline = 'alphabetic',
     tracking = 0, stroke = null, strokeWidth = 2, shadow = null, rotate = 0 } = opt;
   const baseFont = opt.min === 0 ? font : clampFont(font, opt.min || undefined);

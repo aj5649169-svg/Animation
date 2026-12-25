@@ -217,7 +217,7 @@ function buildS48(env) {
         ctx.save(); ctx.globalAlpha = 0.85 * a;
         ctx.fillStyle = 'rgba(13,41,48,0.55)'; roundRect(ctx, b.x, b.y + 6 * Math.sin(TAU * 0.4 * t + i), b.w, b.h, 30); ctx.fill();
         ctx.strokeStyle = rgba(cyan, 0.85); ctx.lineWidth = 4; roundRect(ctx, b.x, b.y + 6 * Math.sin(TAU * 0.4 * t + i), b.w, b.h, 30); ctx.stroke();
-        drawText(ctx, b.label, b.x + b.w / 2, b.y + b.h / 2 + 6 * Math.sin(TAU * 0.4 * t + i), '700 34px "Inter"', '#EAF6F4', 'center');
+        drawText(ctx, b.label, b.x + b.w / 2, b.y + b.h / 2 + 6 * Math.sin(TAU * 0.4 * t + i), { font: '700 34px "Inter"', fill: '#EAF6F4', align: 'center' });
         ctx.restore();
       }
       const origin = [700, 640];
@@ -328,7 +328,7 @@ function buildS50(env) {
       ctx.strokeStyle = 'rgba(230,220,196,0.9)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(tx - 34, 836); ctx.lineTo(tx - 34, ty); ctx.stroke();
       ctx.fillStyle = 'rgba(245,223,172,0.95)'; roundRect(ctx, tx - 34, ty - 14, 66, 30, 6); ctx.fill();
       ctx.strokeStyle = rgba(clay, 0.9); ctx.lineWidth = 3; roundRect(ctx, tx - 34, ty - 14, 66, 30, 6); ctx.stroke();
-      ctx.fillStyle = '#5C3A1E'; drawText(ctx, 'CA', tx - 1, ty + 8, '700 22px "Inter"', '#5C3A1E', 'center');
+      ctx.fillStyle = '#5C3A1E'; drawText(ctx, 'CA', tx - 1, ty + 8, { font: '700 22px "Inter"', fill: '#5C3A1E', align: 'center' });
       scatter(ctx, pebbles, t, '#8A7658', 7);
       scatter(ctx, crumbs, t, '#C9A06A', 4);
       scatter(ctx, husks, t, '#B08A52', 5);
@@ -383,7 +383,7 @@ function buildS51(env) {
         ctx.strokeStyle = 'rgba(230,220,196,0.9)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(tg.x, 836); ctx.lineTo(tg.x, tg.y + 4 * Math.sin(TAU * 1.1 * t + tg.x)); ctx.stroke();
         ctx.fillStyle = 'rgba(245,223,172,0.95)'; roundRect(ctx, tg.x - 28, tg.y - 14, 56, 28, 6); ctx.fill();
         ctx.strokeStyle = rgba(clay, 0.9); ctx.lineWidth = 3; roundRect(ctx, tg.x - 28, tg.y - 14, 56, 28, 6); ctx.stroke();
-        drawText(ctx, tg.s, tg.x, tg.y + 8, '700 22px "Inter"', '#5C3A1E', 'center');
+        drawText(ctx, tg.s, tg.x, tg.y + 8, { font: '700 22px "Inter"', fill: '#5C3A1E', align: 'center' });
       }
       ctx.restore();
       plate(ctx, 140, 140, 860, 94, 'three nests, three continents', 'one ant from each, brought together', amber, smoothstep(262.6, 263.1, t));
