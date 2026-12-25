@@ -61,6 +61,9 @@ const FIXES = {
   M08: [
     'Planned shots S78–S87 rendered at 4K60 through the planned-shot bridge. Label-layout audit before render: 30 frames, 87 labels, 0 overflow, 0 overlap. Recorded labels stay >= 56 px; micro-text under 32 px is map/art detail.',
   ],
+  M09: [
+    'Planned shots S88–S95 rendered at 4K60 through the planned-shot bridge. Label-layout pass: S91 title plate moved to top-right so it clears the map label "30-mile front · one year of casualties". Audit after the move: 24 frames, 81 labels, 0 overflow, 0 overlap.',
+  ],
 };
 
 // What the medium frozen-run findings mean, per minute and shot. Agent frame check 2026-12-26:
@@ -75,6 +78,9 @@ const FROZEN_NOTES = {
   },
   M08: {
     S86: 'short 0.4 s lull inside the logistics diagram (handheld drift plus the carrying worker near the end of its path); the shot itself moves and is not a static hold.',
+  },
+  M09: {
+    S92: 'short 0.33–0.43 s lulls within the S92 scaled-map push-in (1.00→1.06); the picture changes from start to end and is not a static hold.',
   },
 };
 
