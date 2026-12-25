@@ -1,92 +1,72 @@
-# QA report — Minute 04 (S35–S46, [10800, 14400) = 03:00.000–04:00.000)
+# QA report — Minute M04 (S35–S46, [10800, 14400) = 03:00.000–04:00.000)
+
+RULES v4 re-pass after the FIXES-M01-M04 pass (supervisor Buffy, 2026-12-26 IST).
 
 | Field | Value |
 |---|---|
 | Deliverable | `out/M04/M04.mp4` (private 4K60 master; not stored in the public repo) |
-| SHA-256 | `be9b267852f59d72fa6673eb2d6f647f448bf459428f0ee3fd5c085f146dd005` |
-| Bytes | 85,563,215 (85.56 MB) |
-| Render manifest | built 2026-12-24T23:12:22.083Z, 4 chunks of 900 frames (15 s): 10800–11700 (73.5 s, 12.24 fps), 11700–12600 (91.3 s, 9.85 fps), 12600–13500 (78.3 s, 11.49 fps), 13500–14400 (116.6 s, 7.72 fps); effective 90.0 s per chunk (10.00 fps) |
-| Automated QA | `AUTOMATED_CHECKS_PASS_REVIEW_PENDING` — checked 2026-12-24T23:12:40.750Z by `src/qa.js` |
-| Review proxy (public, GitHub) | `review/M04_proxy.mp4` — 1280×720, h264 High, yuv420p, 60/1 fps, 3600 frames, 60.000 s, **no audio stream**, 3,660,571 bytes (< 4 MB), 490 kb/s, sha256 `d61a1f0bf2dba6d3c8f9f0ea57848cf059d0db9a7787c62996b1dcf4fc5d35df`; metadata `review/M04_proxy.json` |
-| Evidence in repo | this file, `qa_automated.json`, `scene_details.json`, 6 contact sheets, 36 boundary frames (`frames/`), 4 native 4K crops (`crops/`), `drive_bundle.json`, `checkpoint.json` |
-| Entry state | Identical to M03 S34 exit: merged top-down raft of workers with three queens inside (S35 replays the S34 builder at absolute time) |
+| SHA-256 | `ebbf16055d359adb4ec9405706263ccf94c5ecfffa82a60cff94a0c84b573c70` |
+| Bytes | 107,009,034 |
+| Render manifest | built 2026-12-25T21:27:56.284Z; 4 chunks of 900 frames; fpsSustained 7.248 |
+| Audio muxed | yes — private/input/narration.mp3, AAC 48 kHz stereo |
+| Automated QA | `AUTOMATED_CHECKS_PASS_REVIEW_PENDING` — checked 2026-12-25T21:29:13.523Z by `src/qa.js` |
+| Proxy evidence (committed JSON) | `review/M04_proxy.json` — file `M04_review_1280x720_30fps.mp4` (off-repo: build machine `/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M04_review_1280x720_30fps.mp4` + Drive folder `1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ`), 1280×720, 30/1 fps, 1800 frames, 60 s, 14,521,370 B, sha256 `cdf1917e57850af3bb04e32f1c56babd44c95d6d885b16ba3f624036f8d24f05`, audio streams 0, decode pass true |
+| Review proxy video | Not in the public repo (repoPath null). Build machine path: `/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M04_review_1280x720_30fps.mp4`. Drive folder: Review (`1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ`). |
+| Scene detail counts | S35 225/119, S36 170/120, S37 103/129, S38 109/156, S39 108/156, S40 105/129, S41 137/264, S42 145/264, S43 106/264, S44 184/264, S45 103/111, S46 162/264 |
 
 ## 1. Format conformance (ffprobe + decode)
 
 | Check | Measured | Result |
 |---|---|---|
-| Video codec / profile / level | h264 / High / 52 (High@5.2) | true |
-| Resolution | 3840×2160 (native 3840×2160) | true |
-| Pixel format / colour | yuv420p, bt709/bt709/bt709 | true |
-| Frame rate | r_frame_rate 60/1, avg_frame_rate 60/1 | true |
-| Frame count / duration | 3600 frames counted, 60.000000 s (expected 3600 / 60.000) | true |
-| Video bitrate | 11.19 Mb/s (H.264 High@5.2, libx264 veryfast, CRF 17) | — |
-| Audio | aac LC, 48000 Hz, 2 ch, 60.000000 s, 202.7 kb/s | true |
-| A/V start drift | 0 frames | true |
-| Full decode (all frames + audio) | exit 0, stderr empty: True | true |
+| Video | h264 High@52, 3840×2160, yuv420p, bt709 | true |
+| Frame rate / frames / duration | 60/1 / 60/1, 3600 frames, 60.000000 s | true |
+| Audio | aac 48000 Hz 2 ch 60.000000 s | true |
+| A/V drift | 0 frames | true |
+| Full decode | exit 0, stderr "" | true |
+| PTS | monotonic true, min gap 0.016666, max gap 0.016667, max deviation 0.000001 | true |
+| Motion | mean luma 42.98–189.27; black frames 0; diff median 0.24; frozen runs []; abrupt jumps >28: 9 | ok |
+| Automated issues | none | PASS |
 
-## 2. PTS / timing
+## 2. New RULES v4 fix regression checks (src/qa_fixchecks.js)
 
-- frames with PTS: 3600; strictly monotonic: True; min gap 0.016666 s, max gap 0.016667 s; max deviation from 1/60 s: 1e-06 s. Pass: **true**. Every frame is rendered from the scene model at its own time f/60; no duplicated or interpolated frames.
+- **Partial black band on camera moves**: ranges ["S35 180.00-184.33","S36 184.33-190.00","S41 211.00-216.00","S42 216.00-221.00","S43 221.00-227.00","S46 236.00-240.00"]; 60 frames sampled at 2 fps (320×180 gray); edge-band threshold < 16 luma with centre >= 50; hits: **0** → PASS.
+- **Crowd overlap/blob**: shots ["S46"]; 3 live scene layout samples (scene.crowdAt), up to 33 workers each; minPitch inside each depth row and ROW_MIN_GAP (24 px) between rows sharing horizontal space; hits: **0** → PASS.
+- **Label size at 360 px wide and 1080p**: 51 unique labels captured from live scene draws (36 frames); minimum design size 56 px → 10.5 px em at 360 px wide (min 10) and 56 px at 1080p (min 56); violations: **0** → PASS.
+- **Empty-sky check** on the FIXES item 11 times ["208.00-230.00"]: 22 frames; upper-right sky band (x 0.46–0.98, y 0.01–0.17) needs edge fraction >= 0.012 or std >= 18; worst frame {"t":32,"mean":217.57,"std":13.74,"edgeFraction":0.0419}; flagged: **0** → PASS.
 
-## 3. Picture scan (192×108 luma, every frame)
+## 3. Fixed-range 1280×720 30 fps previews (build machine, hashed in review/M04_proxy.json)
 
-- Frames analysed: 3600; mean luma 42.82–187.41; frame-diff median 0.169, min 0.041, max 140.32.
-- Black frames: 0.
-- Frozen runs (≥20 frames below 0.08): **0** [].
-- Abrupt jumps over 28: 8 — on intentional cuts inside the minute (184.33 s, 190.00 s, 195.73 s, 201.00 s, 205.80 s, 211.00 s, 232.00 s, 236.00 s); unexpected jumps off cuts: 0.
-- Automated issues list: [].
+| Item | Range | File (work/fix_previews) | Frames | Seconds | Bytes | SHA-256 | Decode |
+|---|---|---|---|---|---|---|---|
+| 5 | 180.1–184.2 s | `M04_01_item5_180.1-184.2s_1280x720_30fps.mp4` | 123 | 4.1 | 2,014,761 | `28ece0cc278816f0503c8fd9884d2e4b367cf98f563938caab19e497f20861d5` | pass |
+| 6 | 184.4–189.9 s | `M04_02_item6_184.4-189.9s_1280x720_30fps.mp4` | 165 | 5.5 | 1,120,280 | `654c61ad310daf765d033f5d9ad1b7bd6cdb8650b310fabdc575e99e7edff2ec` | pass |
+| 6 | 190.1–195.6 s | `M04_03_item6_190.1-195.6s_1280x720_30fps.mp4` | 165 | 5.5 | 975,315 | `6e7c40c5648a19d540b5403a3198831889288736ed98f4a5f8a78e58b0a0e395` | pass |
+| 7 | 195.8–200.95 s | `M04_04_item7_195.8-200.9s_1280x720_30fps.mp4` | 155 | 5.167 | 1,691,784 | `94a41f5f6b0b6fb886e273fb72ea461be36cd72a1d6322fa5453b1631fc79c5b` | pass |
+| 8 | 201.1–205.7 s | `M04_05_item8_201.1-205.7s_1280x720_30fps.mp4` | 138 | 4.6 | 2,270,124 | `1a2c9d6afabe36986dbef05e4bf210e5aee74dfd7269ed71c8794c50aecab111` | pass |
+| 6 | 205.9–210.9 s | `M04_06_item6_205.9-210.9s_1280x720_30fps.mp4` | 150 | 5 | 869,127 | `0b956491e292e928c3c0d016bda2e805bde13054e527c9bc0ab81c95509af44a` | pass |
+| 11 | 211.1–215.9 s | `M04_07_item11_211.1-215.9s_1280x720_30fps.mp4` | 144 | 4.8 | 1,130,226 | `45a595fb6f5d77f892160cc36c10d171c290afa65ed0154f0182feda18434d49` | pass |
+| 11 | 216.1–220.9 s | `M04_08_item11_216.1-220.9s_1280x720_30fps.mp4` | 144 | 4.8 | 1,201,234 | `a8c3187ffb308324eaf412cf3b41cabf1e8927b4982aa41db87bcdb9c3ddde3c` | pass |
+| 11 | 221.1–226.9 s | `M04_09_item11_221.1-226.9s_1280x720_30fps.mp4` | 174 | 5.8 | 1,180,311 | `e1775ff857a624bc80109cc80f02d8ce728b702ad169421174d8fa09f6389778` | pass |
+| 9 | 236.05–239.95 s | `M04_10_item9_236.1-239.9s_1280x720_30fps.mp4` | 117 | 3.9 | 1,621,520 | `b8ddc52c24e440968551eb90bb7927e6e3bb7f102fba2793703211a3da7e267b` | pass |
 
-## 4. Scene detail counts (designed foreground / background elements, excluding main subject)
+## 4. FIXES-M01-M04 changes applied in this minute
 
-| Shot | Range (frames) | fg | bg | Pass |
-|---|---|---|---|---|
-| S35 | 10800–11060 | 225 | 119 | PASS |
-| S36 | 11060–11400 | 170 | 120 | PASS |
-| S37 | 11400–11744 | 103 | 129 | PASS |
-| S38 | 11744–12060 | 109 | 156 | PASS |
-| S39 | 12060–12348 | 108 | 156 | PASS |
-| S40 | 12348–12660 | 105 | 129 | PASS |
-| S41 | 12660–12960 | 137 | 122 | PASS |
-| S42 | 12960–13260 | 145 | 122 | PASS |
-| S43 | 13260–13620 | 106 | 122 | PASS |
-| S44 | 13620–13920 | 184 | 122 | PASS |
-| S45 | 13920–14160 | 103 | 111 | PASS |
-| S46 | 14160–14400 | 163 | 122 | PASS |
+- Item 5 — S35/S36 raft: S35 inherits the redrawn S34 raft (TopDownAnt workers + 3 amber crowned queens); S36 small raft on the South America chart draws 16 TopDownAnt workers + 3 TopDownAnt queens (`src/scenes/m04_scenes.js`).
+- Item 6 — S36/S37/S40/S42 sky smudges replaced by shared `driftingClouds` from `src/engine/atmosphere.js` (recognisable cloud forms with offset shadows, never soft dark blobs).
+- Item 7 — S38 crate words: `COFFEE`/`PRODUCE`/`SUGAR` stencil boards are now drawn after the ants on opaque dark boards at 64 px, and worker climb is limited to 24 px, so words stay fully clear.
+- Item 8 — S39 stowaways: shared `TopDownAnt` rig (legs, elbowed antennae, mandibles, gaster) on a staggered 10×3 grid at scale 1.5 inside the crate, replacing the brown ellipse placeholders.
+- Item 9 — S46 swarm: new shared asset `src/art/swarm.js` buildSwarm — 46 workers across four depth planes (y 792/820/852/892, scale 0.92–1.36, 11–12 per plane, pitch 250–332 design px), slow pull-back, dust between layers. S46 and the M05 hand-off use the same asset.
+- Item 11 — S41–S43 closer framing (zoom 1.12–1.20 centred y 600–620), larger natives (0.96–1.02) and Argentine workers (1.5–1.58) in S42, richer shared garden background (treeline/fence/planting).
+- Item 10 — Labels at 56 px minimum via shared typography; plates auto-size and no plate/chip overlap.
+- Hand-off defect (240.0–241.7 s): `src/scenes/m05_scenes.js` S47 now continues the shared swarm march (same absolute-time motion and camera as S46 exit) from 240.0 to 241.42 s, then cross-dissolves to the world chart over 241.42–241.72 s; chart rings/plate start after 241.73 s. The M04 master itself still ends at 240.0 s; the continuation lives in M05 S47 (batch M05 not started otherwise).
 
-Every shot clears the 100/100 rule; the tightest are S37 at 103 foreground, S45 at 103 foreground and 111 background, and S26-style title/garden layers carry the background counts.
+## 5. Review status and limits
 
-## 5. Defects found and fixed before/after the render
+- Audio listen: **UNVERIFIED** (agent cannot listen; stream/decode/drift checks only). Needs a human listen on the private master.
+- Visual review: agent review of rendered preview frames and the fixed-range 1280×720 30 fps preview clips (not human playback).
+- Drive QA bundle: `qa/M04/drive_bundle.json` keeps the earlier real Drive upload entries for this minute; no new Drive upload was made during the fix pass, so the bundle is the historical QA bundle, not a re-upload of this re-pass.
+- No video file was added to the public repo: the proxy and fixed-range previews stay under gitignored `work/` on the build machine and in the Drive Review folder.
 
-| ID | Stage | Defect | Root cause | Fix | Verification |
-|---|---|---|---|---|---|
-| M4-D1 | details pass | S37 85 fg, S38 93 fg, S39 98 fg, S40 65 fg, S45 79 bg — below 100 | overlay element families insufficient in the new chart/hold/chamber scenes | added real drawn families: S37 buoys 10 + wake foam 8; S38 wood chips 8 + rope knots 8; S39 crumbs 16 + lid nails 6; S40 route ticks 20 + gulls 8 + wave marks 12; S45 root hairs 12 + small stones 12 + old tunnels 8 | `details`: all 12 shots PASS (fg 103–225, bg 111–156) |
-| M4-D2 | preview | S38 crate stencil labels SUGAR/COFFEE/PRODUCE were blank on the layer | `fillText` with a generic `sans-serif` font in the layer is not supported by the canvas font set | stencil text removed from the layer; drawn live in the scene with `drawText` and the registered Inter font inside the sway transform | preview frames f011928/f012180: all three stencils readable |
-| M4-D3 | preview | S40 chip California collided with the plate and its subline | chip placed at y 236 inside the plate rect (140..840 × 140..234) | chip moved to (270, 396) below the pin | preview frame f012588: plate, subline and chip clear |
-| M4-D4 | preview | S38 eight workers overlapped in one clump on the produce crate | identical end target for all eight | staggered start x/y and distinct travel offsets (190 + 15 + i·22 px) | preview f011928: workers spread across all three crates |
-| M4-D5 | QA of first native render | real master had one medium issue: 192×108 luma frozen 220.28–220.68 s (25 frames, 0.42 s) in S42 — model probe passed but the encoded file compressed the quiet tail below threshold | after both ant groups settled at the food pile only small antenna/food pulses and a weak sun-pool breath remained | added two drifting cloud shadows to S42 (alpha 0.34 at 195 px/s), invalidated only chunk 3 (12600–13500), reused verified chunks 1, 2 and 4, re-rendered chunk 3 (78.4 s) and re-muxed at 23:12:22 | QA of final master: frozenRuns [], issues [] |
+## 6. Evidence files in this folder
 
-## 6. Visual review of the rendered master (agent, frames only)
-
-- Contact sheets 0–60 s (1 s steps), 36 shot-boundary frames from `out/M04/M04.mp4` and 4 native 4K crops were reviewed.
-- Content confirmed in the rendered file: S35 raft continuation with chip 'turned off their aggression towards their own kind'; S36 illustrative basin flood + raft; S37 late-1800s chart with ship, route and stacked crates; S38 hold with SUGAR/COFFEE/PRODUCE crates and workers; S39 open crate with 30 stowaways then sealed; S40 California, Europe, Japan, South Africa flagged; S41 dry sunlit garden; S42 food pile, small native ants, larger Argentine workers; S43 two workers meet without fighting; S44 twelve nests in one supercolony boundary; S45 queen chamber; S46 46-worker swarm.
-- Visual review is by agent on frames; no human played the file with audio.
-
-## 7. Checkpoint, PASS criteria and sound
-
-- Automated QA: **PASS**; open defects: 0.
-- PASS rule (owner change 21:03Z): master hash + ffprobe/decode evidence in the checkpoint cross-checked against `qa/M04/qa_automated.json`; audio-free review proxy `review/M04_proxy.mp4` (<4 MB, 1280×720, 60/1, 0 audio streams); Drive QA bundle of text/JSON/images with real ids (`qa/M04/drive_bundle.json`); QA report; verified commit on the remote branch. No Drive video link is claimed.
-
-| Reviewer | Role | Verdict |
-|---|---|---|
-| Agent (Freebuff) | automated QA + frame review | automated PASS; visual PASS on frames; audio UNVERIFIED |
-| Human | listen to full minute on the private master, confirm look/mix | **PENDING** |
-
-## 8. Content notes
-
-- Maps in S36/S37/S40 are illustrative (footers say ILLUSTRATIVE; S37 chip 'routes illustrative'); land masses are stylised blobs, not measured geography.
-- S38/S39: crates labelled sugar, coffee, produce; the narration's 'thousands' is represented by 30 drawn stowaways in the crate, with the plate reading 'thousands of ants in the cargo'.
-- S45: 'hundreds of thousands of queens' is shown as 8 drawn queens over 6 egg piles with the plate carrying the spoken figure; no attempt to draw a literal count.
-- S46 exits with the swarm marching right; state to hand into M05 ('For a long time, scientists just assumed...').
-
-*Generated from measured JSON by `work/make_qa_md_m04.py`.*
+`QA_M04.md`, `STATUS.txt`, `contact_00_10.jpg`, `contact_10_20.jpg`, `contact_20_30.jpg`, `contact_30_40.jpg`, `contact_40_50.jpg`, `contact_50_60.jpg`, `drive_bundle.json`, `gate_allow_demo.txt`, `qa_automated.json`, `scene_details.json`, `checkpoint.json`, `frames/` (36 shot-boundary frames), `crops/`.

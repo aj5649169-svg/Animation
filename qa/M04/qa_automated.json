@@ -1,7 +1,7 @@
 {
   "minute": "M04",
   "file": "out/M04/M04.mp4",
-  "checkedAt": "2026-12-24T23:12:40.750Z",
+  "checkedAt": "2026-12-25T21:29:13.523Z",
   "expected": {
     "frames": 3600,
     "duration": 60,
@@ -44,49 +44,139 @@
     },
     "motion": {
       "framesAnalyzed": 3600,
-      "meanLumaMin": 42.82,
-      "meanLumaMax": 187.41,
-      "diffMedian": 0.169,
-      "diffMin": 0.041,
-      "diffMax": 140.32,
+      "meanLumaMin": 42.98,
+      "meanLumaMax": 189.27,
+      "diffMedian": 0.24,
+      "diffMin": 0.076,
+      "diffMax": 139.118,
       "blackFrames": 0,
       "frozenRuns": [],
       "abruptJumps": [
         {
           "frame": 260,
-          "diff": 140.32
+          "diff": 139.12
         },
         {
           "frame": 600,
-          "diff": 117.29
+          "diff": 113.38
         },
         {
           "frame": 944,
-          "diff": 47.7
+          "diff": 46.81
         },
         {
           "frame": 1260,
-          "diff": 38.71
+          "diff": 37.17
         },
         {
           "frame": 1548,
-          "diff": 49.69
+          "diff": 47.88
         },
         {
           "frame": 1860,
-          "diff": 97.59
+          "diff": 89.39
+        },
+        {
+          "frame": 2820,
+          "diff": 42.88
         },
         {
           "frame": 3120,
-          "diff": 100.88
+          "diff": 81.78
         },
         {
           "frame": 3360,
-          "diff": 115.01
+          "diff": 92.33
         }
       ],
-      "jumpsOver28": 8,
+      "jumpsOver28": 9,
       "unexpectedJumps": []
+    },
+    "fixChecks": {
+      "thresholds": {
+        "blackBandMean": 16,
+        "minContentCentre": 50,
+        "blobMaxFraction": 0.016,
+        "darkLuma": 58,
+        "skyMinEdgeFraction": 0.012,
+        "skyMinStd": 18,
+        "sampleWidth": 320,
+        "sampleHeight": 180
+      },
+      "partialBlackBand": {
+        "pass": true,
+        "framesChecked": 60,
+        "hits": [],
+        "hitCount": 0,
+        "ranges": [
+          "S35 180.00-184.33",
+          "S36 184.33-190.00",
+          "S41 211.00-216.00",
+          "S42 216.00-221.00",
+          "S43 221.00-227.00",
+          "S46 236.00-240.00"
+        ]
+      },
+      "crowdLayout": {
+        "pass": true,
+        "error": null,
+        "shots": [
+          "S46"
+        ],
+        "samplesChecked": 3,
+        "maxWorkers": 33,
+        "sampled": [
+          {
+            "shot": "S46",
+            "t": 237.2,
+            "count": 33,
+            "pass": true
+          },
+          {
+            "shot": "S46",
+            "t": 238.48,
+            "count": 33,
+            "pass": true
+          },
+          {
+            "shot": "S46",
+            "t": 239.52,
+            "count": 33,
+            "pass": true
+          }
+        ],
+        "hits": [],
+        "hitCount": 0,
+        "note": "Scene crowdAt layouts: minPitch inside each depth row, ROW_MIN_GAP between rows sharing horizontal space."
+      },
+      "labelSize": {
+        "pass": true,
+        "checked": 51,
+        "minDesignPx": 56,
+        "minAt360EmPx": 10.5,
+        "minAt1080Px": 56,
+        "violations": [],
+        "violationCount": 0,
+        "framesDrawn": 36
+      },
+      "emptySky": {
+        "pass": true,
+        "framesChecked": 22,
+        "minStdAllowed": 18,
+        "minEdgeAllowed": 0.012,
+        "worst": {
+          "t": 32,
+          "mean": 217.57,
+          "std": 13.74,
+          "edgeFraction": 0.0419
+        },
+        "flagged": [],
+        "flaggedCount": 0,
+        "ranges": [
+          "208.00-230.00"
+        ]
+      },
+      "pass": true
     }
   },
   "issues": [],
@@ -107,7 +197,7 @@
       "r_frame_rate": "60/1",
       "avg_frame_rate": "60/1",
       "duration": "60.000000",
-      "bit_rate": "11193787",
+      "bit_rate": "14053230",
       "nb_read_frames": "3600"
     },
     "audio": {
@@ -386,8 +476,8 @@
       "file": "qa/M04/frames/S46_last_f014399.jpg"
     }
   ],
-  "sha256": "be9b267852f59d72fa6673eb2d6f647f448bf459428f0ee3fd5c085f146dd005",
-  "bytes": 85563215,
+  "sha256": "ebbf16055d359adb4ec9405706263ccf94c5ecfffa82a60cff94a0c84b573c70",
+  "bytes": 107009034,
   "sceneDetails": [
     {
       "shotId": "S35",
@@ -429,25 +519,25 @@
       "shotId": "S41",
       "pass": true,
       "fg": 137,
-      "bg": 122
+      "bg": 264
     },
     {
       "shotId": "S42",
       "pass": true,
       "fg": 145,
-      "bg": 122
+      "bg": 264
     },
     {
       "shotId": "S43",
       "pass": true,
       "fg": 106,
-      "bg": 122
+      "bg": 264
     },
     {
       "shotId": "S44",
       "pass": true,
       "fg": 184,
-      "bg": 122
+      "bg": 264
     },
     {
       "shotId": "S45",
@@ -458,8 +548,8 @@
     {
       "shotId": "S46",
       "pass": true,
-      "fg": 163,
-      "bg": 122
+      "fg": 162,
+      "bg": 264
     }
   ],
   "humanReview": {
