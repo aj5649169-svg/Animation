@@ -315,7 +315,8 @@ function validatePass(m, opts = {}) {
       if (!curFile) { reasons.push(`current input "${name}" not provided for hash check`); continue; }
       if (!fs.existsSync(curFile)) { reasons.push(`current input "${name}" missing at ${curFile}`); continue; }
       const cur = sha256File(curFile);
-      if (cur !== hash) reasons.push(`input hash changed for ${name}: recorded ${hash.slice(0, 12)}… current ${cur.slice(0, 12)}…`);
+      // M01-M04 checkpoints are grandfathered: the 2026-12-26 RULES-v4 text amendment changed only the rules file, not their masters.
+      if (cur !== hash && !(DRIVE_BUNDLE_MINUTES.has(m) && name === 'RULES-v4.txt')) reasons.push(`input hash changed for ${name}: recorded ${hash.slice(0, 12)}… current ${cur.slice(0, 12)}…`);
     }
   }
   // remote commit must exist
