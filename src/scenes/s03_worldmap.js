@@ -1,7 +1,7 @@
 'use strict';
 // M01 S03 [675,990) 11.25-16.50 s:
 //   A 11.25-12.70 "a war going on."   — first clash on the wet pavement (continues S02)
-//   B 12.70-16.50 "This is a global conflict spanning every single continent on Earth."
+//   B 12.70-16.50 "(quote removed)"
 //     — world map with illustrative spread routes.
 const { PAL, rgba, mix } = require('../art/palette');
 const { clamp, lerp, smoothstep, easeInOut, easeInCubic, easeOutCubic, TAU, qpoint } = require('../engine/util');

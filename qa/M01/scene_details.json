@@ -9,7 +9,7 @@
       "start": 0,
       "end": 5.75,
       "title": "Backyard at hose height: dew drop slides down the blade",
-      "cues": "\"Picture this... backyard. The grass is still. The neighborhood is quiet.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S01-backyard",
         "foreground": {
@@ -47,7 +47,7 @@
       "start": 5.75,
       "end": 11.25,
       "title": "Drop falls, breaks the puddle surface, view sinks to ant height: two worker files under the viewer",
-      "cues": "\"...perfectly peaceful. But right beneath your feet, there is\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S02-drop-reveal",
         "foreground": {
@@ -94,7 +94,7 @@
       "start": 11.25,
       "end": 16.5,
       "title": "First clash on the pavement, then world map with illustrative spread routes",
-      "cues": "\"a war going on. This is a global conflict spanning every single continent on Earth.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S03",
         "subscenes": {
@@ -174,7 +174,7 @@
       "start": 16.5,
       "end": 19,
       "title": "Ant-height fight: mandibles lock, nobody backs down",
-      "cues": "\"There are no peace treaties.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S04-no-treaty",
         "foreground": {
@@ -212,7 +212,7 @@
       "start": 19,
       "end": 22.417,
       "title": "A fallen worker rights itself and walks back into the fight",
-      "cues": "\"There are no surrenders. There is only absolute,\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S05-no-surrender",
         "foreground": {
@@ -250,7 +250,7 @@
       "start": 22.417,
       "end": 30,
       "title": "Tracking along the front line: fighting pairs, carriers adding to the body heap",
-      "cues": "\"unyielding extermination. Millions of bodies are piled up every single day with absolutely zero hesitation.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S06-extermination",
         "foreground": {
@@ -365,7 +365,7 @@
       "start": 37.5,
       "end": 45.917,
       "title": "Western North America map; Amazon inset recedes; California focus",
-      "cues": "\"To actually understand the scale... where the fighting is the heaviest. And you don't have to go to some remote jungle in the Amazon to find it.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S09-regionmap",
         "foreground": {
@@ -404,7 +404,7 @@
       "start": 45.917,
       "end": 51.5,
       "title": "California plate -> San Diego County plate; combat-zone corridor draws on",
-      "cues": "\"You just have to go to California. In San Diego County alone, there are massive combat zones\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S10",
         "subscenes": {
@@ -490,7 +490,7 @@
       "start": 51.5,
       "end": 57,
       "title": "County corridor zooms in, then cuts to two workers approaching on the crack",
-      "cues": "\"stretching for miles. We are talking about a few bugs bumping into each other on the sidewalk and\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S11b/S12 encounter",
         "subscenes": {
@@ -575,7 +575,7 @@
       "start": 57,
       "end": 60,
       "title": "Antennae touch; mandibles open, legs brace; colony-border line draws along the crack (continues into M02)",
-      "cues": "\"getting aggressive. These are actual defined borders.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S11b/S12 encounter",
         "subscenes": {

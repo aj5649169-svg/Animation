@@ -272,3 +272,173 @@ test('remoteRefContains accepts a recorded commit that is an ancestor of the rem
   assert.equal(remoteRefContains(first, 'refs/heads/work', work), true, 'ancestor commit must be accepted');
   assert.equal(remoteRefContains('0'.repeat(40), 'refs/heads/work', work), false, 'unknown commit must be refused');
 });
+
+// ---------------- RULES v4 batch gate tests ----------------
+// Batches: M05-M07, M08-M10, M11-M13, M14-M16. Whole batch may be worked on; next batch
+// unlocks only when every minute of the previous batch has a complete PASS checkpoint.
+const { batchFor, requiredFor, BATCHES } = require('../src/gate.js');
+const { MINUTES: SHOT_MINUTES } = require('../src/shots/m01.js');
+
+function validPassFor(minute, overrides = {}) {
+  const repoRoot = tmpdir();
+  const qaDir = path.join(repoRoot, 'qa');
+  fs.mkdirSync(path.join(qaDir, minute), { recursive: true });
+  fs.mkdirSync(path.join(repoRoot, 'review'), { recursive: true });
+  const audio = path.join(repoRoot, 'narration.mp3');
+  fs.writeFileSync(audio, 'restored audio bytes');
+  const proxyFile = path.join(repoRoot, 'review', `${minute}_proxy.mp4`);
+  fs.copyFileSync(fixtureProxy(), proxyFile);
+  const exp = SHOT_MINUTES[minute];
+  const frames = exp.end - exp.start;
+  const outHash = 'a'.repeat(64), outBytes = 105901366;
+  const qa = {
+    minute, file: `out/${minute}/${minute}.mp4`, sha256: outHash, bytes: outBytes, status: 'AUTOMATED_CHECKS_PASS_REVIEW_PENDING',
+    checks: {
+      stream: { codec_h264: true, profile_high: true, level_5_2: true, width_3840: true, height_2160: true, pix_fmt_yuv420p: true,
+        r_frame_rate_60: true, avg_frame_rate_60: true, frame_count: true, duration: true, color_bt709: true, codec_aac: true,
+        sample_rate_48000: true, stereo: true, av_drift_frames: 0, av_drift_within_one_frame: true },
+      full_decode: { exitCode: 0, stderr: '', pass: true },
+      pts: { frames, monotonic: true, pass: true },
+      motion: { blackFrames: 0, framesAnalyzed: frames },
+    },
+    probe: {
+      video: { codec_name: 'h264', profile: 'High', level: 52, width: 3840, height: 2160, pix_fmt: 'yuv420p', r_frame_rate: '60/1', avg_frame_rate: '60/1', nb_read_frames: String(frames), duration: '60.000000', bit_rate: '13909290', color_space: 'bt709', color_primaries: 'bt709', color_transfer: 'bt709' },
+      audio: { codec_name: 'aac', profile: 'LC', sample_rate: '48000', channels: 2, duration: '60.000000', bit_rate: '198989' },
+    },
+    sceneDetails: [],
+  };
+  fs.writeFileSync(path.join(qaDir, minute, 'qa_automated.json'), JSON.stringify(qa));
+  const report = path.join(qaDir, minute, `QA_${minute}.md`);
+  fs.writeFileSync(report, '# QA report\n' + 'Measured evidence line.\n'.repeat(80));
+  const cp = {
+    minute, status: 'PASS', frames: [exp.start, exp.end], inputHashes: { 'narration.mp3': sha(audio) },
+    outputHash: outHash, outputBytes: outBytes, outputFile: `out/${minute}/${minute}.mp4`, videoLink: null,
+    master: {
+      sha256: outHash, bytes: outBytes, frames, durationSeconds: 60, fullDecodeExit: 0, ptsMonotonic: true, blackFrames: 0,
+      probe: { video: qa.probe.video, audio: qa.probe.audio },
+      qaJson: { path: `qa/${minute}/qa_automated.json`, sha256: sha(path.join(qaDir, minute, 'qa_automated.json')) },
+    },
+    reviewProxy: { path: `review/${minute}_proxy.mp4`, sha256: sha(proxyFile), bytes: fs.statSync(proxyFile).size, width: 1280, height: 720, fps: '60/1', frames, audioStreams: 0, sizeUnder4MB: true },
+    driveBundle: [
+      { kind: 'qa_report', name: `${minute}_QA_${minute}.md`, driveId: '1ucPLHbObe-Vuub9WU9agLrB-zZ7WtAS2', link: 'https://drive.google.com/file/d/1ucPLHbObe-Vuub9WU9agLrB-zZ7WtAS2/view', mime: 'text/plain' },
+      { kind: 'qa_json', name: `${minute}_qa_automated.json`, driveId: '1AbCdEfGhIjKlMnOpQrStUvWxYz012345', link: 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view', mime: 'application/json' },
+      { kind: 'contact_sheet', name: `${minute}_contact_00_10.jpg`, driveId: '1ContactSheetId0123456789', link: 'https://drive.google.com/file/d/1ContactSheetId0123456789/view', mime: 'image/jpeg' },
+    ],
+    qaReport: { path: `qa/${minute}/QA_${minute}.md`, bytes: fs.statSync(report).size },
+    reviewers: { audio: 'UNVERIFIED (automated checks only)', visual: 'agent frame review' },
+    openDefects: [], verifiedCommit: 'remote-sha-1', verifiedAt: '2026-12-25T00:00:00Z',
+    qaAutomatedStatus: 'AUTOMATED_CHECKS_PASS_REVIEW_PENDING',
+  };
+  deepMerge(cp, overrides);
+  fs.writeFileSync(path.join(qaDir, minute, 'checkpoint.json'), JSON.stringify(cp, null, 2));
+  return { repoRoot, qaDir, audio, cp, proxyFile, minute };
+}
+
+test('batch structure matches RULES v4 (M05-M07, M08-M10, M11-M13, M14-M16)', () => {
+  assert.deepEqual(BATCHES, [['M05', 'M07'], ['M08', 'M10'], ['M11', 'M13'], ['M14', 'M16']]);
+  assert.deepEqual(SHOT_MINUTES.M05, { start: 14400, end: 18000 });
+  assert.equal(SHOT_MINUTES.M16.end, 56772);
+  assert.deepEqual(batchFor('M06'), { index: 0, minutes: ['M05', 'M07'] });
+  assert.deepEqual(batchFor('M09'), { index: 1, minutes: ['M08', 'M10'] });
+  assert.equal(batchFor('M04'), null);
+  assert.deepEqual(requiredFor('M05'), ['M04']);
+  assert.deepEqual(requiredFor('M07'), ['M04']);
+  assert.deepEqual(requiredFor('M08'), ['M05', 'M06', 'M07']);
+  assert.deepEqual(requiredFor('M16'), ['M05', 'M06', 'M07', 'M08', 'M09', 'M10', 'M11', 'M12', 'M13']);
+});
+
+// Build a repo root that holds both a valid M04 PASS and any extra PASS minutes given as fixtures.
+function batchRepo(minutes = []) {
+  const root = tmpdir();
+  const qaDir = path.join(root, 'qa');
+  const fixtures = [];
+  for (const m of minutes) {
+    const fx = validPassFor(m);
+    fs.cpSync(path.join(fx.repoRoot, 'qa'), qaDir, { recursive: true });
+    fs.cpSync(path.join(fx.repoRoot, 'review'), path.join(root, 'review'), { recursive: true });
+    fs.writeFileSync(path.join(root, `${m}_audio.mp3`), fs.readFileSync(fx.audio));
+    fixtures.push({ m, audio: path.join(root, `${m}_audio.mp3`) });
+  }
+  const inputs = {};
+  // every fixture shares the same audio bytes; checkpoints record sha of those bytes under narration.mp3
+  if (fixtures.length) inputs['narration.mp3'] = fixtures[0].audio;
+  return { repoRoot: root, qaDir, inputs };
+}
+
+test('batch gate refuses M05 until M04 has a PASS checkpoint; a valid M04 unlocks the whole M05-M07 batch', () => {
+  const empty = tmpdir();
+  let res = checkGate('M05', { checkpointDir: empty, inputs: {}, remoteCheck: () => true, probeProxy: false });
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /missing checkpoint for M04/);
+
+  const repo = batchRepo(['M04']);
+  for (const m of ['M05', 'M06', 'M07']) {
+    res = checkGate(m, { repoRoot: repo.repoRoot, checkpointDir: repo.qaDir, inputs: repo.inputs, remoteCheck: () => true, probeProxy: false });
+    assert.equal(res.allowed, true, `${m} should be allowed inside batch M05-M07: ${res.reasons.join('; ')}`);
+    assert.equal(res.rule, 'RULES v4 batch gate');
+    assert.deepEqual(res.batch, ['M05', 'M07']);
+    assert.deepEqual(res.prerequisites, ['M04']);
+  }
+});
+
+test('batch gate allows M06 and M07 even when M05 has no checkpoint yet (whole batch animated together)', () => {
+  const repo = batchRepo(['M04']);
+  const res = checkGate('M07', { repoRoot: repo.repoRoot, checkpointDir: repo.qaDir, inputs: repo.inputs, remoteCheck: () => true, probeProxy: false });
+  assert.equal(res.allowed, true, res.reasons.join('; '));
+  assert.equal(fs.existsSync(path.join(repo.qaDir, 'M05', 'checkpoint.json')), false);
+});
+
+test('batch gate refuses M08 until M05, M06 and M07 all PASS; partial batch keeps it locked', () => {
+  let repo = batchRepo(['M04', 'M05', 'M06']);
+  let res = checkGate('M08', { repoRoot: repo.repoRoot, checkpointDir: repo.qaDir, inputs: repo.inputs, remoteCheck: () => true, probeProxy: false });
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /missing checkpoint for M07/);
+  // non-PASS minutes in the batch do not unlock the next batch
+  const cpPath = path.join(repo.qaDir, 'M07', 'checkpoint.json');
+  fs.mkdirSync(path.dirname(cpPath), { recursive: true });
+  fs.writeFileSync(cpPath, JSON.stringify({ minute: 'M07', status: 'AUTHORED', frames: [21600, 25200], outputHash: null, inputHashes: {}, verifiedCommit: null, openDefects: [] }));
+  res = checkGate('M08', { repoRoot: repo.repoRoot, checkpointDir: repo.qaDir, inputs: repo.inputs, remoteCheck: () => true, probeProxy: false });
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /M07 status is AUTHORED \(must be PASS\)/);
+
+  repo = batchRepo(['M04', 'M05', 'M06', 'M07']);
+  res = checkGate('M08', { repoRoot: repo.repoRoot, checkpointDir: repo.qaDir, inputs: repo.inputs, remoteCheck: () => true, probeProxy: false });
+  assert.equal(res.allowed, true, res.reasons.join('; '));
+  assert.deepEqual(res.prerequisites, ['M05', 'M06', 'M07']);
+  assert.equal(res.rule, 'RULES v4 batch gate');
+  // M09 and M10 in the same batch are allowed too
+  for (const m of ['M09', 'M10']) {
+    const r = checkGate(m, { repoRoot: repo.repoRoot, checkpointDir: repo.qaDir, inputs: repo.inputs, remoteCheck: () => true, probeProxy: false });
+    assert.equal(r.allowed, true, r.reasons.join('; '));
+  }
+});
+
+test('batch gate refuses M11 until every minute of M05-M07 and M08-M10 is PASS; M14 needs all earlier batches', () => {
+  const repo = batchRepo(['M04', 'M05', 'M06', 'M07', 'M08', 'M09', 'M10']);
+  let res = checkGate('M11', { repoRoot: repo.repoRoot, checkpointDir: repo.qaDir, inputs: repo.inputs, remoteCheck: () => true, probeProxy: false });
+  assert.equal(res.allowed, true, res.reasons.join('; '));
+  res = checkGate('M14', { repoRoot: repo.repoRoot, checkpointDir: repo.qaDir, inputs: repo.inputs, remoteCheck: () => true, probeProxy: false });
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /missing checkpoint for M11/);
+  assert.deepEqual(res.prerequisites, ['M05', 'M06', 'M07', 'M08', 'M09', 'M10', 'M11', 'M12', 'M13']);
+});
+
+test('batch gate validates the full PASS evidence of the previous batch (not only the status line)', () => {
+  const repo = batchRepo(['M04', 'M05', 'M06']);
+  // corrupt M07: PASS status but tampered review proxy -> M08 must stay locked
+  const fx = validPassFor('M07');
+  fs.cpSync(path.join(fx.repoRoot, 'qa', 'M07'), path.join(repo.qaDir, 'M07'), { recursive: true });
+  fs.cpSync(path.join(fx.repoRoot, 'review'), path.join(repo.repoRoot, 'review'), { recursive: true });
+  fs.appendFileSync(path.join(repo.repoRoot, 'review', 'M07_proxy.mp4'), Buffer.from([0]));
+  let res = checkGate('M08', { repoRoot: repo.repoRoot, checkpointDir: repo.qaDir, inputs: repo.inputs, remoteCheck: () => true, probeProxy: false });
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /M07 review proxy sha256 mismatch|M07 review proxy size/);
+  // and a stale verified commit for M06 also keeps M08 locked
+  const cpPath = path.join(repo.qaDir, 'M06', 'checkpoint.json');
+  const cp = JSON.parse(fs.readFileSync(cpPath, 'utf8'));
+  cp.verifiedCommit = 'not-on-remote';
+  fs.writeFileSync(cpPath, JSON.stringify(cp));
+  res = checkGate('M08', { repoRoot: repo.repoRoot, checkpointDir: repo.qaDir, inputs: repo.inputs, remoteCheck: (s) => s === 'remote-sha-1', probeProxy: false });
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /M06.*recorded commit .* not found on remote/);
+});

@@ -23,7 +23,7 @@ function tapPose(t, ph) {
 }
 
 // ------------------------------------------------------------------------------------
-// S35 [10800,11060) 180.00-184.33 — the raft holds; "genius. and deeply horrifying."
+// S35 [10800,11060) 180.00-184.33 — the raft holds; "(quote removed)"
 // Continuation of M03 S34: same top-down raft, queens safe inside. Adds the new statement.
 // ------------------------------------------------------------------------------------
 function buildS35(env) {

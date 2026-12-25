@@ -1,7 +1,7 @@
 'use strict';
-// M01 S11 [3090,3420) 51.50-57.00 s: county map zooms in ("stretching for miles"),
-// then cuts to two workers bumping on the sidewalk ("a few bugs bumping into each other").
-// M01 S12 [3420,3600) 57.00-60.00 s: "getting aggressive. These are actual defined borders."
+// M01 S11 [3090,3420) 51.50-57.00 s: county map zooms in ("(quote removed)"),
+// then cuts to two workers bumping on the sidewalk ("(quote removed)").
+// M01 S12 [3420,3600) 57.00-60.00 s: "(quote removed)"
 // The same module continues past 60.0 s so M02 can start from the identical exit state.
 const { PAL, rgba, mix } = require('../art/palette');
 const { clamp, lerp, smoothstep, easeInOut, easeInCubic, easeOutCubic, TAU } = require('../engine/util');
@@ -63,7 +63,7 @@ function build(tStart = 53.45) {
     };
     drawLineFull(county.corridor, 0);
     drawLineFull(county.corridor2, 1.3);
-    // moving pulse ring along the corridor ("stretching for miles")
+    // moving pulse ring along the corridor ("(quote removed)")
     const cp = county.corridor;
     const seg = clamp(((t - 51.5) / 1.9) * (cp.length - 1), 0, cp.length - 1);
     const si = Math.min(cp.length - 2, Math.floor(seg)), st = seg - si;

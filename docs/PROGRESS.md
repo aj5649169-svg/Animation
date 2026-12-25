@@ -1,8 +1,8 @@
 # ANT WARS — production progress
 
-**Current status: Minute 04 PASS, Minute 05 authored but not rendered, M06 locked.**
+**Current status (RULES v4): asset library + shot build system + v4 batch gate submitted to supervisor (Buffy) for approval. Minute 04 PASS (old rules); Minute 05 authored, not rendered; M01–M04 12 fixes and all minute renders paused pending approval.**
 
-As of 2026-12-25 05:00 IST. Branch: `debunker/ant-wars`. Tip at time of writing: `b9a2da3b44cc67625a3d36cb0ac4ae3acee01e75`.
+Updated 2026-12-25. Sections A–E below describe the pre-v4 state and stay as history; the RULES v4 phase summary is in `STATUS.md` (top section) and `ASSET-LIST.md`.
 `main` stays at `f726a5054a5c5ab75f6de257f358a1ff2382d389` (never pushed to).
 
 ## A. What is done and verified
@@ -21,6 +21,8 @@ As of 2026-12-25 05:00 IST. Branch: `debunker/ant-wars`. Tip at time of writing:
 | M02 | [3600,7200) | 130,143,799 | `bb11d0476becb68b11909e150eb02fd8fdcd1473066971a6aa5d51dc482c38f4` | `review/M02_proxy.mp4` | 3,731,978 | `219d56b83f499ffa3690b469c77273be3aa7519a4804d40a49ebb622fa5d69ce` | `3167ecf` | `cf03296` |
 | M03 | [7200,10800) | 76,488,111 | `0d61509aa125e341d95f6a30ec5efedb6e4ec5ff78fd2958888a28a4f29c7b68` | `review/M03_proxy.mp4` | 3,761,129 | `aee410f92d417137ccb35c7158004f1437995bb2de4e42ad4a78230dec42c8b5` | `4679328` | `41cd448` |
 | M04 | [10800,14400) | 85,563,215 | `be9b267852f59d72fa6673eb2d6f647f448bf459428f0ee3fd5c085f146dd005` | `review/M04_proxy.mp4` | 3,660,571 | `d61a1f0bf2dba6d3c8f9f0ea57848cf059d0db9a7787c62996b1dcf4fc5d35df` | `bb37b82` | `e03a9da` |
+
+The work-order line "one minute at a time" applies to M01–M04 only; RULES v4 §5 replaced it with batches M05–M07, M08–M10, M11–M13, M14–M16 (see `STATUS.md`).
 
 Each minute has `qa/M0x/checkpoint.json` with:
 - status `PASS`, 3,600 frames, 3840×2160 60/1, open defects `[]`, `videoLink` null, audio reviewer "UNVERIFIED".

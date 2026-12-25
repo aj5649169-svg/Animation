@@ -1,6 +1,38 @@
 # ANT WARS production status
 
-Last updated: 2026-12-25T05:00 IST. Current production progress and next steps: `docs/PROGRESS.md`.
+Last updated: 2026-12-25 (RULES v4 asset-first phase). Current production progress and next steps: `docs/PROGRESS.md`.
+Superseded rules references below (RULES v2 `docs/source/RULES.txt`, sequential minute gate) are kept as history; RULES v4 (`docs/source/RULES-v4.txt`, copied into `AGENTS.md`) now overrides them.
+
+
+## RULES v4 phase (2026-12-25) — SUBMITTED FOR APPROVAL
+
+**Supervisor:** Buffy (named on behalf of the owner). **Date:** 2026-12-25. **Decision:** REVIEW PENDING — no approval given; the owner/supervisor must approve before any FIXES-M01-M04 work or any minute render starts.
+
+### What v4 changes (recorded decision)
+- **Rules file:** `docs/source/RULES-v4.txt` (verbatim v4, copied into `AGENTS.md` first) is the only binding rules file. `docs/source/RULES.txt` (v2) is kept unchanged as an archive so old M01–M04 checkpoint input hashes stay valid.
+- **Asset-first:** the complete 161-asset reusable library for all 16 minutes is built under `src/assets/` before any new shot: 18 characters, 27 actions, 21 props, 20 sets, 12 maps, 26 overlays, 16 effects, 8 cameras, 5 transitions, 8 templates. Inventory `ASSET-LIST.md`; call index `docs/ASSET-INDEX.md`.
+- **Tests:** 31 preview sheets (`previews/assets/sheet_<type>_<n>.jpg`, 1600 px wide, 3×2 cells) covering all 161 assets; 40 clips at 1280×720 30 fps H.264 (27 actions, 8 cameras, 5 transitions) in gitignored `work/asset_clips/` with manifest and 9 contact sheets in `previews/assets/clips/`; `tests/assets.test.mjs` renders every asset example and checks metadata, placeholder ban, coverage and clip probes.
+- **Shot settings + build system:** every planned shot is a short settings file (`src/shots/planned/M06.js`…`M16.js`, 104 shots S58–S162, frames 18000–56772, continuous 300.0–946.2 s) calling the library; no drawing code in shot files. `node src/shotkit/cli.js check|build|preview|detail --shot S58 | --range S58..S70 | --minute M06` builds/checks/previews a shot or range. Per-shot cache key = shot settings + every called asset's source hash + shared renderer/RULES hash (`work/shot_cache/`, gitignored). `tests/shotkit.test.mjs` proves changed settings re-key only that shot, changed shared asset re-keys dependents, second build renders 0 frames.
+- **Parallel workers (measured, `qa/shotkit/workers.json`, range S58–S81, 24 shots, no cache, 3 frames/shot at 1280×720):** 1 worker 8.40–8.55 s; 2 workers 5.36–5.67 s; 4 workers 4.12–4.42 s; all ok with 0 failures. **Fastest safe worker count = 4** (4 vCPU host, capped at min(8, CPU)). Warm cache: 24/24 cached, 0 rendered, ~100 ms.
+- **Detail rule (v4 §8):** `src/engine/detail.js` now enforces minimum 60 meaningful fg and 60 bg elements (target 100 each, main subject excluded); QA message updated. Planned-shot check: 104/104 render, 0 errors, 0 detail failures (`tests/detail.test.mjs`, `qa/shotkit/`). Reused M01–M04 sets retain their original designed element counts (some above the 100 target; no filler added).
+- **Gate changed to v4 batch rule:** batches M05–M07, M08–M10, M11–M13, M14–M16 in `src/gate.js`. Inside a batch any minute may be worked on (e.g. M06/M07 allowed with only M04 PASS); the next batch unlocks only when every minute of the previous batch has a full PASS checkpoint (same evidence checks as before). M01–M04 keep sequential semantics. Tests: `tests/gate.test.mjs` 19/19 pass (13 existing + 6 new batch tests). Real-repo check `qa/shotkit/gate_v4_check.json`: M05/M06/M07 ALLOWED; M08–M16 REFUSED (missing PASS checkpoints for M05–M07). Gate change reported here for supervisor test/approval before use.
+- **Previews / final:** all review previews 1280×720 30 fps; final masters stay 3840×2160 60/1, 56,772 frames; no upscaling or duplicated frames.
+- **Privacy (rule 10):** narration lines removed from `docs/shots.csv` (rows keep shot IDs, timings, own descriptions; planned S58–S162 rows added), `src/shots/m01.js` cues, scene comments, `docs/transcript/fact_check_*.md` quotes and `qa/M0*/scene_details.json` cues. No credentials/private audio/transcripts newly committed. No new videos committed: 720p30 clips live in gitignored `work/asset_clips/`.
+- **Open conflict reported to supervisor:** the current PASS gate still requires an audio-free `review/<M>_proxy.mp4` committed in the repo; RULES v4 rule 10 forbids adding new videos to the public repo while reuse rights are unconfirmed. Existing `review/M01…M04_proxy.mp4` are untouched. The gate needs a decision (keep committed proxy or accept a local-only proxy record) before any new PASS checkpoint is created.
+
+### Current minute state under v4
+| Minute | State |
+|---|---|
+| M01–M04 | PASS under the old sequential rules; 12 fixes in `FIXES-M01-M04.txt` NOT started (waiting for approval). No minute re-rendered. |
+| M05 | Authored (S47–S57), NOT RENDERED, NOT PASS. No checkpoint. |
+| M06–M16 | LOCKED for PASS; planned shot settings exist for all 104 shots (S58–S162). No master, QA, proxy or checkpoint. |
+
+### Waiting for supervisor approval
+1. Approve the asset library, `ASSET-LIST.md` / `docs/ASSET-INDEX.md`, preview sheets and clips (`previews/assets/`, `work/asset_clips/`).
+2. Approve the shot-settings build system and measured worker count (4).
+3. Approve the v4 batch gate change (`tests/gate.test.mjs` 19/19).
+4. Decide the gate-video vs rule-10 privacy conflict for future PASS checkpoints.
+5. Then start FIXES-M01-M04 (all 12 items, preferably inside assets, 720p30 preview of each fixed range), then batches M05–M07, M08–M10, M11–M13, M14–M16.
 
 ## Bottom line
 
@@ -10,8 +42,8 @@ Last updated: 2026-12-25T05:00 IST. Current production progress and next steps: 
 | **M02** | [3600, 7200) = 01:00–02:00 | **PASS** (new gate rule) | Master `out/M02/M02.mp4` sha256 `bb11d0476becb68b11909e150eb02fd8fdcd1473066971a6aa5d51dc482c38f4`, 130,143,799 B, 3600 frames, 60.000 s. Proxy `review/M02_proxy.mp4` (1280×720, 60/1, 0 audio streams, 3,731,978 B, sha256 `219d56b83f499ffa3690b469c77273be3aa7519a4804d40a49ebb622fa5d69ce`). Evidence commit A `3167ecf`; checkpoint + bundle in the following commit B. |
 | **M03** | [7200, 10800) = 02:00–03:00 | **PASS** (new gate rule) | Master `out/M03/M03.mp4` sha256 `0d61509aa125e341d95f6a30ec5efedb6e4ec5ff78fd2958888a28a4f29c7b68`, 76,488,111 B, 3600 frames, 60.000 s. Proxy `review/M03_proxy.mp4` (1280×720, 60/1, 0 audio streams, sha256/bytes in `review/M03_proxy.json`). Evidence commit A; checkpoint + bundle in the following commit B. |
 | **M04** | [10800, 14400) = 03:00–04:00 | **PASS** (new gate rule) | Master `out/M04/M04.mp4` sha256 `be9b267852f59d72fa6673eb2d6f647f448bf459428f0ee3fd5c085f146dd005`, 85,563,215 B, 3600 frames, 60.000 s. Proxy `review/M04_proxy.mp4` (1280×720, 60/1, 0 audio streams; hash in `review/M04_proxy.json`). Checkpoint commit below. |
-| **M05** | [14400, 18000) = 04:00–05:00 | **AUTHORED, NOT RENDERED, NOT PASS** | Scenes S47–S57 in `src/scenes/m05_scenes.js`, registered in `src/shots/m01.js`, rows S47–S57 in `docs/shots.csv`, `qa/M05/scene_details.json` all PASS, motion probe frozen runs `[]`. No master, QA, proxy or checkpoint. Open hand-off fix at 240.0–241.7 s. See `qa/M05/STATUS.txt` and `docs/PROGRESS.md`. |
-| M06–M16 | 18000–56,772 | **LOCKED** | Gate refuses each minute until the previous one is PASS (M06 is refused until M05 has a PASS checkpoint). |
+| **M05** | [14400, 18000) = 04:00–05:00 | **AUTHORED, NOT RENDERED, NOT PASS** | Scenes S47–S57 in `src/scenes/m05_scenes.js`, registered in `src/shots/m01.js`, rows S47–S57 in `docs/shots.csv`, `qa/M05/scene_details.json` all PASS (v4 min 60/60), motion probe frozen runs `[]`. No master, QA, proxy or checkpoint. Open hand-off fix at 240.0–241.7 s. Under v4 the whole batch M05–M07 is animated together after approval. See `qa/M05/STATUS.txt` and `docs/PROGRESS.md`. |
+| M06–M16 | 18000–56,772 | **PLANNED / LOCKED FOR PASS** | 104 planned shot settings S58–S162 in `src/shots/planned/M06.js`…`M16.js` (settings only, not rendered to master). v4 batch gate: M05–M07 allowed once M04 PASS is valid; M08–M16 refused until earlier batches are all PASS (see `qa/shotkit/gate_v4_check.json`). |
 
 ## Gate rule change (owner instruction, 2026-12-24 21:03Z)
 
@@ -84,6 +116,9 @@ Shots [10800, 14400): S35 10800–11060 raft continuation (S34 builder at absolu
 - Checkpoint `qa/M04/checkpoint.json` PASS, verifiedCommit bb37b82674cd49986f4fea265671dd602479a892, videoLink null, openDefects 0. Gate demo `qa/M04/gate_allow_demo.txt` → M05 allowed.
 
 ## What exists
+
+- **RULES v4 asset library**: `src/assets/` (registry, layers cache, characters, actions, props, sets, maps, overlays, effects, camera+transitions, templates), `ASSET-LIST.md`, `docs/ASSET-INDEX.md`, `previews/assets/` (31 sheets + 9 clip contact sheets), `scripts/asset_sheets.js`, `scripts/asset_clips.js`, `scripts/build_asset_list.js`.
+- **Shot build system**: `src/shotkit/` (`plan.js`, `cache.js`, `render.js`, `worker.js`, `cli.js`), `src/shots/planned/M06.js`–`M16.js`, `scripts/bench_shotkit.js`, `qa/shotkit/workers.json`, `scripts/gate_v4_check.js`. Tests: `tests/assets.test.mjs`, `tests/shotkit.test.mjs`, `tests/detail.test.mjs`, `tests/gate.test.mjs` (19).
 
 - **Renderer**: Node + `@napi-rs/canvas` 0.1.80 → raw RGBA → FFmpeg; 3840×2160, 60 fps, 15 s chunks,
   manifest, concat + AAC mux + faststart. Sources: M01 scenes, `m02_map.js`, `m02_side.js`,

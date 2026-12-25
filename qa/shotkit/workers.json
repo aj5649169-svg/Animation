@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2026-12-25T20:03:34.937Z",
+  "range": "S58..S81",
+  "cpuCount": 4,
+  "platform": "linux",
+  "mode": "no-cache, 3 frames per shot at 1280x720",
+  "runs": [
+    {
+      "workers": 1,
+      "reps": [
+        {
+          "ms": 8551,
+          "rendered": 24,
+          "cached": 0,
+          "failed": 0,
+          "ok": true
+        },
+        {
+          "ms": 8403,
+          "rendered": 24,
+          "cached": 0,
+          "failed": 0,
+          "ok": true
+        }
+      ],
+      "bestMs": 8403,
+      "medianMs": 8551,
+      "shots": 24,
+      "ok": true
+    },
+    {
+      "workers": 2,
+      "reps": [
+        {
+          "ms": 5356,
+          "rendered": 24,
+          "cached": 0,
+          "failed": 0,
+          "ok": true
+        },
+        {
+          "ms": 5667,
+          "rendered": 24,
+          "cached": 0,
+          "failed": 0,
+          "ok": true
+        }
+      ],
+      "bestMs": 5356,
+      "medianMs": 5667,
+      "shots": 24,
+      "ok": true
+    },
+    {
+      "workers": 4,
+      "reps": [
+        {
+          "ms": 4423,
+          "rendered": 24,
+          "cached": 0,
+          "failed": 0,
+          "ok": true
+        },
+        {
+          "ms": 4119,
+          "rendered": 24,
+          "cached": 0,
+          "failed": 0,
+          "ok": true
+        }
+      ],
+      "bestMs": 4119,
+      "medianMs": 4423,
+      "shots": 24,
+      "ok": true
+    }
+  ],
+  "warmCache": {
+    "cached": 24,
+    "rendered": 0,
+    "ms": 96,
+    "repeatCached": 24,
+    "repeatMs": 102
+  },
+  "fastestSafeWorkers": 4,
+  "fastestSafeMedianMs": 4423,
+  "note": "All worker counts produced identical ok results (0 failures). Fastest safe = lowest median wall time; capped at min(8, cpuCount)."
+}

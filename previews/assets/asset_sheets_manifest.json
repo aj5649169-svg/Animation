@@ -1,0 +1,489 @@
+{
+  "generatedAt": "2026-12-25T20:01:04.032Z",
+  "total": 161,
+  "sheets": [
+    {
+      "type": "character",
+      "part": 1,
+      "file": "previews/assets/sheet_character_1.jpg",
+      "count": 6,
+      "assets": [
+        "character.worker.argentine",
+        "character.worker.native",
+        "character.worker.harvester",
+        "character.worker.injured",
+        "character.queen.argentine",
+        "character.egg"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "character",
+      "part": 2,
+      "file": "previews/assets/sheet_character_2.jpg",
+      "count": 6,
+      "assets": [
+        "character.larva",
+        "character.pupa",
+        "character.fallen",
+        "character.aphid",
+        "character.ladybird",
+        "character.lizard.horned"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "character",
+      "part": 3,
+      "file": "previews/assets/sheet_character_3.jpg",
+      "count": 6,
+      "assets": [
+        "character.spider",
+        "character.beetle",
+        "character.centipede",
+        "character.bird",
+        "character.caterpillar",
+        "character.fungus"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "action",
+      "part": 1,
+      "file": "previews/assets/sheet_action_1.jpg",
+      "count": 6,
+      "assets": [
+        "action.idle",
+        "action.walk",
+        "action.run",
+        "action.turn",
+        "action.carry",
+        "action.bite"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "action",
+      "part": 2,
+      "file": "previews/assets/sheet_action_2.jpg",
+      "count": 6,
+      "assets": [
+        "action.recoil",
+        "action.fall",
+        "action.recover",
+        "action.antennaTap",
+        "action.meet",
+        "action.fight"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "action",
+      "part": 3,
+      "file": "previews/assets/sheet_action_3.jpg",
+      "count": 6,
+      "assets": [
+        "action.frontLine",
+        "action.group",
+        "action.swarm",
+        "action.merge",
+        "action.raft",
+        "action.nurse"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "action",
+      "part": 4,
+      "file": "previews/assets/sheet_action_4.jpg",
+      "count": 6,
+      "assets": [
+        "action.layEgg",
+        "action.drag",
+        "action.climb",
+        "action.spray",
+        "action.dismember",
+        "action.herd"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "action",
+      "part": 5,
+      "file": "previews/assets/sheet_action_5.jpg",
+      "count": 3,
+      "assets": [
+        "action.milk",
+        "action.forage",
+        "action.scavenge"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "prop",
+      "part": 1,
+      "file": "previews/assets/sheet_prop_1.jpg",
+      "count": 6,
+      "assets": [
+        "prop.dewDrop",
+        "prop.hose.coil",
+        "prop.hose.nozzle",
+        "prop.pot.terracotta",
+        "prop.leaf.dew",
+        "prop.pebble"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "prop",
+      "part": 2,
+      "file": "previews/assets/sheet_prop_2.jpg",
+      "count": 6,
+      "assets": [
+        "prop.seedHusk",
+        "prop.honeydewDrop",
+        "prop.crumb",
+        "prop.straw",
+        "prop.sign.forSale",
+        "prop.flag"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "prop",
+      "part": 3,
+      "file": "previews/assets/sheet_prop_3.jpg",
+      "count": 6,
+      "assets": [
+        "prop.trashBag",
+        "prop.eggPile",
+        "prop.petriDish",
+        "prop.sampleTube",
+        "prop.crate",
+        "prop.refuseChamber"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "prop",
+      "part": 4,
+      "file": "previews/assets/sheet_prop_4.jpg",
+      "count": 3,
+      "assets": [
+        "prop.treaty",
+        "prop.specimenPin",
+        "prop.aphidColony"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "set",
+      "part": 1,
+      "file": "previews/assets/sheet_set_1.jpg",
+      "count": 6,
+      "assets": [
+        "set.backyard.hoseLevel",
+        "set.pavement.wet",
+        "set.pavement.frontLine",
+        "set.sidewalk.topDown",
+        "set.garden.calm",
+        "set.garden.dry"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "set",
+      "part": 2,
+      "file": "previews/assets/sheet_set_2.jpg",
+      "count": 6,
+      "assets": [
+        "set.riverbank.storm",
+        "set.riverbank.flood",
+        "set.raft.waterTop",
+        "set.cargo.hold",
+        "set.southAmerica.basin",
+        "set.title.backdrop"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "set",
+      "part": 3,
+      "file": "previews/assets/sheet_set_3.jpg",
+      "count": 6,
+      "assets": [
+        "set.puddle.surface",
+        "set.flood.highWater",
+        "set.garden.dish",
+        "set.lab.bench",
+        "set.root.chamber",
+        "set.orchard.leafUnderside"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "set",
+      "part": 4,
+      "file": "previews/assets/sheet_set_4.jpg",
+      "count": 2,
+      "assets": [
+        "set.chaparral",
+        "set.human.sidewalk"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "map",
+      "part": 1,
+      "file": "previews/assets/sheet_map_1.jpg",
+      "count": 6,
+      "assets": [
+        "map.world",
+        "map.region",
+        "map.california",
+        "map.county",
+        "map.territory",
+        "map.survey"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "map",
+      "part": 2,
+      "file": "previews/assets/sheet_map_2.jpg",
+      "count": 6,
+      "assets": [
+        "map.war",
+        "map.southAmerica",
+        "map.trade",
+        "map.lakeHodges",
+        "map.scaleRoute",
+        "map.frontDensity"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "overlay",
+      "part": 1,
+      "file": "previews/assets/sheet_overlay_1.jpg",
+      "count": 6,
+      "assets": [
+        "overlay.labelPlate",
+        "overlay.chip",
+        "overlay.titleCard",
+        "overlay.footer",
+        "overlay.legend",
+        "overlay.counter"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "overlay",
+      "part": 2,
+      "file": "previews/assets/sheet_overlay_2.jpg",
+      "count": 6,
+      "assets": [
+        "overlay.timeline",
+        "overlay.meter",
+        "overlay.arrow",
+        "overlay.borderLine",
+        "overlay.callout",
+        "overlay.annotation"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "overlay",
+      "part": 3,
+      "file": "previews/assets/sheet_overlay_3.jpg",
+      "count": 6,
+      "assets": [
+        "overlay.illustrativeTag",
+        "overlay.contactRing",
+        "overlay.targetRing",
+        "overlay.pathArc",
+        "overlay.barcode",
+        "overlay.scentPattern"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "overlay",
+      "part": 4,
+      "file": "previews/assets/sheet_overlay_4.jpg",
+      "count": 6,
+      "assets": [
+        "overlay.chartBars",
+        "overlay.chartVolume",
+        "overlay.fractureLine",
+        "overlay.supplyLine",
+        "overlay.dayNightDial",
+        "overlay.brandStamp"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "overlay",
+      "part": 5,
+      "file": "previews/assets/sheet_overlay_5.jpg",
+      "count": 2,
+      "assets": [
+        "overlay.questionCard",
+        "overlay.iconList"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "effect",
+      "part": 1,
+      "file": "previews/assets/sheet_effect_1.jpg",
+      "count": 6,
+      "assets": [
+        "effect.motes",
+        "effect.rain",
+        "effect.cloudShadow",
+        "effect.lightRays",
+        "effect.bubbles",
+        "effect.ripples"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "effect",
+      "part": 2,
+      "file": "previews/assets/sheet_effect_2.jpg",
+      "count": 6,
+      "assets": [
+        "effect.splash",
+        "effect.dust",
+        "effect.floodWash",
+        "effect.heatShimmer",
+        "effect.dayNight",
+        "effect.windGrass"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "effect",
+      "part": 3,
+      "file": "previews/assets/sheet_effect_3.jpg",
+      "count": 4,
+      "assets": [
+        "effect.chemicalPlume",
+        "effect.driftParticles",
+        "effect.contactShadow",
+        "effect.grain"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "camera",
+      "part": 1,
+      "file": "previews/assets/sheet_camera_1.jpg",
+      "count": 6,
+      "assets": [
+        "camera.locked",
+        "camera.push",
+        "camera.pull",
+        "camera.track",
+        "camera.tilt",
+        "camera.dive"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "camera",
+      "part": 2,
+      "file": "previews/assets/sheet_camera_2.jpg",
+      "count": 2,
+      "assets": [
+        "camera.pan",
+        "camera.handheldDrift"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "transition",
+      "part": 1,
+      "file": "previews/assets/sheet_transition_1.jpg",
+      "count": 5,
+      "assets": [
+        "transition.cut",
+        "transition.fade",
+        "transition.wipe",
+        "transition.surfaceWipe",
+        "transition.matchCut"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "template",
+      "part": 1,
+      "file": "previews/assets/sheet_template_1.jpg",
+      "count": 6,
+      "assets": [
+        "template.sideView",
+        "template.topDown",
+        "template.mapPlate",
+        "template.diagram",
+        "template.closeUp",
+        "template.splitCompare"
+      ],
+      "width": 1600,
+      "height": 738
+    },
+    {
+      "type": "template",
+      "part": 2,
+      "file": "previews/assets/sheet_template_2.jpg",
+      "count": 2,
+      "assets": [
+        "template.specimenCard",
+        "template.crowdFront"
+      ],
+      "width": 1600,
+      "height": 738
+    }
+  ],
+  "types": {
+    "character": 18,
+    "action": 27,
+    "prop": 21,
+    "set": 20,
+    "map": 12,
+    "overlay": 26,
+    "effect": 16,
+    "camera": 8,
+    "transition": 5,
+    "template": 8
+  }
+}

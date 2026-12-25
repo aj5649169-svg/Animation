@@ -4,8 +4,9 @@ Episode 02, *The Border Under Our Feet*: a 946.2-second (56,772-frame) English a
 at native 3840×2160, constant 60/1 fps, built by a code-driven vector renderer
 (`@napi-rs/canvas` → raw RGBA → FFmpeg H.264 High@5.2 / AAC 48 kHz).
 
-**Status: private review only — reuse rights for the source narration are not confirmed.**
-Binding rules: `AGENTS.md`, `docs/source/RULES.txt`, `docs/source/00-START-HERE.txt`.
+**Status: private review only — reuse rights for the source narration are not confirmed. RULES v4 asset-first phase submitted to supervisor (Buffy) for approval; no M01–M04 fixes and no minute renders started.**
+Binding rules: `AGENTS.md` (contains RULES v4 verbatim; `docs/source/RULES-v4.txt`), `docs/source/00-START-HERE.txt`.
+`docs/source/RULES.txt` (v2) is kept unchanged as an archive only for old M01–M04 checkpoint hashes.
 Live progress and measured numbers: `STATUS.md`. Shot table: `docs/shots.csv`.
 
 ## Layout
@@ -18,11 +19,17 @@ src/shots/m01.js        minute registry: zero-based half-open frame ranges, lazy
 src/render.js           native renderer, chunked minute render, concat + audio mux, manifest
 src/preview.js          PNG frames and low-res proxy clip with audio
 src/qa.js               ffprobe/decode/PTS/motion checks, contact sheets, boundary frames, report
-src/gate.js             sequential-minute gate (N+1 refused unless N passed)
-tests/gate.test.mjs     gate tests (node --test) + dummy-manifest refusal demo
-docs/                   rules copies, STYLE.md (words), asset_recipes.md, shots.csv, transcript/,
-                        fact-check logs, checkpoint_schema.json
-qa/M01…qa/M16/          QA records per minute (M02+ locked until unlocked by the gate)
+src/assets/             RULES v4 asset library: 161 reusable procedural assets (registry + 10 folders)
+src/shotkit/            planned-shot build system: plan, per-shot cache, renderer, workers, CLI
+src/shots/planned/      short settings files M06.js…M16.js (104 shots S58–S162, settings only)
+src/gate.js             v4 batch gate (M05–M07, M08–M10, M11–M13, M14–M16; M01–M04 sequential)
+tests/                  gate (19), assets, shotkit, detail tests (node --test)
+ASSET-LIST.md           asset inventory: ID, name, type, description, shots/time, code, status
+docs/ASSET-INDEX.md     how to call every asset (settings, example, used-by)
+previews/assets/        preview sheets (31) and clip contact sheets (9); clips in work/asset_clips/
+docs/                   rules copies, STYLE.md (words), asset_recipes.md, shots.csv (no narration text),
+                        transcript/ (no narration quotes), fact-check logs, checkpoint_schema.json
+qa/M01…qa/M16/          QA records per minute; qa/shotkit/ build bench + gate v4 check
 out/                    private renders (gitignored; MP4s are never committed)
 private/                private inputs (gitignored)
 ```

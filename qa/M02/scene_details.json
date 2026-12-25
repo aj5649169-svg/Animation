@@ -9,7 +9,7 @@
       "start": 60,
       "end": 61.75,
       "title": "Colony border encounter holds (continues M01 S12): braced hero pair; camera keeps pushing in",
-      "cues": "\"getting aggressive. These are actual defined borders.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S11b/S12 encounter",
         "subscenes": {
@@ -94,7 +94,7 @@
       "start": 61.75,
       "end": 68.5,
       "title": "Territory block map: camera pulls out from crack; illustrative front line draws across the blocks with mile ticks and scale bar",
-      "cues": "\"You'd find a literal front line that stretches over 30 miles long.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S14-territory",
         "foreground": {
@@ -136,7 +136,7 @@
       "start": 68.5,
       "end": 74,
       "title": "Two columns march in from both sides of the dashed invisible line and brace; \"one side: one army\" / \"the other side: the enemy\"",
-      "cues": "\"On one side of this invisible line is one army, and on the other side is the enemy. And right in the middle is a permanent\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S15-two-sides",
         "foreground": {
@@ -176,7 +176,7 @@
       "start": 74,
       "end": 81,
       "title": "No man's land: strip between dashed fronts; fallen workers accumulate as walkers advance from both sides, topple and stay",
-      "cues": "\"no man's land, where millions of soldiers are sent to die. And they really do die.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S16-nomansland",
         "foreground": {
@@ -218,7 +218,7 @@
       "start": 81,
       "end": 91,
       "title": "Survey transect diagram: sweep beam over quadrats and pegs; estimate counter rolls to ~30,000,000 workers a year (estimate badge)",
-      "cues": "\"Researchers who have studied these specific Californian borders estimate that roughly 30 million casualties occur along this single front line every year.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S17-survey",
         "foreground": {
@@ -257,7 +257,7 @@
       "start": 91,
       "end": 93,
       "title": "Locked wide: foragers approach the border marker, tap antennae and hold; light shifts morning to evening, the line stays put",
-      "cues": "\"But the weirdest part about this specific battleground is that the borders never actually move.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S18-unmoved-border",
         "foreground": {
@@ -297,7 +297,7 @@
       "start": 93,
       "end": 102.3,
       "title": "Generic war map: amber push arrow advances the jagged front; territory tiles flip to amber; \"in most wars: the line moves\", \"and takes territory\"",
-      "cues": "\"Usually in a war, one side eventually gains the upper hand, pushes the line forward, and takes territory. But here,\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S19-warmap",
         "foreground": {
@@ -335,7 +335,7 @@
       "start": 102.3,
       "end": 105.5,
       "title": "\"but here,\": two arrows drive in from both sides and clash at the border in pulses; workers brace; the line does not give",
-      "cues": "\"But here, the combat is so evenly matched\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S20-collide",
         "foreground": {
@@ -375,7 +375,7 @@
       "start": 105.5,
       "end": 113.8,
       "title": "Endless reinforcements arrive in a steady stream from both sides and brace on the same line; year ticks fill a timeline; \"permanent stalemate\"",
-      "cues": "\"and the reinforcements are so endless, that the front line has remained in the exact same place for years. It's a permanent stalemate.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S21-stalemate",
         "foreground": {
@@ -416,7 +416,7 @@
       "start": 113.8,
       "end": 120,
       "title": "Meat grinder: old pile plus fresh waves walk in and fall at the line; light shifts yesterday to today; \"the line has not moved\"",
-      "cues": "\"Millions of bodies are thrown into the meat grinder daily, just to keep the border exactly where it was yesterday.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S22-meatgrinder",
         "foreground": {

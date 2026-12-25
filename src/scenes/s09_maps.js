@@ -1,5 +1,5 @@
 'use strict';
-// M01 S09 [2250,2755) 37.50-45.92 s region map ("where the fighting is the heaviest"
+// M01 S09 [2250,2755) 37.50-45.92 s region map ("(quote removed)"
 //          + the Amazon is not the place) and S10 [2755,3090) 45.92-51.50 s
 //          (California -> San Diego County -> combat zones).
 const { PAL, rgba, mix } = require('../art/palette');
@@ -69,7 +69,7 @@ function buildS09() {
     ctx.strokeStyle = rgba(PAL.overlayCyan, 0.5); ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(fx, fy, 154 + 8 * pulse, 0.4, 2.1); ctx.stroke();
 
-    // "remote jungle in the Amazon" inset appears with the cue, then recedes
+    // "(quote removed)" inset appears with the cue, then recedes
     const aIn = smoothstep(43.35, 43.85, t) * (1 - smoothstep(45.15, 45.75, t));
     drawAmazonInset(ctx, t, 150, 150, 360, 250, aIn);
     // arrow from the inset toward California after it fades: "to find it"
@@ -196,7 +196,7 @@ function buildS10() {
     const z = 1.0, cx = 960, cy = 540;
     ctx.translate(960, 540); ctx.scale(z, z); ctx.translate(-cx, -cy);
     ctx.drawImage(county.layer, 0, 0, W, H);
-    // combat zone overlay draws 49.75-51.25, timed to "massive combat zones"
+    // combat zone overlay draws 49.75-51.25, timed to "(quote removed)"
     drawCorridor(ctx, t, 48.12, 1);
     // label "combat zones"
     const la = smoothstep(50.35, 50.75, t) * (1 - smoothstep(51.85, 52.25, t));

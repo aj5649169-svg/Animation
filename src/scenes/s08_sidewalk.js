@@ -1,5 +1,5 @@
 'use strict';
-// M01 S08 [1975,2250) 32.90-37.50 s: "But entirely by ants."
+// M01 S08 [1975,2250) 32.90-37.50 s: "(quote removed)"
 // Hard cut from the ant-scale battlefield to a top-down suburban sidewalk.
 // The same crack now reads as a tiny front line between two streams of workers.
 const { PAL, rgba, mix, shade } = require('../art/palette');

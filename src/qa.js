@@ -169,7 +169,7 @@ async function main() {
   if (fs.existsSync(detPath)) {
     const det = JSON.parse(fs.readFileSync(detPath, 'utf8'));
     report.sceneDetails = det.shots.map((s) => ({ shotId: s.shotId, pass: s.details.pass, fg: s.details.foreground.total, bg: s.details.background.total }));
-    for (const s of report.sceneDetails) if (!s.pass) report.issues.push({ severity: 'high', stage: 'detail', detail: `shot ${s.shotId} below 100/100 detail threshold` });
+    for (const s of report.sceneDetails) if (!s.pass) report.issues.push({ severity: 'high', stage: 'detail', detail: `shot ${s.shotId} below the RULES v4 s.8 minimum detail count (60 fg + 60 bg; target 100 each)` });
   }
 
   // 8. human-review items (must be checked by a reviewer watching/listening; agent may mark UNVERIFIED)

@@ -1,10 +1,10 @@
 'use strict';
 // M01 battle scenes on the cracked-pavement world:
-//   S04 [16.50,19.00) "There are no peace treaties."
-//   S05 [19.00,22.42) "There are no surrenders. There is only absolute,"
-//   S06 [22.42,30.00) "unyielding extermination. Millions of bodies are piled up
-//                       every single day with absolutely zero hesitation."
-//   S07 [30.00,32.90) "It is a true world war."
+//   S04 [16.50,19.00) (narration quote removed; see private timing master)
+//   S05 [19.00,22.42) (narration quote removed; see private timing master)
+//   S06 [22.42,30.00) (narration quote removed; see private timing master)
+//   S06 [22.42,30.00) visual summary (narration text removed)
+//   S07 [30.00,32.90) (narration quote removed; see private timing master)
 const { PAL, rgba, mix } = require('../art/palette');
 const { clamp, lerp, smoothstep, easeInOut, easeInCubic, easeOutCubic, TAU } = require('../engine/util');
 const { DetailTracker } = require('../engine/detail');

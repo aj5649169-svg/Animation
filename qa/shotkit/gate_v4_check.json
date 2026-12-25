@@ -1,0 +1,262 @@
+{
+  "generatedAt": "2026-12-25T20:03:54.395Z",
+  "inputsPresent": {
+    "narration.mp3": true,
+    "visual_direction.png": true,
+    "RULES.txt": true,
+    "RULES-v4.txt": true,
+    "00-START-HERE.txt": true,
+    "Freebuff-Launch.txt": true
+  },
+  "decisions": {
+    "M05": {
+      "allowed": true,
+      "batch": [
+        "M05",
+        "M07"
+      ],
+      "prerequisites": [
+        "M04"
+      ],
+      "reasons": [],
+      "reasonCount": 0
+    },
+    "M06": {
+      "allowed": true,
+      "batch": [
+        "M05",
+        "M07"
+      ],
+      "prerequisites": [
+        "M04"
+      ],
+      "reasons": [],
+      "reasonCount": 0
+    },
+    "M07": {
+      "allowed": true,
+      "batch": [
+        "M05",
+        "M07"
+      ],
+      "prerequisites": [
+        "M04"
+      ],
+      "reasons": [],
+      "reasonCount": 0
+    },
+    "M08": {
+      "allowed": false,
+      "batch": [
+        "M08",
+        "M10"
+      ],
+      "prerequisites": [
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "reasons": [
+        "missing checkpoint for M05: /workspace/chats/edbb036182061c99e74f92f1/qa/M05/checkpoint.json",
+        "missing checkpoint for M06: /workspace/chats/edbb036182061c99e74f92f1/qa/M06/checkpoint.json",
+        "missing checkpoint for M07: /workspace/chats/edbb036182061c99e74f92f1/qa/M07/checkpoint.json"
+      ],
+      "reasonCount": 3
+    },
+    "M09": {
+      "allowed": false,
+      "batch": [
+        "M08",
+        "M10"
+      ],
+      "prerequisites": [
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "reasons": [
+        "missing checkpoint for M05: /workspace/chats/edbb036182061c99e74f92f1/qa/M05/checkpoint.json",
+        "missing checkpoint for M06: /workspace/chats/edbb036182061c99e74f92f1/qa/M06/checkpoint.json",
+        "missing checkpoint for M07: /workspace/chats/edbb036182061c99e74f92f1/qa/M07/checkpoint.json"
+      ],
+      "reasonCount": 3
+    },
+    "M10": {
+      "allowed": false,
+      "batch": [
+        "M08",
+        "M10"
+      ],
+      "prerequisites": [
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "reasons": [
+        "missing checkpoint for M05: /workspace/chats/edbb036182061c99e74f92f1/qa/M05/checkpoint.json",
+        "missing checkpoint for M06: /workspace/chats/edbb036182061c99e74f92f1/qa/M06/checkpoint.json",
+        "missing checkpoint for M07: /workspace/chats/edbb036182061c99e74f92f1/qa/M07/checkpoint.json"
+      ],
+      "reasonCount": 3
+    },
+    "M11": {
+      "allowed": false,
+      "batch": [
+        "M11",
+        "M13"
+      ],
+      "prerequisites": [
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "reasons": [
+        "missing checkpoint for M05: /workspace/chats/edbb036182061c99e74f92f1/qa/M05/checkpoint.json",
+        "missing checkpoint for M06: /workspace/chats/edbb036182061c99e74f92f1/qa/M06/checkpoint.json",
+        "missing checkpoint for M07: /workspace/chats/edbb036182061c99e74f92f1/qa/M07/checkpoint.json",
+        "missing checkpoint for M08: /workspace/chats/edbb036182061c99e74f92f1/qa/M08/checkpoint.json",
+        "missing checkpoint for M09: /workspace/chats/edbb036182061c99e74f92f1/qa/M09/checkpoint.json",
+        "missing checkpoint for M10: /workspace/chats/edbb036182061c99e74f92f1/qa/M10/checkpoint.json"
+      ],
+      "reasonCount": 6
+    },
+    "M12": {
+      "allowed": false,
+      "batch": [
+        "M11",
+        "M13"
+      ],
+      "prerequisites": [
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "reasons": [
+        "missing checkpoint for M05: /workspace/chats/edbb036182061c99e74f92f1/qa/M05/checkpoint.json",
+        "missing checkpoint for M06: /workspace/chats/edbb036182061c99e74f92f1/qa/M06/checkpoint.json",
+        "missing checkpoint for M07: /workspace/chats/edbb036182061c99e74f92f1/qa/M07/checkpoint.json",
+        "missing checkpoint for M08: /workspace/chats/edbb036182061c99e74f92f1/qa/M08/checkpoint.json",
+        "missing checkpoint for M09: /workspace/chats/edbb036182061c99e74f92f1/qa/M09/checkpoint.json",
+        "missing checkpoint for M10: /workspace/chats/edbb036182061c99e74f92f1/qa/M10/checkpoint.json"
+      ],
+      "reasonCount": 6
+    },
+    "M13": {
+      "allowed": false,
+      "batch": [
+        "M11",
+        "M13"
+      ],
+      "prerequisites": [
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "reasons": [
+        "missing checkpoint for M05: /workspace/chats/edbb036182061c99e74f92f1/qa/M05/checkpoint.json",
+        "missing checkpoint for M06: /workspace/chats/edbb036182061c99e74f92f1/qa/M06/checkpoint.json",
+        "missing checkpoint for M07: /workspace/chats/edbb036182061c99e74f92f1/qa/M07/checkpoint.json",
+        "missing checkpoint for M08: /workspace/chats/edbb036182061c99e74f92f1/qa/M08/checkpoint.json",
+        "missing checkpoint for M09: /workspace/chats/edbb036182061c99e74f92f1/qa/M09/checkpoint.json",
+        "missing checkpoint for M10: /workspace/chats/edbb036182061c99e74f92f1/qa/M10/checkpoint.json"
+      ],
+      "reasonCount": 6
+    },
+    "M14": {
+      "allowed": false,
+      "batch": [
+        "M14",
+        "M16"
+      ],
+      "prerequisites": [
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13"
+      ],
+      "reasons": [
+        "missing checkpoint for M05: /workspace/chats/edbb036182061c99e74f92f1/qa/M05/checkpoint.json",
+        "missing checkpoint for M06: /workspace/chats/edbb036182061c99e74f92f1/qa/M06/checkpoint.json",
+        "missing checkpoint for M07: /workspace/chats/edbb036182061c99e74f92f1/qa/M07/checkpoint.json",
+        "missing checkpoint for M08: /workspace/chats/edbb036182061c99e74f92f1/qa/M08/checkpoint.json",
+        "missing checkpoint for M09: /workspace/chats/edbb036182061c99e74f92f1/qa/M09/checkpoint.json",
+        "missing checkpoint for M10: /workspace/chats/edbb036182061c99e74f92f1/qa/M10/checkpoint.json",
+        "missing checkpoint for M11: /workspace/chats/edbb036182061c99e74f92f1/qa/M11/checkpoint.json",
+        "missing checkpoint for M12: /workspace/chats/edbb036182061c99e74f92f1/qa/M12/checkpoint.json"
+      ],
+      "reasonCount": 9
+    },
+    "M15": {
+      "allowed": false,
+      "batch": [
+        "M14",
+        "M16"
+      ],
+      "prerequisites": [
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13"
+      ],
+      "reasons": [
+        "missing checkpoint for M05: /workspace/chats/edbb036182061c99e74f92f1/qa/M05/checkpoint.json",
+        "missing checkpoint for M06: /workspace/chats/edbb036182061c99e74f92f1/qa/M06/checkpoint.json",
+        "missing checkpoint for M07: /workspace/chats/edbb036182061c99e74f92f1/qa/M07/checkpoint.json",
+        "missing checkpoint for M08: /workspace/chats/edbb036182061c99e74f92f1/qa/M08/checkpoint.json",
+        "missing checkpoint for M09: /workspace/chats/edbb036182061c99e74f92f1/qa/M09/checkpoint.json",
+        "missing checkpoint for M10: /workspace/chats/edbb036182061c99e74f92f1/qa/M10/checkpoint.json",
+        "missing checkpoint for M11: /workspace/chats/edbb036182061c99e74f92f1/qa/M11/checkpoint.json",
+        "missing checkpoint for M12: /workspace/chats/edbb036182061c99e74f92f1/qa/M12/checkpoint.json"
+      ],
+      "reasonCount": 9
+    },
+    "M16": {
+      "allowed": false,
+      "batch": [
+        "M14",
+        "M16"
+      ],
+      "prerequisites": [
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13"
+      ],
+      "reasons": [
+        "missing checkpoint for M05: /workspace/chats/edbb036182061c99e74f92f1/qa/M05/checkpoint.json",
+        "missing checkpoint for M06: /workspace/chats/edbb036182061c99e74f92f1/qa/M06/checkpoint.json",
+        "missing checkpoint for M07: /workspace/chats/edbb036182061c99e74f92f1/qa/M07/checkpoint.json",
+        "missing checkpoint for M08: /workspace/chats/edbb036182061c99e74f92f1/qa/M08/checkpoint.json",
+        "missing checkpoint for M09: /workspace/chats/edbb036182061c99e74f92f1/qa/M09/checkpoint.json",
+        "missing checkpoint for M10: /workspace/chats/edbb036182061c99e74f92f1/qa/M10/checkpoint.json",
+        "missing checkpoint for M11: /workspace/chats/edbb036182061c99e74f92f1/qa/M11/checkpoint.json",
+        "missing checkpoint for M12: /workspace/chats/edbb036182061c99e74f92f1/qa/M12/checkpoint.json"
+      ],
+      "reasonCount": 9
+    }
+  }
+}

@@ -1,7 +1,8 @@
 'use strict';
 // Records the designed, actually visible element families per scene layer.
-// RULES section 6: at least 100 visible designed foreground elements and 100
-// visible background elements per scene, in addition to the main subject.
+// RULES v4 section 8: aim for up to 100 meaningful designed elements in the foreground and
+// up to 100 in the background, and NEVER fewer than 60 in each (main subject excluded).
+// No filler: hidden items, identical noise, empty shapes and padding particles do not count.
 class DetailTracker {
   constructor(sceneId) {
     this.sceneId = sceneId;
@@ -18,10 +19,13 @@ class DetailTracker {
   }
   note(text) { this.notes.push(text); }
   summary() {
-    const out = { scene: this.sceneId, foreground: { total: this.total('fg'), families: { ...this.layers.fg } },
+    const out = { scene: this.sceneId, rule: 'RULES v4 s.8', minPerLayer: DetailTracker.MIN_PER_LAYER, targetPerLayer: DetailTracker.TARGET_PER_LAYER,
+      foreground: { total: this.total('fg'), families: { ...this.layers.fg } },
       background: { total: this.total('bg'), families: { ...this.layers.bg } }, notes: this.notes };
-    out.pass = out.foreground.total >= 100 && out.background.total >= 100;
+    out.pass = out.foreground.total >= DetailTracker.MIN_PER_LAYER && out.background.total >= DetailTracker.MIN_PER_LAYER;
     return out;
   }
 }
+DetailTracker.MIN_PER_LAYER = 60;
+DetailTracker.TARGET_PER_LAYER = 100;
 module.exports = { DetailTracker };

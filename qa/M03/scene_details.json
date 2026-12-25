@@ -9,7 +9,7 @@
       "start": 120,
       "end": 123,
       "title": "Calm garden soil: one ordinary worker walks alone in warm light; drifting pollen",
-      "cues": "\"Obviously, normal insects don't operate like this.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S23-ordinary-ant",
         "foreground": {
@@ -48,7 +48,7 @@
       "start": 123,
       "end": 128,
       "title": "Two ordinary workers walk in, tussle over a dead caterpillar, one drags it away and the other follows",
-      "cues": "\"If a normal ant colony runs into another ant colony, they might fight over a dead caterpillar.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S24-caterpillar",
         "foreground": {
@@ -88,7 +88,7 @@
       "start": 128,
       "end": 134,
       "title": "Two nest mounds far apart, a small scuffle between neighbours; measuring tape draws across and is struck through: not a 30-mile border",
-      "cues": "\"But they aren't establishing 30 mile militarized borders.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S25-local-quarrel",
         "foreground": {
@@ -130,7 +130,7 @@
       "start": 134,
       "end": 137,
       "title": "Species card: ant specimen in spotlight; THE COMBATANTS IN THIS ENDLESS WAR / the Argentine ant / Linepithema humile",
-      "cues": "\"The combatants in this endless war are a species called the Argentine ant.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S26-argentine-ant",
         "foreground": {
@@ -164,8 +164,8 @@
       "endFrame": 8520,
       "start": 137,
       "end": 142,
-      "title": "Illustrative South America map: Paraná River draws on through the hatched drainage basin; origin and flood-prone lowlands labels",
-      "cues": "\"Originally, these ants were only found around the Paraná River drainage basin in South America.\"",
+      "title": "Illustrative South America map: Paran\u00e1 River draws on through the hatched drainage basin; origin and flood-prone lowlands labels",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S27-parana-basin",
         "foreground": {
@@ -206,7 +206,7 @@
       "start": 142,
       "end": 146,
       "title": "Storm over the riverbank: rain, river rises over the bank edge, chamber workers stir in the soil cross-section",
-      "cues": "\"The environment there is incredibly harsh and prone to severe flooding.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S28-storm-bank",
         "foreground": {
@@ -248,7 +248,7 @@
       "start": 146,
       "end": 152,
       "title": "Same bank: floodwater climbs and submerges the nest chambers; workers climb up through the soil, bubbles rise",
-      "cues": "\"For an ant colony living in the dirt, a massive flood means, well, you're probably all gonna die.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S29-flood-nest",
         "foreground": {
@@ -292,7 +292,7 @@
       "start": 152,
       "end": 156,
       "title": "High water: a bobbing FOR SALE sign stands in the flood, bubbles from the drowned mound, workers cling to the last grass tips",
-      "cues": "\"It's not exactly great for real estate.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S30-real-estate",
         "foreground": {
@@ -339,7 +339,7 @@
       "start": 156,
       "end": 159,
       "title": "Petrol beat: ant specimen rim-lit in amber beside TO SURVIVE / they had to adapt; underline draws on",
-      "cues": "\"So, to survive, the Argentine ants had to adapt.\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S31-adapt",
         "foreground": {
@@ -375,7 +375,7 @@
       "start": 159,
       "end": 165,
       "title": "Two ordinary nest mounds: workers rush in, a hero pair locks mandibles, one is killed and falls",
-      "cues": "\"Instead of acting like normal ants, which are highly territorial and will instantly kill any ant from a neighboring nest,\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S32-normal-fight",
         "foreground": {
@@ -416,7 +416,7 @@
       "start": 165,
       "end": 171,
       "title": "Low river: two Argentine workers walk in, tap antennae and stay together; rain starts, water rises, a small living cluster forms",
-      "cues": "\"the Argentine ants learned to cooperate. When the floodwaters rose,\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S33-cooperate",
         "foreground": {
@@ -461,7 +461,7 @@
       "start": 171,
       "end": 180,
       "title": "Top-down flood: two clusters of linked workers drift together and merge into one floating raft; three queens walk into the protected centre (continues into M04)",
-      "cues": "\"different colonies would actually merge together to build floating rafts out of their own bodies, saving the queens and ensuring the survival of the species. Which is both incredibly genius and\"",
+      "cues": "visual beat (narration text withheld; private timing master)",
       "details": {
         "scene": "S34-living-raft",
         "foreground": {

@@ -1,7 +1,7 @@
 'use strict';
-// Sequential minute gate (RULES section 4/7, amended PASS conditions).
-//
-// Minute N+1 unlocks only when minute N has a PASS checkpoint and:
+// Minute gate: sequential for M01-M04, RULES v4 batch rule for M05-M16 (see checkGate below).
+// A minute unlocks only when every required earlier minute has a PASS checkpoint and:
+//   - (the checks below; for a batch, every minute of the previous batch is validated in full)
 //   - frame interval is exact, input hashes are current, openDefects is empty;
 //   - the recorded verifiedCommit exists on the remote branch;
 //   - the checkpoint records the master hash + ffprobe/decode evidence, and the stored
@@ -154,28 +154,26 @@ function checkDriveBundle(cp, reasons) {
 
 // opts: { checkpointDir, inputs: {name: absPath}, manifestFile, remoteCheck: (sha)=>bool, remoteRef,
 //         repoRoot, probeProxy (default true) }
-function checkGate(minute, opts = {}) {
-  const prev = previousMinute(minute);
-  if (!prev) return { allowed: true, reasons: [], note: 'first minute has no predecessor' };
+function validatePass(m, opts = {}) {
   const repoRoot = opts.repoRoot || process.cwd();
   const cpDir = opts.checkpointDir || path.join(repoRoot, 'qa');
-  const cpPath = path.join(cpDir, prev, 'checkpoint.json');
+  const cpPath = path.join(cpDir, m, 'checkpoint.json');
   const reasons = [];
   if (!fs.existsSync(cpPath)) {
-    return { allowed: false, minute, previous: prev, reasons: [`missing checkpoint for ${prev}: ${cpPath}`], checkpoint: null };
+    return { minute: m, allowed: false, reasons: [`missing checkpoint for ${m}: ${cpPath}`], checkpoint: null };
   }
   let cp;
   try { cp = JSON.parse(fs.readFileSync(cpPath, 'utf8')); }
-  catch (e) { return { allowed: false, minute, previous: prev, reasons: [`invalid checkpoint JSON for ${prev}`], checkpoint: null }; }
-  if (cp.minute !== prev) reasons.push(`checkpoint minute mismatch: ${cp.minute} != ${prev}`);
-  if (cp.status !== 'PASS') reasons.push(`${prev} status is ${cp.status || 'missing'} (must be PASS)`);
+  catch (e) { return { minute: m, allowed: false, reasons: [`invalid checkpoint JSON for ${m}`], checkpoint: null }; }
+  if (cp.minute !== m) reasons.push(`checkpoint minute mismatch: ${cp.minute} != ${m}`);
+  if (cp.status !== 'PASS') reasons.push(`${m} status is ${cp.status || 'missing'} (must be PASS)`);
   // frame interval must be the exact expected range of the previous minute
-  const exp = MINUTES[prev];
-  if (!Array.isArray(cp.frames) || cp.frames[0] !== exp.start || cp.frames[1] !== exp.end) reasons.push(`${prev} frame interval ${JSON.stringify(cp.frames)} != [${exp.start},${exp.end})`);
-  if (!cp.outputHash) reasons.push(`${prev} has no output hash`);
+  const exp = MINUTES[m];
+  if (!Array.isArray(cp.frames) || cp.frames[0] !== exp.start || cp.frames[1] !== exp.end) reasons.push(`${m} frame interval ${JSON.stringify(cp.frames)} != [${exp.start},${exp.end})`);
+  if (!cp.outputHash) reasons.push(`${m} has no output hash`);
   // input hashes must still match the current input files
   const inputs = opts.inputs || {};
-  if (!cp.inputHashes || Object.keys(cp.inputHashes).length === 0) reasons.push(`${prev} recorded no input hashes`);
+  if (!cp.inputHashes || Object.keys(cp.inputHashes).length === 0) reasons.push(`${m} recorded no input hashes`);
   else {
     for (const [name, hash] of Object.entries(cp.inputHashes)) {
       const curFile = inputs[name];
@@ -186,31 +184,85 @@ function checkGate(minute, opts = {}) {
     }
   }
   // remote commit must exist
-  if (!cp.verifiedCommit) reasons.push(`${prev} has no verified remote commit SHA`);
+  if (!cp.verifiedCommit) reasons.push(`${m} has no verified remote commit SHA`);
   else {
     const exists = opts.remoteCheck ? !!opts.remoteCheck(cp.verifiedCommit) : remoteRefContains(cp.verifiedCommit, opts.remoteRef || 'refs/heads/debunker/ant-wars', repoRoot);
     if (!exists) reasons.push(`recorded commit ${String(cp.verifiedCommit).slice(0, 10)}… not found on remote`);
   }
   // previous QA must not have open defects
-  if (Array.isArray(cp.openDefects) && cp.openDefects.length > 0) reasons.push(`${prev} has ${cp.openDefects.length} open defects`);
+  if (Array.isArray(cp.openDefects) && cp.openDefects.length > 0) reasons.push(`${m} has ${cp.openDefects.length} open defects`);
   // PASS evidence (amended project rule: no Drive video upload is required or allowed as evidence)
   if (cp.status === 'PASS') {
-    if (cp.blockingIssue) reasons.push(`${prev} PASS checkpoint still records a blockingIssue`);
-    if (!cp.reviewers || !cp.reviewers.audio || !cp.reviewers.visual) reasons.push(`${prev} checkpoint records no reviewers`);
-    if (!['AUTOMATED_CHECKS_PASS_REVIEW_PENDING', 'PASS'].includes(cp.qaAutomatedStatus)) reasons.push(`${prev} qaAutomatedStatus ${JSON.stringify(cp.qaAutomatedStatus)} is not a passing automated QA status`);
-    checkMasterEvidence(cp, prev, exp, cpDir, reasons);
+    if (cp.blockingIssue) reasons.push(`${m} PASS checkpoint still records a blockingIssue`);
+    if (!cp.reviewers || !cp.reviewers.audio || !cp.reviewers.visual) reasons.push(`${m} checkpoint records no reviewers`);
+    if (!['AUTOMATED_CHECKS_PASS_REVIEW_PENDING', 'PASS'].includes(cp.qaAutomatedStatus)) reasons.push(`${m} qaAutomatedStatus ${JSON.stringify(cp.qaAutomatedStatus)} is not a passing automated QA status`);
+    checkMasterEvidence(cp, m, exp, cpDir, reasons);
     checkReviewProxy(cp, repoRoot, reasons, opts.probeProxy !== false);
     checkDriveBundle(cp, reasons);
     const rep = cp.qaReport;
-    if (!rep || rep.path !== `qa/${prev}/QA_${prev}.md`) reasons.push(`${prev} checkpoint records no QA report path`);
+    if (!rep || rep.path !== `qa/${m}/QA_${m}.md`) reasons.push(`${m} checkpoint records no QA report path`);
     else {
       const f = path.join(repoRoot, rep.path);
-      if (!fs.existsSync(f) || fs.statSync(f).size < 1000) reasons.push(`${prev} QA report missing or empty: ${rep.path}`);
-      else if (Number(rep.bytes) && fs.statSync(f).size !== Number(rep.bytes)) reasons.push(`${prev} QA report size does not match record`);
+      if (!fs.existsSync(f) || fs.statSync(f).size < 1000) reasons.push(`${m} QA report missing or empty: ${rep.path}`);
+      else if (Number(rep.bytes) && fs.statSync(f).size !== Number(rep.bytes)) reasons.push(`${m} QA report size does not match record`);
     }
-    if (cp.videoLink) reasons.push(`${prev} PASS checkpoint records a videoLink; the master stays local and no Drive video link may be claimed`);
+    if (cp.videoLink) reasons.push(`${m} PASS checkpoint records a videoLink; the master stays local and no Drive video link may be claimed`);
   }
-  return { allowed: reasons.length === 0, minute, previous: prev, reasons, checkpoint: cp };
+  return { minute: m, allowed: reasons.length === 0, reasons, checkpoint: cp };
+}
+
+// RULES v4 batch gate: M05-M07, M08-M10, M11-M13, M14-M16.
+// A whole batch may be animated and every minute in it may be worked on, but the next batch only
+// unlocks when all three minutes of the previous batch have complete PASS checkpoints.
+// M01-M04 keep the sequential rule (each already PASS under the old gate).
+const BATCHES = [['M05', 'M07'], ['M08', 'M10'], ['M11', 'M13'], ['M14', 'M16']];
+
+function batchFor(minute) {
+  for (let i = 0; i < BATCHES.length; i++) if (minute >= BATCHES[i][0] && minute <= BATCHES[i][1]) return { index: i, minutes: BATCHES[i] };
+  return null;
+}
+
+function batchMembers(edgePair) {
+  return MIN_ORDER.filter((m) => m >= edgePair[0] && m <= edgePair[1]);
+}
+
+function requiredFor(minute) {
+  const b = batchFor(minute);
+  if (!b) {
+    const prev = previousMinute(minute);
+    return prev ? [prev] : [];
+  }
+  if (b.index === 0) return ['M04'];
+  const out = [];
+  for (let i = 0; i < b.index; i++) out.push(...batchMembers(BATCHES[i]));
+  return out;
+}
+
+function checkGate(minute, opts = {}) {
+  if (!MIN_ORDER.includes(minute)) {
+    return { allowed: false, minute, reasons: [`unknown minute ${minute}`], checkpoint: null };
+  }
+  const b = batchFor(minute);
+  if (b) {
+    const required = requiredFor(minute);
+    const reasons = [];
+    const checkpoints = [];
+    for (const r of required) {
+      const res = validatePass(r, opts);
+      checkpoints.push(res.checkpoint);
+      for (const reason of res.reasons) reasons.push(reason.startsWith(r + ' ') || reason.startsWith('missing checkpoint for ' + r) ? reason : `${r}: ${reason}`);
+    }
+    return {
+      allowed: reasons.length === 0, minute, rule: 'RULES v4 batch gate',
+      batch: b.minutes, batchMinutes: batchMembers(b.minutes), batchIndex: b.index, withinBatch: true,
+      prerequisites: required, previous: required[required.length - 1] || null,
+      reasons, checkpoints,
+    };
+  }
+  const prev = previousMinute(minute);
+  if (!prev) return { allowed: true, reasons: [], note: 'first minute has no predecessor' };
+  const res = validatePass(prev, opts);
+  return { allowed: res.reasons.length === 0, minute, previous: prev, rule: 'sequential gate (M01-M04)', reasons: res.reasons, checkpoint: res.checkpoint };
 }
 
 function remoteRefContains(sha, ref, cwd = process.cwd()) {
@@ -226,4 +278,4 @@ function remoteRefContains(sha, ref, cwd = process.cwd()) {
   return anc.status === 0;
 }
 
-module.exports = { checkGate, previousMinute, remoteRefContains, sha256File, MIN_ORDER, TOTAL_FRAMES, PROXY_MAX_BYTES };
+module.exports = { checkGate, validatePass, previousMinute, batchFor, requiredFor, batchMembers, BATCHES, remoteRefContains, sha256File, MIN_ORDER, TOTAL_FRAMES, PROXY_MAX_BYTES };

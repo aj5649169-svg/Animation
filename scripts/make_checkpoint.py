@@ -18,6 +18,7 @@ INPUTS = {
     "narration.mp3": "private/input/narration.mp3",
     "visual_direction.png": "private/input/visual_direction.png",
     "RULES.txt": "docs/source/RULES.txt",
+    "RULES-v4.txt": "docs/source/RULES-v4.txt",
     "00-START-HERE.txt": "docs/source/00-START-HERE.txt",
     "Freebuff-Launch.txt": "docs/source/Freebuff-Launch.txt",
 }
