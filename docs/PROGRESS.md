@@ -1,0 +1,185 @@
+# ANT WARS — production progress
+
+**Current status: Minute 04 PASS, Minute 05 authored but not rendered, M06 locked.**
+
+As of 2026-12-25 05:00 IST. Branch: `debunker/ant-wars`. Tip at time of writing: `b9a2da3b44cc67625a3d36cb0ac4ae3acee01e75`.
+`main` stays at `f726a5054a5c5ab75f6de257f358a1ff2382d389` (never pushed to).
+
+## A. What is done and verified
+
+### Timeline contract
+- Native output: 3840×2160, 16:9, square pixels, progressive, constant 60/1 fps.
+- Total: 946.2 s = 56,772 frames. M01–M15 are 3,600 frames each; M16 is 2,772 frames (`src/shots/m01.js`, `TOTAL_FRAMES`, `MINUTES`).
+- Audio duration: 946.2 s, from the private narration MP3.
+- Work order: one minute at a time. A PASS checkpoint for minute N unlocks minute N+1 (`src/gate.js`).
+
+### PASS minutes (verified)
+
+| Minute | Frames | Master bytes | Master sha256 | Proxy (in `review/`) | Proxy bytes | Proxy sha256 | Evidence commit A | Checkpoint commit B |
+|---|---|---|---|---|---|---|---|---|
+| M01 | [0,3600) | 105,901,366 | `577516ac139740c1007e461fd5c65f9577814fc01c136f0e38d07037888b6c89` | `review/M01_proxy.mp4` | 3,715,551 | `11feede98c87e31186d9c51c1db728aebef2e48a4c3856ac5f2b95148be31f1d` | `86be7f3` | `113492c` |
+| M02 | [3600,7200) | 130,143,799 | `bb11d0476becb68b11909e150eb02fd8fdcd1473066971a6aa5d51dc482c38f4` | `review/M02_proxy.mp4` | 3,731,978 | `219d56b83f499ffa3690b469c77273be3aa7519a4804d40a49ebb622fa5d69ce` | `3167ecf` | `cf03296` |
+| M03 | [7200,10800) | 76,488,111 | `0d61509aa125e341d95f6a30ec5efedb6e4ec5ff78fd2958888a28a4f29c7b68` | `review/M03_proxy.mp4` | 3,761,129 | `aee410f92d417137ccb35c7158004f1437995bb2de4e42ad4a78230dec42c8b5` | `4679328` | `41cd448` |
+| M04 | [10800,14400) | 85,563,215 | `be9b267852f59d72fa6673eb2d6f647f448bf459428f0ee3fd5c085f146dd005` | `review/M04_proxy.mp4` | 3,660,571 | `d61a1f0bf2dba6d3c8f9f0ea57848cf059d0db9a7787c62996b1dcf4fc5d35df` | `bb37b82` | `e03a9da` |
+
+Each minute has `qa/M0x/checkpoint.json` with:
+- status `PASS`, 3,600 frames, 3840×2160 60/1, open defects `[]`, `videoLink` null, audio reviewer "UNVERIFIED".
+- a 16-entry Drive QA bundle (`qa/M0x/drive_bundle.json`, text/JSON/images only).
+- a written QA report `qa/M0x/QA_M0x.md`.
+
+Masters stay on the build machine (`out/M0x/M0x.mp4`). Drive holds only proxies and QA evidence files; no video is uploaded.
+
+### Combined silent review reel
+- File: `review/antwars_M01-M04_review.mp4`, bytes 14,868,685, sha256 `41bf61b699b236bf83dd7bc004f83402c27c9bbd53b51430cf8f639ba2472743`.
+- 14,400 frames / 240.000 s, 1280×720, 60/1, H.264 High@40, no audio stream.
+- Built with the ffmpeg concat demuxer `-c copy` from the four proxies (no re-encode). Metadata: `review/antwars_M01-M04_review.json`.
+- Public link: https://github.com/aj5649169-svg/Animation/blob/debunker/ant-wars/review/antwars_M01-M04_review.mp4
+
+### Minute 05 (authored only — NOT rendered, NOT PASS)
+- Scenes: `src/scenes/m05_scenes.js`, shots S47–S57, frames [14400, 18000) = 04:00–05:00.
+- Registered in `src/shots/m01.js` (`M05_SHOTS`, `SHOTS_BY_MINUTE`, cases `m05_scenes:S47`…`S57`).
+- Shot rows S47–S57 are in `docs/shots.csv` (64 shot rows total, S01–S57).
+- `qa/M05/scene_details.json`: all 11 shots PASS on detail counts (fg 111–227, bg 122–129).
+- Motion probe (`node work/motion_probe.js M05 14400 18000`): 3,599 frames checked, frozen runs `[]`, cameras linear. Lowest per-10 s luma diff is 0.073 in 250–255 s (9 isolated frames below 0.08 in S49). Recorded in `qa/M05/STATUS.txt`.
+- `qa/M05/STATUS.txt` states: "AUTHORED AND PROBED ONLY. NOT RENDERED. NOT QA'd. NOT PASS."
+- No M05 master, QA JSON, proxy, Drive bundle or checkpoint exists.
+- Only 4 of 7 preview frames were viewed (S47, S49, S53, S57). The other frames (S48, S50, S51, S52, S54, S55, S56) were not reviewed.
+- M06 is locked. M05 is allowed to start because M04 is PASS (`qa/M04/checkpoint.json`).
+
+### Known open issue on M05 (fix before render)
+- Hand-off at 240.0–241.7 s: M04 S46 exits on a wide garden with a 46-worker swarm marching right. The narration tail "unchecked" ends at 241.29 s. M05 S47 starts at 240.0 on the illustrative world chart. The swarm is not carried across that gap. See `qa/M05/STATUS.txt`.
+- Other checks listed there: S52–S55 petri dish scale/labels, S53 red accents against the palette rule, S48 chip layout. These are not verified.
+
+### Git history on `debunker/ant-wars` (recent first)
+- `b9a2da3` Author Minute 05 (S47–S57) scenes with probe and NOT PASS status
+- `0bd77a5` Add silent review reel of passed minutes M01–M04
+- `e03a9da` Mark M04 PASS under the evidence gate with its Drive QA bundle and verified commit
+- `bb37b82` Add Minute 04 (S35–S46) with QA, silent review proxy and evidence
+- `41cd448` Mark M03 PASS under the evidence gate with its Drive QA bundle and verified commit
+- `4679328` Add Minute 03 (S23–S34) QA, review proxy and rig ground fix
+- `cf03296` Mark M02 PASS under the evidence gate and record its Drive QA bundle and verified commit
+- `3167ecf` Add Minute 02 (S13–S22) QA, review proxy and sources; auth M03 scenes
+- `113492c` Mark M01 PASS under the new evidence gate and record its Drive QA bundle and verified commit
+- `86be7f3` Change the PASS gate to evidence in the checkpoint and add the audio-free M01 review proxy
+- Earlier: `6891312` (renderer, S01–S12, docs, gate, tests), `2e65647`, `49b3519`, `d719f7c`, `c39815f`, `534b4c7`.
+- `STATUS.md` is the older status file; `docs/shots.csv` is the shot table. Binding rules: `AGENTS.md`, `docs/source/RULES.txt`.
+
+### Review limits (true for every minute so far)
+- Audio listening: **UNVERIFIED**. No person has listened to any master. Proxies are silent.
+- Visual review: done by an agent on frames, contact sheets and 100 % 4K crops, not by a person playing the video.
+- Close adaptation of the narration stays PRIVATE REVIEW until reuse rights are confirmed.
+
+## B. How it was done
+
+### Rules and inputs
+- `AGENTS.md` and `docs/source/RULES.txt` (v2) set the render contract, style, detail counts and PASS gate.
+- `docs/source/00-START-HERE.txt` and `docs/source/Freebuff-Launch.txt` are the brief copies.
+- Private inputs (not in git): `private/input/narration.mp3` (Drive ID `1zkHK0iLffOYPUmPd5QIliJ4DhZL34vvO`, MD5 `8c5ed9ad81af7bb46935802ba9f129cd`), `private/input/visual_direction.png`.
+- Input sha256 values are recorded in every checkpoint (`inputHashes`) and checked by the gate.
+
+### Renderer and tools
+- `src/render.js`: Node + `@napi-rs/canvas` 0.1.80 draws each frame at its own absolute time f/60, streams raw RGBA to FFmpeg (libx264, High@5.2, yuv420p, bt709, 60/1). `minute` mode renders 15 s chunks (900 frames) into `out/<M>/`, writes `out/<M>/render_manifest.json`, reuses verified chunks on resume, then concats and muxes AAC stereo 48 kHz with faststart.
+- `src/preview.js`: PNG frames and low-res preview clips.
+- `src/qa.js`: ffprobe, full decode, PTS check, 192×108 luma scan (black frames, frozen runs, jumps), 6 contact sheets (1 s steps), boundary frames (first/mid/last of every shot), a per-shot detail pass, and `qa/<M>/qa_automated.json`.
+- `src/gate.js` + `tests/gate.test.mjs`: the PASS gate. It checks the previous minute's checkpoint: status PASS, exact frame range, current input hashes, verified commit on the remote, no open defects, master hash and probe evidence matching `qa_automated.json`, proxy in `review/` (under 4 MB, 1280×720 or 960×540, 60/1, 0 audio streams), a Drive QA bundle with real ids and links and no video, and a QA report of at least 1000 B. `videoLink` must be null.
+- `scripts/make_proxy.js`: 2-pass libx264 veryfast, `-an`, 1280×720, 60/1, steps the bitrate down until the file is under 4 MB. Writes `review/<M>_proxy.mp4` and `review/<M>_proxy.json`.
+- `scripts/make_checkpoint.py`: builds `qa/<M>/checkpoint.json` from the render manifest, `qa_automated.json`, proxy JSON, Drive bundle and QA report.
+- Scene registry: `src/shots/m01.js` (`shotsForMinute`, `shotForFrame`, `Renderer`, `MINUTES`).
+- Scene code: `src/scenes/` (s01…s11, `m02_map.js`, `m02_side.js`, `m03_scenes.js`, `m04_scenes.js`, `m05_scenes.js`), art layers in `src/art/`, ant rig in `src/rig/ant.js`, helpers in `src/engine/`.
+
+### Workflow for one minute (as used for M01–M04)
+1. **Plan**: add shot rows to `docs/shots.csv`, write scene builders in `src/scenes/`, register them in `src/shots/m01.js`. Maps carry an "illustrative" footer or chip.
+2. **Details**: `node src/render.js details --minute <M>` writes `qa/<M>/scene_details.json`. Every shot needs at least 100 foreground and 100 background designed elements; fix by adding real drawn families, not by padding the tracker.
+3. **Preview and motion**: view preview PNGs (e.g. `work/prev_m05/`), fix layout and label issues. Run the local motion probe `work/motion_probe.js <M> <startFrame> <endFrame>` and remove any frozen run. Note: `work/` is gitignored and not in the repo; the probe script exists only on the build machine.
+4. **Native render**: `node src/render.js minute --minute <M> --audio private/input/narration.mp3 --preset veryfast --crf 17 --chunkSeconds 15` (add `--force` only for a full re-render). Run it in the background with a log file; on 2 vCPU a minute took roughly 7–10 min.
+5. **QA**: `node src/qa.js --minute <M> --file out/<M>/<M>.mp4 --qaDir qa/<M>`. Make 100 % 4K crops with ffmpeg crop into `qa/<M>/crops/`. View the 6 contact sheets, boundary frames and crops. Fix defects; if only one chunk is affected, remove or invalidate that chunk in `out/<M>/render_manifest.json`, delete the part file, and re-run render without `--force` to reuse verified chunks (as done for M04 chunk 3). Re-run QA on the final master.
+6. **Proxy**: `node scripts/make_proxy.js --minute <M>`. Commit `review/<M>_proxy.mp4` and `review/<M>_proxy.json`.
+7. **QA report and Drive bundle**: write `qa/<M>/QA_<M>.md` (made with a local script such as `work/make_qa_md_m04.py`, which is not in git). Upload the QA bundle files (QA report, QA JSON, scene details, 6 contact sheets, 4 crops, 3 boundary frames = 16 entries) to the Drive Review folder `1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ` with the `googledrive_els-rain` account, then write `qa/<M>/drive_bundle.json` with real ids and links (local template: `work/make_m04_bundle.py`, `work/m04_ids.json`, not in git). No video is uploaded.
+8. **Evidence commit A** (sources, `qa/<M>/*`, proxy, `docs/shots.csv`), push to `debunker/ant-wars`, check the remote SHA.
+9. **Checkpoint and gate demo**, commit B:
+   - `python3 scripts/make_checkpoint.py --minute <M> --commit <commit A SHA> --status PASS --proxy review/<M>_proxy.json --drive-bundle qa/<M>/drive_bundle.json --qa-report qa/<M>/QA_<M>.md --audio-reviewer "UNVERIFIED (automated stream/decode checks only; needs a human listen)" --visual-reviewer "agent frame review of rendered master (not human playback)" --defect-json '[]'`
+   - Save the gate result for the next minute as `qa/<M>/gate_allow_demo.txt` (example: `qa/M04/gate_allow_demo.txt`).
+   - Update `STATUS.md` and `qa/<M>/STATUS.txt`.
+10. **Push commit B**, verify `git ls-remote origin refs/heads/debunker/ant-wars refs/heads/main`, then upload the checkpoint and bundle to the Drive Checkpoints folder `1P4yPGRBhHMBBCor7qkWf005VjRdpeu41`. Only then start the next minute.
+11. `node --test tests/gate.test.mjs` checks the gate logic (13 tests). Run it only when the gate code changes.
+
+## C. What is still to do, in order
+
+1. **Fix the M05 hand-off at 240.0–241.7 s.** Continue the S46 marching swarm to about 241.3 s (narration tail "unchecked"), or carry the state into S47 the same way M04 S35 wrapped the S34 builder. Record the decision in `qa/M05/STATUS.txt`.
+2. **Finish the M05 preview review.** View S48, S50, S51, S52, S54, S55, S56. Check the petri dish ant scale (1.5–1.6 inside r≈330), label and chip placement, no clipping, S48 chip layout, and whether the red accents in S53 break the cyan/amber-only overlay rule. Fix any issue. Re-run details and the motion probe.
+3. **Render M05 natively** (4 chunks, about 7–10 min), run `src/qa.js`, make crops, review sheets, fix defects by re-rendering only the affected chunk, re-run QA.
+4. **Proxy, QA report, Drive bundle, commit A + push, checkpoint + gate demo (M06 allowed) + STATUS update + commit B + push, Drive checkpoints upload.** Run the gate test for M06 if needed. Leave audio UNVERIFIED.
+5. **Minutes 06–16, one at a time through the same loop.** M16 is [54000, 56772) = 2,772 frames. M06 continues the megacolony network from M05 S57: M05 ends mid-sentence at 300.0 s ("trillions", ends at 303.80 s).
+6. **Audio verification.** A person must listen to each private master (M01–M16) and confirm sync, cue alignment and levels. Until then every checkpoint keeps audio UNVERIFIED. Proxies are silent, so review requires the local masters.
+7. **Final assembly.** Join the 16 passed minutes (native segments, one full audio mux at 56,772 frames / 946.2 s), then final QA and delivery. There is no `src/assemble.js` in the repo yet; README says it is not implemented. It must be written when 16 PASS checkpoints exist. Do not guess its interface.
+8. **Optional:** extend the silent review reel with passed minutes (same concat `-c copy` method as `review/antwars_M01-M04_review.mp4`).
+
+## D. How to do each remaining step (commands from the repo)
+
+Setup (only if dependencies or private inputs are missing):
+```bash
+npm ci                                   # @napi-rs/canvas 0.1.80 per package-lock.json
+# private/input/narration.mp3 and private/input/visual_direction.png are not in git
+```
+
+Preview frames and details:
+```bash
+node src/preview.js frames --minute M05 --frames 14600,14850,15350,15900,16450,17100,17800 --scale 0.25 --outdir work/prev_m05
+node src/render.js details --minute M05 --out qa/M05/scene_details.json
+node work/motion_probe.js M05 14400 18000          # local script, work/ is gitignored
+```
+
+Native render (resumable; `--force` only for a full re-render):
+```bash
+node src/render.js minute --minute M05 --audio private/input/narration.mp3 \
+  --preset veryfast --crf 17 --chunkSeconds 15
+# in the background: add  > work/render_m05.log 2>&1 < /dev/null &  and poll the log
+sha256sum out/M05/M05.mp4
+```
+
+QA, crops and review:
+```bash
+node src/qa.js --minute M05 --file out/M05/M05.mp4 --qaDir qa/M05
+ffmpeg -y -v error -ss <localSec> -i out/M05/M05.mp4 -vf crop=w:h:x:y -frames:v 1 -q:v 2 qa/M05/crops/<name>_100pct_4k.jpg
+# localSec = absolute seconds - 240; view qa/M05/contact_00_10.jpg … contact_50_60.jpg, frames/, crops/
+```
+
+Proxy:
+```bash
+node scripts/make_proxy.js --minute M05        # writes review/M05_proxy.mp4 + review/M05_proxy.json, <4 MB, no audio
+```
+
+QA report, Drive bundle and checkpoint (copy the M04 templates in `work/`, which are local only):
+```bash
+# 1. write qa/M05/QA_M05.md (template: work/make_qa_md_m04.py)
+# 2. upload the 16 QA files to Drive folder 1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ (account googledrive_els-rain)
+#    and write qa/M05/drive_bundle.json (template: work/make_m04_bundle.py, work/m04_ids.json)
+# 3. commit A (sources + qa/M05/* + review/M05_proxy.* + docs/shots.csv), push, read the remote SHA
+python3 scripts/make_checkpoint.py --minute M05 --commit <commit A SHA> --status PASS \
+  --proxy review/M05_proxy.json --drive-bundle qa/M05/drive_bundle.json --qa-report qa/M05/QA_M05.md \
+  --audio-reviewer "UNVERIFIED (automated stream/decode checks only; needs a human listen)" \
+  --visual-reviewer "agent frame review of rendered master (not human playback)" --defect-json '[]'
+```
+
+Gate check for the next minute (write the output to `qa/M05/gate_allow_demo.txt`):
+```bash
+node -e "const{checkGate}=require('./src/gate.js');const r=checkGate('M06',{checkpointDir:'qa',repoRoot:process.cwd(),inputs:{'narration.mp3':'private/input/narration.mp3','visual_direction.png':'private/input/visual_direction.png','RULES.txt':'docs/source/RULES.txt','00-START-HERE.txt':'docs/source/00-START-HERE.txt','Freebuff-Launch.txt':'docs/source/Freebuff-Launch.txt'},remoteRef:'refs/heads/debunker/ant-wars'});console.log(JSON.stringify(r,null,2))"
+node --test tests/gate.test.mjs
+```
+
+Push and verify:
+```bash
+git -c user.name="Freebuff" -c user.email="noreply@freebuff.com" commit -m "<message>"
+# push via the cloud_git connector: branch debunker/ant-wars
+git ls-remote origin refs/heads/debunker/ant-wars refs/heads/main
+```
+
+Files to read before starting M05 render: `qa/M05/STATUS.txt`, `src/scenes/m05_scenes.js`, `src/shots/m01.js`, `qa/M04/QA_M04.md`, `qa/M04/checkpoint.json`, `docs/source/RULES.txt`, `AGENTS.md`, `docs/shots.csv` (S47–S57).
+
+## E. Constraints and limits to keep in mind
+- Branch `debunker/ant-wars` only. Never push to `main`, never force-push, merge or tag.
+- Commit footer required: `🤖 Generated with Freebuff` / `Co-Authored-By: Freebuff <noreply@freebuff.com>`.
+- No private audio, private transcript, credentials or 4K master in git. Masters in `out/`, inputs in `private/`, working files in `work/` are gitignored.
+- Drive uploads work only for text/JSON/images from public URLs or platform text. Drive upload of binary MP4 fails (5 MB cap). No Drive video link may be claimed.
+- Measured on the 2 vCPU workspace: M04 chunks 73–117 s each, QA about 3 min, proxy about 1 min. Do not run heavy jobs in parallel.
+- Do not use `npx convex login/dev`. Do not touch Gmail, CircleCI, Codemagic. Do not fake tests, renders, uploads or completion.

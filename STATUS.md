@@ -1,6 +1,6 @@
 # ANT WARS production status
 
-Last updated: 2026-12-24T23:19Z (session deadline ≈ 23:05–23:10Z).
+Last updated: 2026-12-25T05:00 IST. Current production progress and next steps: `docs/PROGRESS.md`.
 
 ## Bottom line
 
@@ -10,7 +10,8 @@ Last updated: 2026-12-24T23:19Z (session deadline ≈ 23:05–23:10Z).
 | **M02** | [3600, 7200) = 01:00–02:00 | **PASS** (new gate rule) | Master `out/M02/M02.mp4` sha256 `bb11d0476becb68b11909e150eb02fd8fdcd1473066971a6aa5d51dc482c38f4`, 130,143,799 B, 3600 frames, 60.000 s. Proxy `review/M02_proxy.mp4` (1280×720, 60/1, 0 audio streams, 3,731,978 B, sha256 `219d56b83f499ffa3690b469c77273be3aa7519a4804d40a49ebb622fa5d69ce`). Evidence commit A `3167ecf`; checkpoint + bundle in the following commit B. |
 | **M03** | [7200, 10800) = 02:00–03:00 | **PASS** (new gate rule) | Master `out/M03/M03.mp4` sha256 `0d61509aa125e341d95f6a30ec5efedb6e4ec5ff78fd2958888a28a4f29c7b68`, 76,488,111 B, 3600 frames, 60.000 s. Proxy `review/M03_proxy.mp4` (1280×720, 60/1, 0 audio streams, sha256/bytes in `review/M03_proxy.json`). Evidence commit A; checkpoint + bundle in the following commit B. |
 | **M04** | [10800, 14400) = 03:00–04:00 | **PASS** (new gate rule) | Master `out/M04/M04.mp4` sha256 `be9b267852f59d72fa6673eb2d6f647f448bf459428f0ee3fd5c085f146dd005`, 85,563,215 B, 3600 frames, 60.000 s. Proxy `review/M04_proxy.mp4` (1280×720, 60/1, 0 audio streams; hash in `review/M04_proxy.json`). Checkpoint commit below. |
-| M05–M16 | 14400–56,772 | **LOCKED** | Gate refuses each minute until the previous one is PASS. |
+| **M05** | [14400, 18000) = 04:00–05:00 | **AUTHORED, NOT RENDERED, NOT PASS** | Scenes S47–S57 in `src/scenes/m05_scenes.js`, registered in `src/shots/m01.js`, rows S47–S57 in `docs/shots.csv`, `qa/M05/scene_details.json` all PASS, motion probe frozen runs `[]`. No master, QA, proxy or checkpoint. Open hand-off fix at 240.0–241.7 s. See `qa/M05/STATUS.txt` and `docs/PROGRESS.md`. |
+| M06–M16 | 18000–56,772 | **LOCKED** | Gate refuses each minute until the previous one is PASS (M06 is refused until M05 has a PASS checkpoint). |
 
 ## Gate rule change (owner instruction, 2026-12-24 21:03Z)
 
