@@ -33,7 +33,7 @@ module.exports = [
   { id: 'S161', minute: 'M16', start: 55860, end: 56190, title: 'Closing question card: what turns neighbours into enemies?',
     template: 'template.diagram', shot: {
       camera: cam('push', { from: 1.0, to: 1.03 }),
-      layers: [L('set.title.backdrop', { overscan: 1.06 }), OV('overlay.questionCard', { x: 960, y: 520, w: 1320, h: 300, question: 'What turns neighbours into enemies?', options: ['territory', 'chemistry'] })],
+      layers: [L('set.title.backdrop', { overscan: 1.06 }), OV('overlay.questionCard', { x: 960, y: 520, line1: 'What turns neighbours into enemies?', line2: 'Territory, or chemistry?', align: 'center', size: 76 })],
       overlays: [foot('one shared barcode · one slight shift')] } },
   { id: 'S162', minute: 'M16', start: 56190, end: 56772, title: 'DEBUNKER stamp end card with a worker trail crossing the frame',
     template: 'template.diagram', shot: {

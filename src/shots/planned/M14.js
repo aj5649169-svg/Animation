@@ -74,13 +74,13 @@ module.exports = [
         L('character.ladybird', { x: 1180, groundY: 810, scale: 2.3, dir: -1, seed: 7, pose: { crouch: 1.1 } }),
         L('action.group', { x: 760, groundY: 820, scale: 1.9, count: 8, rows: 2, dir: 1, seed: 's146' }),
         L('effect.dust', { x: 560, y: 830, w: 700, count: 6, seed: 's146d' })],
-      overlays: [chip('ladybirds: natural predators', AMBER, { x: 1140, y: 128 }), plate('the ants fight back', 'farm defenders'), foot('illustrative reconstruction')] } },
+      overlays: [chip('ladybirds: natural predators', AMBER, { x: 1080, y: 128 }), plate('the ants fight back', 'farm defenders'), foot('illustrative reconstruction')] } },
   { id: 'S147', minute: 'M14', start: 50280, end: 50400, title: 'Native food chain broken while crop pests survive protected by ants',
     template: 'template.splitCompare', shot: {
       t0: 838, t1: 840,
       left: [L('set.chaparral', { overscan: 1.02, alpha: 0.82 }), L('character.lizard.horned', { x: 480, groundY: 800, scale: 1.7, dir: 1, seed: 5, pose: { crouch: 0.8, head: 0.9, ribs: 1.4 } }),
         chip('native food chain broken', AMBER, { x: 470, y: 140, w: 560 })],
       right: [L('set.orchard.leafUnderside', { overscan: 1.02 }), L('prop.aphidColony', { x: 1420, y: 760, scale: 1.5, seed: 3 }),
-        chip('crop pests protected', CYAN, { x: 1440, y: 140, w: 560 })],
+        chip('crop pests protected', CYAN, { x: 1280, y: 140, w: 560 })],
       overlays: [foot('illustrative comparison')] } },
 ];

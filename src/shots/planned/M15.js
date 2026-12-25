@@ -33,7 +33,7 @@ module.exports = [
       left: [L('set.title.backdrop', { overscan: 1.02 }), L('prop.treaty', { x: 470, y: 620, scale: 1.7, seed: 2 }),
         chip('human war: treaty signed', CYAN, { x: 470, y: 140, w: 600 })],
       right: [L('set.pavement.frontLine', { overscan: 1.02 }), L('action.frontLine', { x: 1440, groundY: 780, scale: 1.3, perSide: 4, rows: 2, line: true, accent: 'amber', seed: 51 }),
-        chip('ant war: no treaty, no goal', AMBER, { x: 1440, y: 140, w: 600 })],
+        chip('ant war: no treaty, no goal', AMBER, { x: 1140, y: 140, w: 600 })],
       overlays: [foot('illustrative comparison')] } },
   { id: 'S152', minute: 'M15', start: 52200, end: 52500, title: 'Zero interest in the sugar or the land: the fight stays at the chemical seam',
     template: 'template.topDown', shot: {
@@ -45,8 +45,8 @@ module.exports = [
   { id: 'S153', minute: 'M15', start: 52500, end: 52920, title: 'Two barcodes in the same physical space: fighting has no other purpose',
     template: 'template.splitCompare', shot: {
       t0: 875, t1: 882,
-      left: [L('set.title.backdrop', { overscan: 1.02 }), OV('overlay.barcode', { x: 150, y: 340, w: 640, h: 120, pattern: 'main', label: 'barcode A' })],
-      right: [L('set.title.backdrop', { overscan: 1.02 }), OV('overlay.barcode', { x: 1110, y: 340, w: 640, h: 120, pattern: 'shifted', shift: 0.16, label: 'barcode B' })],
+      left: [L('set.title.backdrop', { overscan: 1.02 }), OV('overlay.barcode', { x: 150, y: 400, w: 640, h: 120, pattern: 'main', label: 'barcode A' })],
+      right: [L('set.title.backdrop', { overscan: 1.02 }), OV('overlay.barcode', { x: 1110, y: 400, w: 640, h: 120, pattern: 'shifted', shift: 0.16, label: 'barcode B' })],
       overlays: [OV('overlay.arrow', { x1: 810, y1: 640, x2: 1110, y2: 640, color: AMBER, progress: 0.72 }),
         OV('overlay.fractureLine', { x: 960, y0: 520, y1: 860, progress: 0.8 }),
         plate('two barcodes, one space', 'the entire cause of the war'), foot('conceptual overlay')] } },

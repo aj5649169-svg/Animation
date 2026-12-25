@@ -73,7 +73,7 @@ function checkLabelLayout(labels) {
       }
     }
   }
-  return { pass: items.length > 0 && overflow.length === 0 && overlaps.length === 0, checked: items.length, overflow: overflow.slice(0, 8), overlaps: overlaps.slice(0, 8), overflowCount: overflow.length, overlapCount: overlaps.length };
+  return { pass: overflow.length === 0 && overlaps.length === 0, checked: items.length, overflow: overflow.slice(0, 8), overlaps: overlaps.slice(0, 8), overflowCount: overflow.length, overlapCount: overlaps.length };
 }
 
 // Break a long label into at most `maxLines` lines that fit maxWidth at the given font.

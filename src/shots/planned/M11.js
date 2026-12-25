@@ -15,7 +15,7 @@ module.exports = [
       camera: cam('push', { from: 1.0, to: 1.06 }),
       layers: [L('set.pavement.wet', { overscan: 1.16 }), L('character.worker.argentine', { x: 900, groundY: 800, scale: 1.6, dir: 1, seed: 12, pose: { crouch: 1.4 } }),
         L('prop.crumb', { x: 1180, y: 790, scale: 2.0, seed: 5 }), L('prop.pebble', { x: 520, y: 812, scale: 2.0, seed: 7 })],
-      overlays: [anno('tiny next to a crumb and a grain of grit', 'relative size'), plate('ants are incredibly small', 'scale comparison'), foot('illustrative scale')] } },
+      overlays: [anno('tiny next to a crumb and a grain of grit', 'relative size'), plate('ants are incredibly small', 'scale comparison', { x: 130, y: 880, w: 660 }), foot('illustrative scale')] } },
   { id: 'S107', minute: 'M11', start: 36660, end: 37188, title: 'A million dead workers fill about two standard trash bags: volume gauge',
     template: 'template.diagram', shot: {
       camera: cam('handheldDrift', { scale: 1.03 }),
@@ -28,7 +28,7 @@ module.exports = [
     template: 'template.mapPlate', shot: {
       camera: cam('pan', { fromX: -80, toX: 80, scale: 1.1 }),
       layers: [L('map.frontDensity', { overscan: 1.16 })],
-      overlays: [plate('two bags, one border, one year', 'thin spread · illustrative'), OV('overlay.meter', { x: 1180, y: 900, w: 520, h: 36, value: 0.16, label: 'density along the front', valueText: 'low', fill: CYAN }),
+      overlays: [plate('two bags, one border, one year', 'thin spread · illustrative', { x: 1010, y: 108, w: 700 }), OV('overlay.meter', { x: 1180, y: 900, w: 520, h: 36, value: 0.16, label: 'density along the front', valueText: 'low', fill: CYAN }),
         foot('illustrative diagram · not a survey')] } },
   { id: 'S109', minute: 'M11', start: 37530, end: 37860, title: 'Body density is far too low to visibly alter the landscape',
     template: 'template.sideView', shot: {
