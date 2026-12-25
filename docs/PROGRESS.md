@@ -204,3 +204,11 @@ Files to read before starting M05 render: `qa/M05/STATUS.txt`, `src/scenes/m05_s
 ## F. Next steps
 1. Batch M11–M13, then M14–M16, using the amended repo evidence rule.
 2. Final assembly after M16: join masters, full-film QA, one Drive upload of M05–M16 QA bundles, human audio listen.
+
+
+## Batch M11-M13 (2026-12-26 IST, supervisor Buffy)
+- Label audits before render across M11-M16: all 0 overflow, 0 overlap (M11 87 labels, M12 81, M13 97, M14 84, M15 106, M16 37). Fixes: M11 S106 plate bottom-left, S108 plate x 1010; M14 S146/S147 chips moved left; M15 S151 chip moved left and S153 barcodes y 400; M16 S161 questionCard now receives line1/line2 so the closing question is drawn, and empty label sets no longer fail layout.
+- M11 PASS: verified commit ec6cb1b, checkpoint 1d703c7 child; QA 87 labels 0/0; previews S106/S108; medium frozen notes S105/S107/S110/S113 all slow camera moves with start-end change.
+- M12 PASS: verified commit c9db56b, checkpoint 3bb5e06; QA 81 labels 0/0; preview S115; S115 deliberate still split-screen hold (7 s), S117/S119/S120 short lulls with motion.
+- M13 PASS: verified commit 82a6924; QA 97 labels 0/0; preview S126; S131 deliberate still split-screen hold, S129/S130/S136 short lulls or slow push.
+- Audio UNVERIFIED until a human listens. Drive upload of M05+ bundles once at the end. Next: M14-M16.
