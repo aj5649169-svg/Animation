@@ -46,6 +46,12 @@ const PREVIEWS = {
   M05: [
     { item: 0, label: 'M04-M05 hand-off (open defect): S46 swarm march continues through the narration tail 240.0-241.7 s, then cross-dissolves to the chart', startSeconds: 240.0, endSeconds: 241.73 },
   ],
+  M06: [
+    { item: 10, label: 'S63 split compare: barcode strips and labels clear of the title plate', startSeconds: 330.6, endSeconds: 333.2 },
+  ],
+  M07: [
+    { item: 10, label: 'S70 split compare: main and shifted barcode strips clear of the title plate', startSeconds: 371.0, endSeconds: 374.0 },
+  ],
 };
 
 function sha256(file) { return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'); }

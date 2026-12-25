@@ -1,0 +1,390 @@
+{
+  "minute": "M06",
+  "fps": 60,
+  "shots": [
+    {
+      "shotId": "S58",
+      "startFrame": 18000,
+      "endFrame": 18230,
+      "start": 300,
+      "end": 303.833,
+      "title": "Megacolony network continues: one shared chemical barcode across six continents",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 118,
+          "families": {
+            "route_arcs": 35,
+            "port_nodes": 36,
+            "traveling_worker_glyphs": 20,
+            "frame_ticks": 24,
+            "compass_rose": 1,
+            "legend_symbols": 2
+          }
+        },
+        "background": {
+          "total": 204,
+          "families": {
+            "ocean_wave_hatches": 26,
+            "continent_hatches": 54,
+            "coastal_stipple": 36,
+            "mountain_glyphs": 36,
+            "forest_glyphs": 24,
+            "river_lines": 12,
+            "graticule_lines": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S59",
+      "startFrame": 18230,
+      "endFrame": 18580,
+      "start": 303.833,
+      "end": 309.667,
+      "title": "Largest known cooperative unit: barcode strip and scale card with estimate caveat",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S60",
+      "startFrame": 18580,
+      "endFrame": 18990,
+      "start": 309.667,
+      "end": 316.5,
+      "title": "California inset: one cooperative network fractures into two fighting factions",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 124,
+          "families": {
+            "border_ticks": 15,
+            "front_line_segments": 34,
+            "clash_markers": 12,
+            "focus_rings": 8,
+            "survey_crosses": 18,
+            "route_lines": 12,
+            "frame_ticks": 24,
+            "compass_rose": 1
+          }
+        },
+        "background": {
+          "total": 392,
+          "families": {
+            "ocean_engraving": 40,
+            "bathymetry": 14,
+            "street_blocks": 120,
+            "relief_hatching": 40,
+            "mountain_glyphs": 35,
+            "river_lines": 6,
+            "forest_glyphs": 28,
+            "desert_stipple": 44,
+            "coastal_stipple": 26,
+            "contour_lines": 14,
+            "city_dots": 16,
+            "graticule_lines": 9
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S61",
+      "startFrame": 18990,
+      "endFrame": 19390,
+      "start": 316.5,
+      "end": 323.167,
+      "title": "Two workers meet; scent recognition overlay (conceptual) between their antennae",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 155,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "water_beads": 22,
+            "moss_tufts": 24,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S62",
+      "startFrame": 19390,
+      "endFrame": 19790,
+      "start": 323.167,
+      "end": 329.833,
+      "title": "Close-up cuticle: cuticular hydrocarbon barcode overlay (conceptual)",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S63",
+      "startFrame": 19790,
+      "endFrame": 20150,
+      "start": 329.833,
+      "end": 335.833,
+      "title": "Barcode scan: two workers bump, barcode strips compared",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 224,
+          "families": {
+            "corner_brackets": 24,
+            "frame_ticks": 48,
+            "orbit_dots": 40,
+            "scale_ticks": 80,
+            "ring_ticks": 32
+          }
+        },
+        "background": {
+          "total": 202,
+          "families": {
+            "grain": 2,
+            "light_rays": 24,
+            "star_dust": 120,
+            "dust_bands": 24,
+            "contour_arcs": 32
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S64",
+      "startFrame": 20150,
+      "endFrame": 20490,
+      "start": 335.833,
+      "end": 341.5,
+      "title": "Barcode match: two workers tap antennae and pass without fighting",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 155,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "water_beads": 22,
+            "moss_tufts": 24,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S65",
+      "startFrame": 20490,
+      "endFrame": 20820,
+      "start": 341.5,
+      "end": 347,
+      "title": "Barcode mismatch: mandibles open and attack begins",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 155,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "water_beads": 22,
+            "moss_tufts": 24,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S66",
+      "startFrame": 20820,
+      "endFrame": 21170,
+      "start": 347,
+      "end": 352.833,
+      "title": "Over a century with one shared barcode: timeline over the global network",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 118,
+          "families": {
+            "route_arcs": 35,
+            "port_nodes": 36,
+            "traveling_worker_glyphs": 20,
+            "frame_ticks": 24,
+            "compass_rose": 1,
+            "legend_symbols": 2
+          }
+        },
+        "background": {
+          "total": 204,
+          "families": {
+            "ocean_wave_hatches": 26,
+            "continent_hatches": 54,
+            "coastal_stipple": 36,
+            "mountain_glyphs": 36,
+            "forest_glyphs": 24,
+            "river_lines": 12,
+            "graticule_lines": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S67",
+      "startFrame": 21170,
+      "endFrame": 21600,
+      "start": 352.833,
+      "end": 360,
+      "title": "Lake Hodges colony named on the San Diego County plate; slight shift begins",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 124,
+          "families": {
+            "border_ticks": 15,
+            "front_line_segments": 34,
+            "clash_markers": 12,
+            "focus_rings": 8,
+            "survey_crosses": 18,
+            "route_lines": 12,
+            "frame_ticks": 24,
+            "compass_rose": 1
+          }
+        },
+        "background": {
+          "total": 392,
+          "families": {
+            "ocean_engraving": 40,
+            "bathymetry": 14,
+            "street_blocks": 120,
+            "relief_hatching": 40,
+            "mountain_glyphs": 35,
+            "river_lines": 6,
+            "forest_glyphs": 28,
+            "desert_stipple": 44,
+            "coastal_stipple": 26,
+            "contour_lines": 14,
+            "city_dots": 16,
+            "graticule_lines": 9
+          }
+        },
+        "pass": true
+      }
+    }
+  ]
+}
