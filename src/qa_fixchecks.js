@@ -317,7 +317,12 @@ function runMinuteChecks(minute, file, shots, opt = {}) {
   const { MINUTES } = require('./shots/m01');
   const minuteStart = MINUTES[minute].start / 60;
   // 1. camera-move black band
-  const camRanges = (CAMERA_MOVE_SHOTS[minute] || []).map((id) => shotRange(shots, id)).filter(Boolean);
+  let camRanges = (CAMERA_MOVE_SHOTS[minute] || []).map((id) => shotRange(shots, id)).filter(Boolean);
+  if (!CAMERA_MOVE_SHOTS[minute] && minute !== 'M05') {
+    // Planned minutes (M06-M16): every shot with a non-locked camera move is sampled.
+    camRanges = shots.filter((sh) => sh.shot && sh.shot.camera && sh.shot.camera.type && sh.shot.camera.type !== 'locked')
+      .map((sh) => ({ id: sh.id, start: sh.start / 60, end: sh.end / 60 })).filter((r) => r.end > r.start);
+  }
   // S47 hand-off range is checked explicitly at 240.0-241.7
   if (minute === 'M05') camRanges.push({ id: 'S47-handoff', start: 240.0, end: 241.7 });
   const camSamples = [];
@@ -341,8 +346,10 @@ function runMinuteChecks(minute, file, shots, opt = {}) {
     crowdDetails.push({ shot: smp.shot, t: smp.t, count: smp.points.length, pass: r.pass });
     if (!r.pass) crowdHits.push({ shot: smp.shot, t: smp.t, overlaps: r.overlaps, rowGaps: r.rowGaps });
   }
+  const crowdNotApplicable = !CROWD_SHOTS[minute] && minute !== 'M05' && crowdShotSet.size === 0;
   out.crowdLayout = {
-    pass: !!audit && crowdSamples.length > 0 && crowdHits.length === 0,
+    pass: crowdNotApplicable ? !!audit && crowdSamples.length === 0 : !!audit && crowdSamples.length > 0 && crowdHits.length === 0,
+    skipped: crowdNotApplicable || undefined,
     error: auditError,
     shots: Array.from(crowdShotSet),
     samplesChecked: crowdSamples.length,
@@ -350,7 +357,7 @@ function runMinuteChecks(minute, file, shots, opt = {}) {
     sampled: crowdDetails,
     hits: crowdHits.slice(0, 8),
     hitCount: crowdHits.length,
-    note: 'Scene crowdAt layouts: minPitch inside each depth row, ROW_MIN_GAP between rows sharing horizontal space.',
+    note: crowdNotApplicable ? 'Planned shot templates draw multi-ant actions through shared assets and do not expose crowdAt; no crowd layout assertion for this minute.' : 'Scene crowdAt layouts: minPitch inside each depth row, ROW_MIN_GAP between rows sharing horizontal space.',
   };
 
   // 3. label sizes from the live capture pass

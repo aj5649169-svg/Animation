@@ -5,6 +5,7 @@ const { defineAsset } = require('../registry');
 const { PAL, rgba, mix } = require('../../art/palette');
 const { clamp, lerp, smoothstep, easeOutCubic, easeOutBack, TAU, makeRng } = require('../../engine/util');
 const { makeGrainTile, roundRect, drawText } = require('../../engine/draw');
+const { clampFont, wrapLines } = require('../../engine/type');
 
 const W = 1920, H = 1080;
 const SAFE = { x: 96, y: 54 }; // 5% margin
@@ -12,7 +13,27 @@ const SAFE = { x: 96, y: 54 }; // 5% margin
 function alphaOf(o) { return o.alpha === undefined ? 1 : clamp(o.alpha); }
 
 function plateDraw(ctx, o) {
-  const x = o.x === undefined ? 140 : o.x, y = o.y === undefined ? 140 : o.y, w = o.w || 680, h = o.h || 96;
+  const x = o.x === undefined ? 140 : o.x, y = o.y === undefined ? 140 : o.y;
+  const titleFont = clampFont(o.font || '600 40px Inter');
+  const subFont = clampFont('500 26px Inter');
+  const padX = 28, padY = 22, maxTextW = 1660;
+  const titleLines = o.title ? wrapLines(ctx, o.title, titleFont, maxTextW, 2) : [];
+  const subLines = o.sub ? wrapLines(ctx, o.sub, subFont, maxTextW, 2) : [];
+  const tSize = parseFloat((titleFont.match(/(\d+(?:\.\d+)?)px/) || [0, 56])[1]);
+  const sSize = parseFloat((subFont.match(/(\d+(?:\.\d+)?)px/) || [0, 56])[1]);
+  const lineH = (sz) => Math.round(sz * 1.16);
+  const needW = (lines, font) => {
+    if (!lines.length) return 0;
+    ctx.save(); ctx.font = font;
+    const m = Math.max(...lines.map((l) => ctx.measureText(l).width));
+    ctx.restore();
+    return m;
+  };
+  const contentW = Math.max(needW(titleLines, titleFont), needW(subLines, subFont));
+  const w = Math.min(1800, Math.max(o.w ? Math.min(o.w, 1800) : 0, Math.round(contentW + padX * 2)));
+  const gap = titleLines.length && subLines.length ? 12 : 0;
+  const contentH = titleLines.length * lineH(tSize) + gap + subLines.length * lineH(sSize);
+  const h = Math.max(o.sub ? 120 : 96, contentH + padY * 2, o.h && !(contentW > (o.w || 0) - padX * 2) ? o.h : 0);
   const a = alphaOf(o), accent = o.accent || PAL.gold;
   ctx.save(); ctx.globalAlpha *= a;
   if (o.slide) ctx.translate(0, (1 - easeOutCubic(a)) * (o.slide === true ? 24 : o.slide));
@@ -20,8 +41,18 @@ function plateDraw(ctx, o) {
   ctx.fillStyle = o.theme === 'parchment' ? PAL.parchment : PAL.petrolDeep;
   roundRect(ctx, x, y, w, h, 10); ctx.fill();
   ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.stroke();
-  if (o.title) drawText(ctx, o.title, x + 26, y + (o.sub ? h * 0.48 : h * 0.64), { font: o.font || '600 40px Inter', fill: o.theme === 'parchment' ? PAL.clayDeep : PAL.parchment });
-  if (o.sub) drawText(ctx, o.sub, x + 26, y + h * 0.82, { font: '500 26px Inter', fill: o.theme === 'parchment' ? PAL.inkSoft : PAL.parchmentDim });
+  let cy = y + padY + Math.round(contentH / 2 - (contentH - (titleLines.length * lineH(tSize) + gap + subLines.length * lineH(sSize))) / 2);
+  // vertically centre the text block inside the plate
+  cy = y + Math.round((h - contentH) / 2);
+  for (const line of titleLines) {
+    cy += lineH(tSize);
+    drawText(ctx, line, x + padX, cy - Math.round(tSize * 0.26), { font: titleFont, fill: o.theme === 'parchment' ? PAL.clayDeep : PAL.parchment });
+  }
+  if (gap) cy += gap;
+  for (const line of subLines) {
+    cy += lineH(sSize);
+    drawText(ctx, line, x + padX, cy - Math.round(sSize * 0.24), { font: subFont, fill: o.theme === 'parchment' ? PAL.inkSoft : PAL.parchmentDim });
+  }
   ctx.restore();
 }
 defineAsset({

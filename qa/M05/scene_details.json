@@ -9,13 +9,21 @@
       "start": 240,
       "end": 245.667,
       "title": "Illustrative world chart: three separate dashed rings around California, Europe and Japan, each named as its own supercolony; plate \"a reasonable assumption\"",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S47-m05",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
-          "total": 111,
+          "total": 273,
           "families": {
             "dock_crates": 3,
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22,
+            "swarm_workers": 46,
+            "dust_puffs": 14,
             "region_rings": 3,
             "ring_ticks": 24,
             "route_dashes": 36,
@@ -26,9 +34,9 @@
           }
         },
         "background": {
-          "total": 129,
+          "total": 393,
           "families": {
-            "paper_grain": 1,
+            "paper_grain": 2,
             "chart_meridians": 11,
             "chart_parallels": 11,
             "frame_corner": 4,
@@ -37,7 +45,23 @@
             "land_hatching": 30,
             "port_marks": 6,
             "harbour_ticks": 8,
-            "compass_rays": 8
+            "compass_rays": 8,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
           }
         },
         "notes": [],
@@ -51,9 +75,12 @@
       "start": 245.667,
       "end": 252.333,
       "title": "Illustrative world chart: three separate supercolony rings with ocean bands labelled Atlantic and Pacific between them; plate \"separated by literal oceans\"",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S48-m05",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 113,
           "families": {
@@ -95,9 +122,12 @@
       "start": 252.333,
       "end": 257.333,
       "title": "Garden bench with a field tray: three glass sample tubes labelled California, Japan and Europe, one ant inside each; plate \"time to test it\"",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S49-m05",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 204,
           "families": {
@@ -116,7 +146,7 @@
           }
         },
         "background": {
-          "total": 122,
+          "total": 264,
           "families": {
             "paper_grain": 1,
             "sky_bands": 6,
@@ -124,6 +154,13 @@
             "distant_hills": 3,
             "distant_tufts": 40,
             "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
             "soil_ground": 1,
             "soil_strata": 9,
             "soil_clumps": 17,
@@ -141,9 +178,12 @@
       "start": 257.333,
       "end": 262.333,
       "title": "Sunny garden ground: one worker walks in from the left under drifting cloud shadows; plate \"sample 1: California\"",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S50-m05",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 209,
           "families": {
@@ -165,7 +205,7 @@
           }
         },
         "background": {
-          "total": 122,
+          "total": 264,
           "families": {
             "paper_grain": 1,
             "sky_bands": 6,
@@ -173,6 +213,13 @@
             "distant_hills": 3,
             "distant_tufts": 40,
             "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
             "soil_ground": 1,
             "soil_strata": 9,
             "soil_clumps": 17,
@@ -190,9 +237,12 @@
       "start": 262.333,
       "end": 267.333,
       "title": "Sunny garden ground: a worker from California waits at centre while one from Japan walks in from the right and one from Europe from the left; plate \"three nests, three continents\"",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S51-m05",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 210,
           "families": {
@@ -214,7 +264,7 @@
           }
         },
         "background": {
-          "total": 122,
+          "total": 264,
           "families": {
             "paper_grain": 1,
             "sky_bands": 6,
@@ -222,6 +272,13 @@
             "distant_hills": 3,
             "distant_tufts": 40,
             "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
             "soil_ground": 1,
             "soil_strata": 9,
             "soil_clumps": 17,
@@ -239,9 +296,12 @@
       "start": 267.333,
       "end": 271.667,
       "title": "Petri dish on garden soil seen from above: three workers walk toward the centre of the agar; plate \"all together in a petri dish\"",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S52-m05",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 215,
           "families": {
@@ -262,7 +322,7 @@
           }
         },
         "background": {
-          "total": 122,
+          "total": 264,
           "families": {
             "paper_grain": 1,
             "sky_bands": 6,
@@ -270,6 +330,13 @@
             "distant_hills": 3,
             "distant_tufts": 40,
             "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
             "soil_ground": 1,
             "soil_strata": 9,
             "soil_clumps": 17,
@@ -287,9 +354,12 @@
       "start": 271.667,
       "end": 276,
       "title": "Petri dish: two workers face each other with open mandibles and raised front legs, red warning sparks; plate \"normally: two nests fight\"",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S53-m05",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 227,
           "families": {
@@ -311,7 +381,7 @@
           }
         },
         "background": {
-          "total": 122,
+          "total": 264,
           "families": {
             "paper_grain": 1,
             "sky_bands": 6,
@@ -319,6 +389,13 @@
             "distant_hills": 3,
             "distant_tufts": 40,
             "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
             "soil_ground": 1,
             "soil_strata": 9,
             "soil_clumps": 17,
@@ -336,9 +413,12 @@
       "start": 276,
       "end": 282,
       "title": "Petri dish: the two workers walk up, tap antennae gently and stay side by side under a cyan contact glint; plate \"they did not fight\"",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S54-m05",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 212,
           "families": {
@@ -360,7 +440,7 @@
           }
         },
         "background": {
-          "total": 122,
+          "total": 264,
           "families": {
             "paper_grain": 1,
             "sky_bands": 6,
@@ -368,6 +448,13 @@
             "distant_hills": 3,
             "distant_tufts": 40,
             "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
             "soil_ground": 1,
             "soil_strata": 9,
             "soil_clumps": 17,
@@ -385,9 +472,12 @@
       "start": 282,
       "end": 288,
       "title": "Petri dish: three workers stand calmly side by side, antennae touching, no mandibles open, cyan alliance arcs; plate \"no biting, no dismemberment\"",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S55-m05",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 218,
           "families": {
@@ -409,7 +499,7 @@
           }
         },
         "background": {
-          "total": 122,
+          "total": 264,
           "families": {
             "paper_grain": 1,
             "sky_bands": 6,
@@ -417,6 +507,13 @@
             "distant_hills": 3,
             "distant_tufts": 40,
             "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
             "soil_ground": 1,
             "soil_strata": 9,
             "soil_clumps": 17,
@@ -434,9 +531,12 @@
       "start": 288,
       "end": 293,
       "title": "Garden soil: three old dashed nest borders are crossed out while one cyan boundary grows around all three and their workers meet; plate \"allies, not rivals\"",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S56-m05",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 216,
           "families": {
@@ -458,7 +558,7 @@
           }
         },
         "background": {
-          "total": 122,
+          "total": 264,
           "families": {
             "paper_grain": 1,
             "sky_bands": 6,
@@ -466,6 +566,13 @@
             "distant_hills": 3,
             "distant_tufts": 40,
             "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
             "soil_ground": 1,
             "soil_strata": 9,
             "soil_clumps": 17,
@@ -483,9 +590,12 @@
       "start": 293,
       "end": 300,
       "title": "Illustrative world chart: seven nodes on six continents linked by dashed cyan arcs with travelling pulses; plate \"not isolated supercolonies\" / \"one interconnected megacolony\"",
-      "cues": "visual beat (narration text withheld; private timing master)",
+      "cues": "visual beat (narration text withheld; timing in the private master)",
       "details": {
         "scene": "S57-m05",
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
         "foreground": {
           "total": 110,
           "families": {

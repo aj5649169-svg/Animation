@@ -158,8 +158,12 @@ const M05_SHOTS = [
 const SHOTS_BY_MINUTE = { M01: M01_SHOTS, M02: M02_SHOTS, M03: M03_SHOTS, M04: M04_SHOTS, M05: M05_SHOTS };
 function shotsForMinute(minute) {
   const s = SHOTS_BY_MINUTE[minute];
-  if (!s) throw new Error('minute ' + minute + ' scenes are not built yet');
-  return s;
+  if (s) return s;
+  // M06-M16: planned shot-settings files drawn by the shared asset library (shotkit).
+  const { shotsForMinute: plannedForMinute } = require('../shotkit/plan');
+  const planned = plannedForMinute(minute);
+  if (!planned.length) throw new Error('minute ' + minute + ' scenes are not built yet');
+  return planned.map((sh) => ({ ...sh, scene: 'planned' }));
 }
 
 function shotForFrame(frame, minute = 'M01') {
@@ -188,6 +192,10 @@ class Renderer {
     this.buildCount = 0;
   }
   _build(shot) {
+    if (shot.scene === 'planned') {
+      this.buildCount++;
+      return require('../scenes/planned_scene').build(shot);
+    }
     const mod = require('../scenes/' + shot.scene);
     let scene;
     switch (shot.scene + ':' + shot.id) {
@@ -287,6 +295,7 @@ class Renderer {
     ctx.restore();
   }
   summaryForShot(shot) {
+    if (shot.scene === 'planned') return require('../scenes/planned_scene').build(shot).details();
     // build fresh lightweight metadata if the shot was already released
     const entry = this.scenes.get(shot.id);
     let summary;
