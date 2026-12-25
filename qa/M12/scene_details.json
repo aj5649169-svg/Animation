@@ -1,0 +1,395 @@
+{
+  "minute": "M12",
+  "fps": 60,
+  "shots": [
+    {
+      "shotId": "S115",
+      "startFrame": 39600,
+      "endFrame": 40020,
+      "start": 660,
+      "end": 667,
+      "title": "War everywhere, evidence hidden: the refuse chamber and a clean sidewalk side by side",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 169,
+          "families": {
+            "root_fibres": 26,
+            "chamber_wall_pebbles": 10,
+            "hanging_root_tips": 10,
+            "tunnel_roots": 6,
+            "chamber_crumbs": 14,
+            "tunnel": 2,
+            "crack_spine": 1,
+            "hairline_cracks": 18,
+            "weeds": 21,
+            "mineral_chips": 30,
+            "leaf_litter": 22,
+            "damp_stains": 8,
+            "landmark_pebble": 1
+          }
+        },
+        "background": {
+          "total": 147,
+          "families": {
+            "soil_grain": 1,
+            "soil_strata": 8,
+            "pebbles": 48,
+            "root_nodules": 10,
+            "buried_leaf_fragments": 8,
+            "mineral_veins": 6,
+            "concrete_grain": 1,
+            "slab_seams": 5,
+            "aggregate_patches": 16,
+            "upper_hairlines": 12,
+            "seam_moss": 10,
+            "gum_spots": 8,
+            "slab_stains": 8,
+            "seam_weeds": 6
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S116",
+      "startFrame": 40020,
+      "endFrame": 40420,
+      "start": 667,
+      "end": 673.667,
+      "title": "The war is real but the surface looks clean; the global network keeps expanding",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 118,
+          "families": {
+            "route_arcs": 35,
+            "port_nodes": 36,
+            "traveling_worker_glyphs": 20,
+            "frame_ticks": 24,
+            "compass_rose": 1,
+            "legend_symbols": 2
+          }
+        },
+        "background": {
+          "total": 204,
+          "families": {
+            "ocean_wave_hatches": 26,
+            "continent_hatches": 54,
+            "coastal_stipple": 36,
+            "mountain_glyphs": 36,
+            "forest_glyphs": 24,
+            "river_lines": 12,
+            "graticule_lines": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S117",
+      "startFrame": 40420,
+      "endFrame": 40880,
+      "start": 673.667,
+      "end": 681.333,
+      "title": "Conquering the globe: the only serious rival is itself",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 118,
+          "families": {
+            "route_arcs": 35,
+            "port_nodes": 36,
+            "traveling_worker_glyphs": 20,
+            "frame_ticks": 24,
+            "compass_rose": 1,
+            "legend_symbols": 2
+          }
+        },
+        "background": {
+          "total": 204,
+          "families": {
+            "ocean_wave_hatches": 26,
+            "continent_hatches": 54,
+            "coastal_stipple": 36,
+            "mountain_glyphs": 36,
+            "forest_glyphs": 24,
+            "river_lines": 12,
+            "graticule_lines": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S118",
+      "startFrame": 40880,
+      "endFrame": 41267,
+      "start": 681.333,
+      "end": 687.783,
+      "title": "The mechanism of success is the liability: a world map with one shared flag",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 118,
+          "families": {
+            "route_arcs": 35,
+            "port_nodes": 36,
+            "traveling_worker_glyphs": 20,
+            "frame_ticks": 24,
+            "compass_rose": 1,
+            "legend_symbols": 2
+          }
+        },
+        "background": {
+          "total": 204,
+          "families": {
+            "ocean_wave_hatches": 26,
+            "continent_hatches": 54,
+            "coastal_stipple": 36,
+            "mountain_glyphs": 36,
+            "forest_glyphs": 24,
+            "river_lines": 12,
+            "graticule_lines": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S119",
+      "startFrame": 41267,
+      "endFrame": 41558,
+      "start": 687.783,
+      "end": 692.633,
+      "title": "Networks inside the megacolony do not fight: same scent across the whole range",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 224,
+          "families": {
+            "corner_brackets": 24,
+            "frame_ticks": 48,
+            "orbit_dots": 40,
+            "scale_ticks": 80,
+            "ring_ticks": 32
+          }
+        },
+        "background": {
+          "total": 202,
+          "families": {
+            "grain": 2,
+            "light_rays": 24,
+            "star_dust": 120,
+            "dust_bands": 24,
+            "contour_arcs": 32
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S120",
+      "startFrame": 41558,
+      "endFrame": 41824,
+      "start": 692.633,
+      "end": 697.067,
+      "title": "One scent worldwide means virtually zero genetic diversity",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S121",
+      "startFrame": 41824,
+      "endFrame": 42157,
+      "start": 697.067,
+      "end": 702.617,
+      "title": "Identical clones: a single barcode strip repeated across the swarm",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S122",
+      "startFrame": 42157,
+      "endFrame": 42520,
+      "start": 702.617,
+      "end": 708.667,
+      "title": "Diversity is a shield: a normal colony has resistant individuals; a pathogen meets varied defences",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 102,
+          "families": {
+            "soil_flecks": 36,
+            "foreground_blades": 44,
+            "surface_pebbles": 22
+          }
+        },
+        "background": {
+          "total": 264,
+          "families": {
+            "paper_grain": 1,
+            "sky_bands": 6,
+            "soft_clouds": 8,
+            "distant_hills": 3,
+            "distant_tufts": 40,
+            "flowers": 20,
+            "treeline_canopies": 14,
+            "garden_fence_posts": 18,
+            "garden_fence_rails": 2,
+            "climbing_leaves": 80,
+            "climbing_flowers": 8,
+            "overhanging_branches": 2,
+            "overhanging_leaves": 18,
+            "soil_ground": 1,
+            "soil_strata": 9,
+            "soil_clumps": 17,
+            "soil_pebbles": 17
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S123",
+      "startFrame": 42520,
+      "endFrame": 42893,
+      "start": 708.667,
+      "end": 714.883,
+      "title": "Weak individuals die, resistant ones survive, the species carries on",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 204,
+          "families": {
+            "soil_flecks": 72,
+            "foreground_blades": 88,
+            "surface_pebbles": 44
+          }
+        },
+        "background": {
+          "total": 528,
+          "families": {
+            "paper_grain": 2,
+            "sky_bands": 12,
+            "soft_clouds": 16,
+            "distant_hills": 6,
+            "distant_tufts": 80,
+            "flowers": 40,
+            "treeline_canopies": 28,
+            "garden_fence_posts": 36,
+            "garden_fence_rails": 4,
+            "climbing_leaves": 160,
+            "climbing_flowers": 16,
+            "overhanging_branches": 4,
+            "overhanging_leaves": 36,
+            "soil_ground": 2,
+            "soil_strata": 18,
+            "soil_clumps": 34,
+            "soil_pebbles": 34
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S124",
+      "startFrame": 42893,
+      "endFrame": 43200,
+      "start": 714.883,
+      "end": 720,
+      "title": "No shield for the global megacolony: near-identical clones share one weakness",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 118,
+          "families": {
+            "route_arcs": 35,
+            "port_nodes": 36,
+            "traveling_worker_glyphs": 20,
+            "frame_ticks": 24,
+            "compass_rose": 1,
+            "legend_symbols": 2
+          }
+        },
+        "background": {
+          "total": 204,
+          "families": {
+            "ocean_wave_hatches": 26,
+            "continent_hatches": 54,
+            "coastal_stipple": 36,
+            "mountain_glyphs": 36,
+            "forest_glyphs": 24,
+            "river_lines": 12,
+            "graticule_lines": 16
+          }
+        },
+        "pass": true
+      }
+    }
+  ]
+}

@@ -97,6 +97,12 @@ const FROZEN_NOTES = {
   M09: {
     S92: 'short 0.33–0.43 s lulls within the S92 scaled-map push-in (1.00→1.06); the picture changes from start to end and is not a static hold.',
   },
+  M12: {
+    S115: 'deliberate hold: still split-screen comparison (underground refuse chamber beside a clean sidewalk, title plate); start and end frames match, no action move is intended in this 7 s shot.',
+    S117: 'short 0.33–0.55 s lulls inside the S117 world-map push-in (1.00→1.05); the picture changes from start to end and is not a static hold.',
+    S119: '1 s lull at the start of the S119 split-screen while the two ants begin their antenna contact; the action.meet move continues across the shot and the picture changes from start to end.',
+    S120: 'short lull at the start of the S120 diversity chart; handheld drift keeps the picture moving.',
+  },
   M11: {
     S105: 'slow push-in 1.00→1.04 on the top-down sidewalk with tiny workers; the picture changes from start to end; flat pavement keeps the per-frame luma change under 0.08.',
     S107: 'short 0.5 s lulls in the S107 volume diagram while the handheld drift moves over the dark backdrop; the picture changes from start to end.',
