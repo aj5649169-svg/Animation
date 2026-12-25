@@ -9,8 +9,10 @@ Usage:
       [--defect-json '[]'] [--blocking ""]
 PASS requires: master hash + ffprobe/decode evidence (from the manifest and qa_automated.json),
 a review proxy JSON review/<M>_proxy.json (no video in the repo; the proxy stays on the build
-machine and in Drive), a Drive QA bundle (real ids/links; no video) and a written QA report
-qa/<M>/QA_<M>.md. The gate (src/gate.js) enforces all of this.
+machine and in Drive), a written QA report qa/<M>/QA_<M>.md. M01-M04 also require a Drive QA bundle
+(real ids/links; no video); for M05-M16 the Drive upload happens once at the end, so
+--drive-bundle is optional and the committed QA report, automated JSON and contact
+sheets are the evidence. The gate (src/gate.js) enforces all of this.
 """
 import argparse, hashlib, json, os, subprocess, sys, time
 
@@ -186,7 +188,7 @@ def main():
     if a.status == "PASS":
         missing = []
         if not review_proxy: missing.append("review/<M>_proxy.json proxy evidence (--proxy)")
-        if not drive_bundle: missing.append("Drive QA bundle (--drive-bundle)")
+        if a.minute in ("M01", "M02", "M03", "M04") and not drive_bundle: missing.append("Drive QA bundle (--drive-bundle)")
         if not qa_report: missing.append("QA report file " + qa_report_path)
         if qa.get("status") not in ("AUTOMATED_CHECKS_PASS_REVIEW_PENDING", "PASS"): missing.append("passing automated QA status")
         if missing:

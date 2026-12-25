@@ -3,6 +3,14 @@
 Last updated: 2026-12-25 (RULES v4 asset-first phase). Current production progress and next steps: `docs/PROGRESS.md`.
 Superseded rules references below (RULES v2 `docs/source/RULES.txt`, sequential minute gate) are kept as history; RULES v4 (`docs/source/RULES-v4.txt`, copied into `AGENTS.md`) now overrides them.
 
+
+## M05-M16 gate amendment (2026-12-26 IST, supervisor Buffy)
+
+- **Drive QA bundle is no longer a PASS blocker for M05-M16.** For M05-M16 a minute PASSES with `review/<M>_proxy.json` (full proxy facts), a committed `qa/<M>/QA_<M>.md` whose sha256 matches the checkpoint record, committed `qa/<M>/qa_automated.json` matching the master record, committed contact sheets, defects `[]`, and the gate checks. Drive upload for these minutes happens once at the end. M01-M04 keep their Drive QA bundle records unchanged.
+- The gate (`src/gate.js`) stays strict: missing/tampered/wrong-hash proxy JSON, missing QA report, QA hash mismatch, wrong frame rate, audio streams in the proxy and any video file in `review/` or `qa/` (legacy M01-M04 proxies excepted) are refused. `scripts/make_checkpoint.py` accepts no `--drive-bundle` for M05-M16. Rules v4 and AGENTS.md carry the amendment text.
+- Tests: `tests/gate.test.mjs` 24/24 (one new test covers M05-M16 PASS without Drive bundle plus refusal for missing report, tampered report hash, missing contact sheet and repo video).
+
+
 ## FIXES-M01-M04 phase (2026-12-26 IST) — DONE, awaiting supervisor check
 
 **Supervisor:** Buffy (on behalf of the owner). **Date:** 2026-12-26. **Phase at 87e0885:** ACCEPTED (asset library + sheets + clips, shotkit build system with workers=4, v4 batch gate, rule 10 gate conflict decision all APPROVED). **This turn:** all 12 `FIXES-M01-M04.txt` items + the M05 hand-off defect implemented in shared assets/settings; M01–M04 re-rendered and re-passed under RULES v4. **M05–M07 batch NOT started.**

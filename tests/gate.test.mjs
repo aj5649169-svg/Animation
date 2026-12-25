@@ -435,6 +435,7 @@ function validPassFor(minute, overrides = {}) {
   fs.writeFileSync(path.join(qaDir, minute, 'qa_automated.json'), JSON.stringify(qa));
   const report = path.join(qaDir, minute, `QA_${minute}.md`);
   fs.writeFileSync(report, '# QA report\n' + 'Measured evidence line.\n'.repeat(80));
+  fs.writeFileSync(path.join(qaDir, minute, 'contact_00_10.jpg'), Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
   const cp = {
     minute, status: 'PASS', frames: [exp.start, exp.end], inputHashes: { 'narration.mp3': sha(audio) },
     outputHash: outHash, outputBytes: outBytes, outputFile: `out/${minute}/${minute}.mp4`, videoLink: null,
@@ -449,7 +450,7 @@ function validPassFor(minute, overrides = {}) {
       { kind: 'qa_json', name: `${minute}_qa_automated.json`, driveId: '1AbCdEfGhIjKlMnOpQrStUvWxYz012345', link: 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view', mime: 'application/json' },
       { kind: 'contact_sheet', name: `${minute}_contact_00_10.jpg`, driveId: '1ContactSheetId0123456789', link: 'https://drive.google.com/file/d/1ContactSheetId0123456789/view', mime: 'image/jpeg' },
     ],
-    qaReport: { path: `qa/${minute}/QA_${minute}.md`, bytes: fs.statSync(report).size },
+    qaReport: { path: `qa/${minute}/QA_${minute}.md`, bytes: fs.statSync(report).size, sha256: sha(report) },
     reviewers: { audio: 'UNVERIFIED (automated checks only)', visual: 'agent frame review' },
     openDefects: [], verifiedCommit: 'remote-sha-1', verifiedAt: '2026-12-25T00:00:00Z',
     qaAutomatedStatus: 'AUTOMATED_CHECKS_PASS_REVIEW_PENDING',
@@ -566,4 +567,49 @@ test('batch gate validates the full PASS evidence of the previous batch (not onl
   res = checkGate('M08', { repoRoot: repo.repoRoot, checkpointDir: repo.qaDir, inputs: repo.inputs, remoteCheck: (s) => s === 'remote-sha-1', probeProxy: false });
   assert.equal(res.allowed, false);
   assert.match(res.reasons.join(' '), /M06.*recorded commit .* not found on remote/);
+});
+
+
+test('M05-M16 PASS does not need a Drive bundle but needs committed QA evidence (report, hash, contact sheet) and no repo video', () => {
+  // M05 PASS with no Drive bundle and committed QA report/JSON/contact sheet is accepted.
+  const ok = validPassFor('M05', { driveBundle: [] });
+  let res = validatePass('M05', { repoRoot: ok.repoRoot, checkpointDir: ok.qaDir, inputs: { 'narration.mp3': ok.audio }, remoteCheck: () => true, probeProxy: false });
+  assert.equal(res.allowed, true, res.reasons.join('; '));
+
+  // A minute without a committed QA report is refused.
+  const noRep = validPassFor('M05', { driveBundle: [] });
+  fs.unlinkSync(path.join(noRep.repoRoot, 'qa', 'M05', 'QA_M05.md'));
+  res = validatePass('M05', { repoRoot: noRep.repoRoot, checkpointDir: noRep.qaDir, inputs: { 'narration.mp3': noRep.audio }, remoteCheck: () => true, probeProxy: false });
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /QA report missing or empty/);
+
+  // A QA report whose hash does not match the checkpoint record is refused.
+  const tampered = validPassFor('M05', { driveBundle: [] });
+  fs.appendFileSync(path.join(tampered.repoRoot, 'qa', 'M05', 'QA_M05.md'), '\nchanged after checkpoint\n');
+  res = validatePass('M05', { repoRoot: tampered.repoRoot, checkpointDir: tampered.qaDir, inputs: { 'narration.mp3': tampered.audio }, remoteCheck: () => true, probeProxy: false });
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /QA report tampered|QA report size does not match/);
+
+  // A minute without committed contact sheets is refused.
+  const noSheet = validPassFor('M05', { driveBundle: [] });
+  fs.unlinkSync(path.join(noSheet.repoRoot, 'qa', 'M05', 'contact_00_10.jpg'));
+  res = validatePass('M05', { repoRoot: noSheet.repoRoot, checkpointDir: noSheet.qaDir, inputs: { 'narration.mp3': noSheet.audio }, remoteCheck: () => true, probeProxy: false });
+  assert.equal(res.allowed, false);
+  assert.match(res.reasons.join(' '), /contact sheets missing/);
+
+  // A video file in qa/ or a new video in review/ is refused.
+  const vid = validPassFor('M05', { driveBundle: [] });
+  fs.writeFileSync(path.join(vid.repoRoot, 'qa', 'M05', 'leak.mp4'), 'not really video');
+  fs.writeFileSync(path.join(vid.repoRoot, 'review', 'M05_proxy.mp4'), 'not really video');
+  res = validatePass('M05', { repoRoot: vid.repoRoot, checkpointDir: vid.qaDir, inputs: { 'narration.mp3': vid.audio }, remoteCheck: () => true, probeProxy: false });
+  assert.equal(res.allowed, false);
+  const rr = res.reasons.join(' ');
+  assert.match(rr, /video file in the public repo: qa\/M05\/leak\.mp4/);
+  assert.match(rr, /video file in the public repo: review\/M05_proxy\.mp4/);
+
+  // M01 still needs its Drive QA bundle.
+  const m01 = validPass({ driveBundle: [] });
+  const r01 = gate(m01);
+  assert.equal(r01.allowed, false);
+  assert.match(r01.reasons.join(' '), /no Drive QA bundle/);
 });

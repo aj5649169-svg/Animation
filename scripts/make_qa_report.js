@@ -116,7 +116,8 @@ function main() {
   L.push('');
   L.push('- Audio listen: **UNVERIFIED** (agent cannot listen; stream/decode/drift checks only). Needs a human listen on the private master.');
   L.push('- Visual review: agent review of rendered preview frames and the fixed-range 1280×720 30 fps preview clips (not human playback).');
-  L.push('- Drive QA bundle: `qa/' + minute + '/drive_bundle.json` keeps the earlier real Drive upload entries for this minute; no new Drive upload was made during the fix pass, so the bundle is the historical QA bundle, not a re-upload of this re-pass.');
+  if (minute === 'M01' || minute === 'M02' || minute === 'M03' || minute === 'M04') L.push('- Drive QA bundle: `qa/' + minute + '/drive_bundle.json` keeps the real Drive upload entries for this minute. No new Drive upload was made during the fix pass.');
+  else L.push('- Drive QA bundle: not required per minute for M05-M16 (supervisor decision 2026-12-26). The QA report, automated QA JSON, contact sheets and frames are committed in `qa/' + minute + '/`; the Drive upload happens once at the end.');
   L.push('- No video file was added to the public repo: the proxy and fixed-range previews stay under gitignored `work/` on the build machine and in the Drive Review folder.');
   L.push('');
   L.push('## 6. Evidence files in this folder');

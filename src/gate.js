@@ -99,6 +99,9 @@ function checkMasterEvidence(cp, prev, exp, cpDirRoot, reasons) {
 // The JSON holds the build-machine path and Drive folder id; the video stays off the repo.
 // Existing M01-M04 checkpoints that record a committed review/<M>_proxy.mp4 stay grandfathered.
 const GRANDFATHERED_LEGACY_PROXY = new Set(['M01', 'M02', 'M03', 'M04']);
+// M05-M16: Drive QA bundle upload happens once at the end, not per minute (supervisor decision 2026-12-26).
+const DRIVE_BUNDLE_MINUTES = new Set(['M01', 'M02', 'M03', 'M04']);
+const VIDEO_EXT = /\.(mp4|mov|mkv|webm|avi)$/i;
 
 function checkLegacyReviewProxy(cp, repoRoot, reasons, doProbe) {
   const p = cp.reviewProxy;
@@ -218,6 +221,53 @@ function checkReviewProxy(cp, repoRoot, reasons, doProbe) {
 }
 
 // Verify the Drive QA bundle record: real ids and links, required kinds, no master video.
+
+// M05-M16 PASS evidence: committed QA report whose sha256 matches the checkpoint/master record,
+// the committed qa_automated.json whose sha256 matches the master record, at least one committed
+// contact sheet, no open defects (checked above) and no video files in review/ or qa/.
+function checkRepoEvidence(cp, repoRoot, reasons) {
+  const m = cp.minute;
+  const rep = cp.qaReport;
+  if (!rep || rep.path !== `qa/${m}/QA_${m}.md`) reasons.push(`${m} checkpoint records no QA report path`);
+  else {
+    const f = path.join(repoRoot, rep.path);
+    if (!fs.existsSync(f) || fs.statSync(f).size < 1000) reasons.push(`${m} QA report missing or empty: ${rep.path}`);
+    else {
+      if (Number(rep.bytes) && fs.statSync(f).size !== Number(rep.bytes)) reasons.push(`${m} QA report size does not match record`);
+      if (!/^[0-9a-f]{64}$/.test(String(rep.sha256 || ''))) reasons.push(`${m} checkpoint QA report records no sha256`);
+      else if (sha256File(f) !== rep.sha256) reasons.push(`${m} QA report tampered or checkpoint stale: sha256(${rep.path}) does not match record`);
+    }
+  }
+  const mj = cp.master && cp.master.qaJson;
+  const qjRel = `qa/${m}/qa_automated.json`;
+  const qj = path.join(repoRoot, qjRel);
+  if (!fs.existsSync(qj)) reasons.push(`${m} committed automated QA JSON missing: ${qjRel}`);
+  else {
+    if (!mj || !/^[0-9a-f]{64}$/.test(String(mj.sha256 || ''))) reasons.push(`${m} checkpoint records no automated QA JSON sha256`);
+    else if (sha256File(qj) !== mj.sha256) reasons.push(`${m} automated QA JSON tampered or checkpoint stale: sha256(${qjRel}) does not match record`);
+    if (cp.outputHash && cp.master && cp.master.sha256 !== cp.outputHash) reasons.push(`${m} master hash in checkpoint does not match outputHash`);
+  }
+  const qaDir = path.join(repoRoot, 'qa', m);
+  const contacts = fs.existsSync(qaDir) ? fs.readdirSync(qaDir).filter((n) => /^contact_.*\.jpg$/i.test(n)) : [];
+  if (!contacts.length) reasons.push(`${m} committed contact sheets missing in qa/${m}/`);
+  // No video files in review/ or qa/ for M05-M16 (legacy M01-M04 review proxies stay allowed).
+  for (const dirName of ['review', 'qa']) {
+    const walk = (dir) => {
+      if (!fs.existsSync(dir)) return;
+      for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+        const fp = path.join(dir, ent.name);
+        const rel = path.relative(repoRoot, fp).split(path.sep).join('/');
+        if (ent.isDirectory()) { walk(fp); continue; }
+        if (!VIDEO_EXT.test(ent.name)) continue;
+        if (dirName === 'review' && /^review\/M0[1-4]_proxy\.mp4$/.test(rel)) continue;
+        reasons.push(`${m} video file in the public repo: ${rel}`);
+      }
+    };
+    walk(path.join(repoRoot, dirName));
+  }
+  if (Array.isArray(cp.driveBundle) && cp.driveBundle.length) checkDriveBundle(cp, reasons);
+}
+
 function checkDriveBundle(cp, reasons) {
   const b = cp.driveBundle;
   if (!Array.isArray(b) || b.length === 0) { reasons.push(`${cp.minute} checkpoint records no Drive QA bundle`); return; }
@@ -283,7 +333,8 @@ function validatePass(m, opts = {}) {
     if (!['AUTOMATED_CHECKS_PASS_REVIEW_PENDING', 'PASS'].includes(cp.qaAutomatedStatus)) reasons.push(`${m} qaAutomatedStatus ${JSON.stringify(cp.qaAutomatedStatus)} is not a passing automated QA status`);
     checkMasterEvidence(cp, m, exp, cpDir, reasons);
     checkReviewProxy(cp, repoRoot, reasons, opts.probeProxy !== false);
-    checkDriveBundle(cp, reasons);
+    if (DRIVE_BUNDLE_MINUTES.has(m)) checkDriveBundle(cp, reasons);
+    else checkRepoEvidence(cp, repoRoot, reasons);
     const rep = cp.qaReport;
     if (!rep || rep.path !== `qa/${m}/QA_${m}.md`) reasons.push(`${m} checkpoint records no QA report path`);
     else {
@@ -363,4 +414,4 @@ function remoteRefContains(sha, ref, cwd = process.cwd()) {
   return anc.status === 0;
 }
 
-module.exports = { checkGate, validatePass, previousMinute, batchFor, requiredFor, batchMembers, BATCHES, remoteRefContains, sha256File, MIN_ORDER, TOTAL_FRAMES, PROXY_MAX_BYTES, GRANDFATHERED_LEGACY_PROXY };
+module.exports = { checkGate, validatePass, previousMinute, batchFor, requiredFor, batchMembers, BATCHES, remoteRefContains, sha256File, MIN_ORDER, TOTAL_FRAMES, PROXY_MAX_BYTES, GRANDFATHERED_LEGACY_PROXY, DRIVE_BUNDLE_MINUTES };
