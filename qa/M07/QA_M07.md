@@ -1,16 +1,16 @@
-# QA report — Minute M07 (undefined)
+# QA report — Minute M07 (S68–S77, [21600, 25200) = 06:00.000–07:00.000)
 
 RULES v4 re-pass after the FIXES-M01-M04 pass (supervisor Buffy, 2026-12-26 IST).
 
 | Field | Value |
 |---|---|
 | Deliverable | `out/M07/M07.mp4` (private 4K60 master; not stored in the public repo) |
-| SHA-256 | `c38871dd78f27f50f7cd0f3b8b759cca433855e41770c86d6de04cc7110fd9fc` |
-| Bytes | 59,503,762 |
-| Render manifest | built 2026-12-25T22:26:06.283Z; 4 chunks of 900 frames; fpsSustained 12.592 |
+| SHA-256 | `31e60dffbd5e8bd8f376556c5e59b44168e8fbd4f75f8daa31bfca2db621bb4a` |
+| Bytes | 98,455,815 |
+| Render manifest | built 2026-12-25T22:45:11.858Z; 4 chunks of 900 frames; fpsSustained 7.826 |
 | Audio muxed | yes — private/input/narration.mp3, AAC 48 kHz stereo |
-| Automated QA | `AUTOMATED_CHECKS_PASS_REVIEW_PENDING` — checked 2026-12-25T22:26:29.858Z by `src/qa.js` |
-| Proxy evidence (committed JSON) | `review/M07_proxy.json` — file `M07_review_1280x720_30fps.mp4` (off-repo: build machine `/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M07_review_1280x720_30fps.mp4` + Drive folder `1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ`), 1280×720, 30/1 fps, 1800 frames, 60 s, 9,016,896 B, sha256 `519a9f1dd12be1d49a26f75dceb5e0c6df3884db8e528a144b299379268c28ac`, audio streams 0, decode pass true |
+| Automated QA | `AUTOMATED_CHECKS_PASS_REVIEW_PENDING` — checked 2026-12-25T22:45:20.315Z by `src/qa.js` |
+| Proxy evidence (committed JSON) | `review/M07_proxy.json` — file `M07_review_1280x720_30fps.mp4` (off-repo: build machine `/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M07_review_1280x720_30fps.mp4` + Drive folder `1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ`), 1280×720, 30/1 fps, 1800 frames, 60 s, 13,850,916 B, sha256 `fce2eb53a8119ea83d961ee9a0e476b9708e480b9252770b477bb384ee9e8a99`, audio streams 0, decode pass true |
 | Review proxy video | Not in the public repo (repoPath null). Build machine path: `/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M07_review_1280x720_30fps.mp4`. Drive folder: Review (`1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ`). |
 | Scene detail counts | S68 124/392, S69 112/101, S70 224/202, S71 124/392, S72 124/392, S73 124/392, S74 124/392, S75 109/217, S76 109/217, S77 109/217 |
 
@@ -24,8 +24,16 @@ RULES v4 re-pass after the FIXES-M01-M04 pass (supervisor Buffy, 2026-12-26 IST)
 | A/V drift | 0 frames | true |
 | Full decode | exit 0, stderr "" | true |
 | PTS | monotonic true, min gap 0.016666, max gap 0.016667, max deviation 0.000001 | true |
-| Motion | mean luma 50.56–158.71; black frames 0; diff median 0.012; frozen runs [{"startFrame":0,"endFrame":119,"seconds":2},{"startFrame":120,"endFrame":289,"seconds":2.83},{"startFrame":630,"endFrame":719,"seconds":1.5},{"startFrame":720,"endFrame":899,"seconds":3},{"startFrame":900,"endFrame":949,"seconds":0.83},{"startFrame":950,"endFrame":1019,"seconds":1.17},{"startFrame":1020,"endFrame":1299,"seconds":4.67},{"startFrame":1300,"endFrame":1379,"seconds":1.33},{"startFrame":1380,"endFrame":1649,"seconds":4.5},{"startFrame":1650,"endFrame":1739,"seconds":1.5},{"startFrame":1740,"endFrame":1799,"seconds":1},{"startFrame":1800,"endFrame":1919,"seconds":2},{"startFrame":1920,"endFrame":2049,"seconds":2.17},{"startFrame":2050,"endFrame":2159,"seconds":1.83},{"startFrame":2160,"endFrame":2499,"seconds":5.67}]; abrupt jumps >28: 4 | ok |
-| Automated issues | [{"severity":"medium","stage":"picture","detail":"frozen runs >=0.33s: [{\"startFrame\":0,\"endFrame\":119,\"seconds\":2},{\"startFrame\":120,\"endFrame\":289,\"seconds\":2.83},{\"startFrame\":630,\"endFrame\":719,\"seconds\":1.5},{\"startFrame\":720,\"endFrame\":899,\"seconds\":3},{\"startFrame\":900,\"endFrame\":949,\"seconds\":0.83},{\"startFrame\":950,\"endFrame\":1019,\"seconds\":1.17},{\"startFrame\":1020,\"endFrame\":1299,\"seconds\":4.67},{\"startFrame\":1300,\"endFrame\":1379,\"seconds\":1.33},{\"startFrame\":1380,\"endFrame\":1649,\"seconds\":4.5},{\"startFrame\":1650,\"endFrame\":1739,\"seconds\":1.5},{\"startFrame\":1740,\"endFrame\":1799,\"seconds\":1},{\"startFrame\":1800,\"endFrame\":1919,\"seconds\":2},{\"startFrame\":1920,\"endFrame\":2049,\"seconds\":2.17},{\"startFrame\":2050,\"endFrame\":2159,\"seconds\":1.83},{\"startFrame\":2160,\"endFrame\":2499,\"seconds\":5.67}]"}] | CHECK |
+| Motion | mean luma 50.56–162.83; black frames 0; diff median 0.181; frozen runs [{"startFrame":630,"endFrame":719,"seconds":1.5},{"startFrame":720,"endFrame":899,"seconds":3},{"startFrame":900,"endFrame":949,"seconds":0.83}]; abrupt jumps >28: 5 | ok |
+| Automated issues | [{"severity":"medium","stage":"picture","detail":"frozen runs >=0.33s: [{\"startFrame\":630,\"endFrame\":719,\"seconds\":1.5},{\"startFrame\":720,\"endFrame\":899,\"seconds\":3},{\"startFrame\":900,\"endFrame\":949,\"seconds\":0.83}]"}] | CHECK |
+
+### Frozen-run findings (medium, kept visible)
+
+The motion scan flags any stretch where the frame-to-frame mean luma difference stays under 0.08. Each finding is listed with its shots and what the frames show:
+
+- Frames 630–719 (1.5 s; S70): deliberate hold: still split-screen barcode comparison (two idle workers, main vs shifted barcode strips, title plate); no action move is intended in this 5.4 s shot.
+- Frames 720–899 (3 s; S70): deliberate hold: still split-screen barcode comparison (two idle workers, main vs shifted barcode strips, title plate); no action move is intended in this 5.4 s shot.
+- Frames 900–949 (0.83 s; S70): deliberate hold: still split-screen barcode comparison (two idle workers, main vs shifted barcode strips, title plate); no action move is intended in this 5.4 s shot.
 
 ## 2. New RULES v4 fix regression checks (src/qa_fixchecks.js)
 
@@ -42,6 +50,8 @@ RULES v4 re-pass after the FIXES-M01-M04 pass (supervisor Buffy, 2026-12-26 IST)
 
 ## 4. FIXES-M01-M04 changes applied in this minute
 
+- Planned shots S68–S77 rendered at 4K60 through the planned-shot bridge with the template camera fix (`t0`/`t1` forwarded so push, pull, pan and track moves animate).
+- Label-layout pass (56 px minimum): S70 barcode strips moved to y 350 so their labels clear the title plate. 0 overflow or overlap on all 30 audited frames.
 
 ## 5. Review status and limits
 
@@ -52,4 +62,4 @@ RULES v4 re-pass after the FIXES-M01-M04 pass (supervisor Buffy, 2026-12-26 IST)
 
 ## 6. Evidence files in this folder
 
-`STATUS.txt`, `contact_00_10.jpg`, `contact_10_20.jpg`, `contact_20_30.jpg`, `contact_30_40.jpg`, `contact_40_50.jpg`, `contact_50_60.jpg`, `qa_automated.json`, `scene_details.json`, `checkpoint.json`, `frames/` (30 shot-boundary frames), `crops/`.
+`QA_M07.md`, `STATUS.txt`, `contact_00_10.jpg`, `contact_10_20.jpg`, `contact_20_30.jpg`, `contact_30_40.jpg`, `contact_40_50.jpg`, `contact_50_60.jpg`, `qa_automated.json`, `scene_details.json`, `checkpoint.json`, `frames/` (30 shot-boundary frames), `crops/`.

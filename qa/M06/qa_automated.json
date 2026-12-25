@@ -1,7 +1,7 @@
 {
   "minute": "M06",
   "file": "out/M06/M06.mp4",
-  "checkedAt": "2026-12-25T22:18:35.054Z",
+  "checkedAt": "2026-12-25T22:43:29.923Z",
   "expected": {
     "frames": 3600,
     "duration": 60,
@@ -45,61 +45,51 @@
     "motion": {
       "framesAnalyzed": 3600,
       "meanLumaMin": 50.75,
-      "meanLumaMax": 152.31,
-      "diffMedian": 0.01,
-      "diffMin": 0,
-      "diffMax": 109.347,
+      "meanLumaMax": 156.21,
+      "diffMedian": 0.101,
+      "diffMin": 0.007,
+      "diffMax": 113.498,
       "blackFrames": 0,
       "frozenRuns": [
         {
-          "startFrame": 3,
-          "endFrame": 59,
-          "seconds": 0.95
-        },
-        {
-          "startFrame": 60,
-          "endFrame": 119,
-          "seconds": 1
-        },
-        {
-          "startFrame": 120,
-          "endFrame": 229,
-          "seconds": 1.83
-        },
-        {
-          "startFrame": 580,
-          "endFrame": 599,
-          "seconds": 0.33
-        },
-        {
-          "startFrame": 600,
-          "endFrame": 899,
-          "seconds": 5
-        },
-        {
-          "startFrame": 900,
-          "endFrame": 989,
-          "seconds": 1.5
-        },
-        {
-          "startFrame": 1020,
-          "endFrame": 1199,
-          "seconds": 3
-        },
-        {
-          "startFrame": 1314,
-          "endFrame": 1389,
-          "seconds": 1.27
-        },
-        {
           "startFrame": 1390,
-          "endFrame": 1499,
-          "seconds": 1.83
+          "endFrame": 1419,
+          "seconds": 0.5
         },
         {
-          "startFrame": 1500,
-          "endFrame": 1789,
-          "seconds": 4.83
+          "startFrame": 1436,
+          "endFrame": 1465,
+          "seconds": 0.5
+        },
+        {
+          "startFrame": 1512,
+          "endFrame": 1534,
+          "seconds": 0.38
+        },
+        {
+          "startFrame": 1535,
+          "endFrame": 1580,
+          "seconds": 0.77
+        },
+        {
+          "startFrame": 1581,
+          "endFrame": 1603,
+          "seconds": 0.38
+        },
+        {
+          "startFrame": 1620,
+          "endFrame": 1651,
+          "seconds": 0.53
+        },
+        {
+          "startFrame": 1673,
+          "endFrame": 1715,
+          "seconds": 0.72
+        },
+        {
+          "startFrame": 1740,
+          "endFrame": 1787,
+          "seconds": 0.8
         },
         {
           "startFrame": 1800,
@@ -110,66 +100,36 @@
           "startFrame": 1920,
           "endFrame": 2149,
           "seconds": 3.83
-        },
-        {
-          "startFrame": 2214,
-          "endFrame": 2322,
-          "seconds": 1.82
-        },
-        {
-          "startFrame": 2490,
-          "endFrame": 2519,
-          "seconds": 0.5
-        },
-        {
-          "startFrame": 2520,
-          "endFrame": 2699,
-          "seconds": 3
-        },
-        {
-          "startFrame": 2700,
-          "endFrame": 2819,
-          "seconds": 2
-        },
-        {
-          "startFrame": 2820,
-          "endFrame": 3169,
-          "seconds": 5.83
-        },
-        {
-          "startFrame": 3180,
-          "endFrame": 3599,
-          "seconds": 7
         }
       ],
       "abruptJumps": [
         {
           "frame": 230,
-          "diff": 57.66
+          "diff": 57.68
         },
         {
           "frame": 580,
-          "diff": 109.35
+          "diff": 113.5
         },
         {
           "frame": 990,
-          "diff": 85.62
+          "diff": 87.01
         },
         {
           "frame": 1390,
-          "diff": 54.22
+          "diff": 54.76
         },
         {
           "frame": 2150,
-          "diff": 53.07
+          "diff": 51.31
         },
         {
           "frame": 2820,
-          "diff": 69.75
+          "diff": 69.9
         },
         {
           "frame": 3170,
-          "diff": 80.59
+          "diff": 82.59
         }
       ],
       "jumpsOver28": 7,
@@ -248,7 +208,7 @@
     {
       "severity": "medium",
       "stage": "picture",
-      "detail": "frozen runs >=0.33s: [{\"startFrame\":3,\"endFrame\":59,\"seconds\":0.95},{\"startFrame\":60,\"endFrame\":119,\"seconds\":1},{\"startFrame\":120,\"endFrame\":229,\"seconds\":1.83},{\"startFrame\":580,\"endFrame\":599,\"seconds\":0.33},{\"startFrame\":600,\"endFrame\":899,\"seconds\":5},{\"startFrame\":900,\"endFrame\":989,\"seconds\":1.5},{\"startFrame\":1020,\"endFrame\":1199,\"seconds\":3},{\"startFrame\":1314,\"endFrame\":1389,\"seconds\":1.27},{\"startFrame\":1390,\"endFrame\":1499,\"seconds\":1.83},{\"startFrame\":1500,\"endFrame\":1789,\"seconds\":4.83},{\"startFrame\":1800,\"endFrame\":1919,\"seconds\":2},{\"startFrame\":1920,\"endFrame\":2149,\"seconds\":3.83},{\"startFrame\":2214,\"endFrame\":2322,\"seconds\":1.82},{\"startFrame\":2490,\"endFrame\":2519,\"seconds\":0.5},{\"startFrame\":2520,\"endFrame\":2699,\"seconds\":3},{\"startFrame\":2700,\"endFrame\":2819,\"seconds\":2},{\"startFrame\":2820,\"endFrame\":3169,\"seconds\":5.83},{\"startFrame\":3180,\"endFrame\":3599,\"seconds\":7}]"
+      "detail": "frozen runs >=0.33s: [{\"startFrame\":1390,\"endFrame\":1419,\"seconds\":0.5},{\"startFrame\":1436,\"endFrame\":1465,\"seconds\":0.5},{\"startFrame\":1512,\"endFrame\":1534,\"seconds\":0.38},{\"startFrame\":1535,\"endFrame\":1580,\"seconds\":0.77},{\"startFrame\":1581,\"endFrame\":1603,\"seconds\":0.38},{\"startFrame\":1620,\"endFrame\":1651,\"seconds\":0.53},{\"startFrame\":1673,\"endFrame\":1715,\"seconds\":0.72},{\"startFrame\":1740,\"endFrame\":1787,\"seconds\":0.8},{\"startFrame\":1800,\"endFrame\":1919,\"seconds\":2},{\"startFrame\":1920,\"endFrame\":2149,\"seconds\":3.83}]"
     }
   ],
   "flags": {},
@@ -268,7 +228,7 @@
       "r_frame_rate": "60/1",
       "avg_frame_rate": "60/1",
       "duration": "60.000000",
-      "bit_rate": "3687691",
+      "bit_rate": "7910821",
       "nb_read_frames": "3600"
     },
     "audio": {
@@ -505,8 +465,8 @@
       "file": "qa/M06/frames/S67_last_f021599.jpg"
     }
   ],
-  "sha256": "c78c82d6fec2976abc7e9c5776cbb6089ab9a0a999b7f61c512a38505a57808e",
-  "bytes": 29260860,
+  "sha256": "f14f25b81af484a27efe0ccee3cb84b39b2ac154e64b63d0696fc3c6016a222a",
+  "bytes": 60934329,
   "sceneDetails": [
     {
       "shotId": "S58",

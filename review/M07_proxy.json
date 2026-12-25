@@ -2,8 +2,8 @@
   "minute": "M07",
   "repoPath": null,
   "fileName": "M07_review_1280x720_30fps.mp4",
-  "bytes": 9016896,
-  "sha256": "519a9f1dd12be1d49a26f75dceb5e0c6df3884db8e528a144b299379268c28ac",
+  "bytes": 13850916,
+  "sha256": "fce2eb53a8119ea83d961ee9a0e476b9708e480b9252770b477bb384ee9e8a99",
   "durationSeconds": 60,
   "width": 1280,
   "height": 720,
@@ -21,7 +21,7 @@
     "r_frame_rate": "30/1",
     "avg_frame_rate": "30/1",
     "duration": "60.000000",
-    "bit_rate": "1199740",
+    "bit_rate": "1844238",
     "nb_read_frames": "1800"
   },
   "audio": [],
@@ -76,5 +76,5 @@
       }
     }
   ],
-  "recordedAt": "2026-12-25T22:26:29.824Z"
+  "recordedAt": "2026-12-25T22:45:20.279Z"
 }

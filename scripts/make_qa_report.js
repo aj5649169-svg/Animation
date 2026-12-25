@@ -60,6 +60,18 @@ const FIXES = {
   ],
 };
 
+// What the medium frozen-run findings mean, per minute and shot. Agent frame check 2026-12-26:
+// keep the findings in the report and state whether the shot really holds or has slow motion.
+const FROZEN_NOTES = {
+  M06: {
+    S62: 'slow push-in 1.00→1.04 on the specimen card with an idle worker; the picture changes from start to end (not a static hold); per-frame mean luma difference stays under the 0.08 heuristic threshold on this dark backdrop.',
+    S63: 'deliberate hold: still split-screen comparison (two idle workers, barcode strips, title plate and arrow); no action move is intended in this 6 s shot.',
+  },
+  M07: {
+    S70: 'deliberate hold: still split-screen barcode comparison (two idle workers, main vs shifted barcode strips, title plate); no action move is intended in this 5.4 s shot.',
+  },
+};
+
 function main() {
   const minute = process.argv[2];
   if (!minute) throw new Error('usage: node scripts/make_qa_report.js <M01..M05>');
@@ -102,6 +114,23 @@ function main() {
   L.push(`| Motion | mean luma ${qa.checks.motion.meanLumaMin}–${qa.checks.motion.meanLumaMax}; black frames ${qa.checks.motion.blackFrames}; diff median ${qa.checks.motion.diffMedian}; frozen runs ${JSON.stringify(qa.checks.motion.frozenRuns)}; abrupt jumps >28: ${qa.checks.motion.jumpsOver28} | ${qa.checks.motion.blackFrames === 0 ? 'ok' : 'check'} |`);
   L.push(`| Automated issues | ${qa.issues.length ? JSON.stringify(qa.issues) : 'none'} | ${qa.issues.length === 0 ? 'PASS' : 'CHECK'} |`);
   L.push('');
+  const frozen = qa.checks.motion.frozenRuns || [];
+  if (frozen.length) {
+    const { shotsForMinute } = require('../src/shots/m01.js');
+    const shots = shotsForMinute(minute);
+    const base = shots.length ? shots[0].start : 0;
+    const notes = FROZEN_NOTES[minute] || {};
+    L.push('### Frozen-run findings (medium, kept visible)');
+    L.push('');
+    L.push('The motion scan flags any stretch where the frame-to-frame mean luma difference stays under 0.08. Each finding is listed with its shots and what the frames show:');
+    L.push('');
+    for (const f of frozen) {
+      const a = base + f.startFrame, b = base + f.endFrame;
+      const ids = shots.filter((sh) => a < sh.end && b >= sh.start).map((sh) => sh.id);
+      L.push(`- Frames ${f.startFrame}–${f.endFrame} (${f.seconds} s; ${ids.join(', ') || 'no shot'}): ${ids.map((id) => notes[id] || 'no hold note yet — check frames').join(' / ')}`);
+    }
+    L.push('');
+  }
   L.push('## 2. New RULES v4 fix regression checks (src/qa_fixchecks.js)');
   L.push('');
   const pb = fc.partialBlackBand || {}, cl = fc.crowdLayout || {}, ls = fc.labelSize || {}, es = fc.emptySky || {};
