@@ -64,6 +64,9 @@ const FIXES = {
   M09: [
     'Planned shots S88–S95 rendered at 4K60 through the planned-shot bridge. Label-layout pass: S91 title plate moved to top-right so it clears the map label "30-mile front · one year of casualties". Audit after the move: 24 frames, 81 labels, 0 overflow, 0 overlap.',
   ],
+  M10: [
+    'Planned shots S96–S104 rendered at 4K60 through the planned-shot bridge. Label-layout pass: S99 and S103 title plates moved to bottom-left (y 880) so they clear the top annotation labels; overlay.chartVolume in S104 now scales its coordinates explicitly so "1,000,000 dead workers", "≈" and "a couple of standard trash bags" stay inside the frame. Audit after the moves: 27 frames, 96 labels, 0 overflow, 0 overlap.',
+  ],
 };
 
 // What the medium frozen-run findings mean, per minute and shot. Agent frame check 2026-12-26:
@@ -81,6 +84,13 @@ const FROZEN_NOTES = {
   },
   M09: {
     S92: 'short 0.33–0.43 s lulls within the S92 scaled-map push-in (1.00→1.06); the picture changes from start to end and is not a static hold.',
+  },
+  M10: {
+    S96: 'short 0.35 s lull inside the S96 diagram; handheld drift and the front-line action keep the picture moving.',
+    S97: '1–2 s lulls on the dark split screen while the two illustrated walkers cross slowly; the picture changes from start to end and is not a static hold.',
+    S102: 'slow push-in 1.00→1.06 on the top-down sidewalk with tiny workers; the picture changes from start to end; flat pavement keeps the per-frame luma change under 0.08.',
+    S103: 'slow push-in 1.00→1.05 on the small worker beside the pebble; the picture changes from start to end; flat sidewalk keeps the per-frame luma change under 0.08.',
+    S104: 'short 0.43 s lull in the S104 volume diagram; handheld drift and the chart keep the picture moving.',
   },
 };
 

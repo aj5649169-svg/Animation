@@ -1,0 +1,334 @@
+{
+  "minute": "M10",
+  "fps": 60,
+  "shots": [
+    {
+      "shotId": "S96",
+      "startFrame": 32400,
+      "endFrame": 32830,
+      "start": 540,
+      "end": 547.167,
+      "title": "No generals, no treaty table, no supply shortages in an ant war",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S97",
+      "startFrame": 32830,
+      "endFrame": 33300,
+      "start": 547.167,
+      "end": 555,
+      "title": "The biggest difference is psychology: human wars end when people tire",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 224,
+          "families": {
+            "corner_brackets": 24,
+            "frame_ticks": 48,
+            "orbit_dots": 40,
+            "scale_ticks": 80,
+            "ring_ticks": 32
+          }
+        },
+        "background": {
+          "total": 202,
+          "families": {
+            "grain": 2,
+            "light_rays": 24,
+            "star_dust": 120,
+            "dust_bands": 24,
+            "contour_arcs": 32
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S98",
+      "startFrame": 33300,
+      "endFrame": 33750,
+      "start": 555,
+      "end": 562.5,
+      "title": "Soldiers can refuse to fight; ants have no morale, no fear and no PTSD",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S99",
+      "startFrame": 33750,
+      "endFrame": 34160,
+      "start": 562.5,
+      "end": 569.333,
+      "title": "Zero self-preservation: a worker missing three legs still drags forward",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 109,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S100",
+      "startFrame": 34160,
+      "endFrame": 34560,
+      "start": 569.333,
+      "end": 576,
+      "title": "Hardwired to fight until dead: the injured worker bites one last time",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 109,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S101",
+      "startFrame": 34560,
+      "endFrame": 34950,
+      "start": 576,
+      "end": 582.5,
+      "title": "Scale it up: a never-ending meat grinder across the whole front",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 109,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S102",
+      "startFrame": 34950,
+      "endFrame": 35380,
+      "start": 582.5,
+      "end": 589.667,
+      "title": "A California sidewalk: if 30 million die each year, where are the bodies?",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 101,
+          "families": {
+            "crack_spine": 1,
+            "hairline_cracks": 18,
+            "weeds": 21,
+            "mineral_chips": 30,
+            "leaf_litter": 22,
+            "damp_stains": 8,
+            "landmark_pebble": 1
+          }
+        },
+        "background": {
+          "total": 66,
+          "families": {
+            "concrete_grain": 1,
+            "slab_seams": 5,
+            "aggregate_patches": 16,
+            "upper_hairlines": 12,
+            "seam_moss": 10,
+            "gum_spots": 8,
+            "slab_stains": 8,
+            "seam_weeds": 6
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S103",
+      "startFrame": 35380,
+      "endFrame": 35730,
+      "start": 589.667,
+      "end": 595.5,
+      "title": "Why not a crunchy carpet of casualties? Ants are incredibly small",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 101,
+          "families": {
+            "crack_spine": 1,
+            "hairline_cracks": 18,
+            "weeds": 21,
+            "mineral_chips": 30,
+            "leaf_litter": 22,
+            "damp_stains": 8,
+            "landmark_pebble": 1
+          }
+        },
+        "background": {
+          "total": 66,
+          "families": {
+            "concrete_grain": 1,
+            "slab_seams": 5,
+            "aggregate_patches": 16,
+            "upper_hairlines": 12,
+            "seam_moss": 10,
+            "gum_spots": 8,
+            "slab_stains": 8,
+            "seam_weeds": 6
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S104",
+      "startFrame": 35730,
+      "endFrame": 36000,
+      "start": 595.5,
+      "end": 600,
+      "title": "Even a million dead workers in one spot take up very little volume",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    }
+  ]
+}

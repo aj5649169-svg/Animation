@@ -1,0 +1,516 @@
+{
+  "minute": "M10",
+  "file": "out/M10/M10.mp4",
+  "checkedAt": "2026-12-25T23:06:59.607Z",
+  "expected": {
+    "frames": 3600,
+    "duration": 60,
+    "fps": "60/1",
+    "width": 3840,
+    "height": 2160,
+    "codec": "h264 High@5.2 yuv420p + AAC stereo 48 kHz"
+  },
+  "checks": {
+    "stream": {
+      "codec_h264": true,
+      "profile_high": true,
+      "level_5_2": true,
+      "width_3840": true,
+      "height_2160": true,
+      "pix_fmt_yuv420p": true,
+      "r_frame_rate_60": true,
+      "avg_frame_rate_60": true,
+      "frame_count": true,
+      "duration": true,
+      "color_bt709": true,
+      "codec_aac": true,
+      "sample_rate_48000": true,
+      "stereo": true,
+      "av_drift_frames": 0,
+      "av_drift_within_one_frame": true
+    },
+    "full_decode": {
+      "exitCode": 0,
+      "stderr": "",
+      "pass": true
+    },
+    "pts": {
+      "frames": 3600,
+      "monotonic": true,
+      "minGap": 0.016666,
+      "maxGap": 0.016667,
+      "maxDeviationFrom_1_60": 0.000001,
+      "pass": true
+    },
+    "motion": {
+      "framesAnalyzed": 3600,
+      "meanLumaMin": 52.47,
+      "meanLumaMax": 140.75,
+      "diffMedian": 0.096,
+      "diffMin": 0.004,
+      "diffMax": 88.629,
+      "blackFrames": 0,
+      "frozenRuns": [
+        {
+          "startFrame": 173,
+          "endFrame": 193,
+          "seconds": 0.35
+        },
+        {
+          "startFrame": 536,
+          "endFrame": 599,
+          "seconds": 1.07
+        },
+        {
+          "startFrame": 600,
+          "endFrame": 655,
+          "seconds": 0.93
+        },
+        {
+          "startFrame": 836,
+          "endFrame": 899,
+          "seconds": 1.07
+        },
+        {
+          "startFrame": 2550,
+          "endFrame": 2639,
+          "seconds": 1.5
+        },
+        {
+          "startFrame": 2640,
+          "endFrame": 2699,
+          "seconds": 1
+        },
+        {
+          "startFrame": 2700,
+          "endFrame": 2819,
+          "seconds": 2
+        },
+        {
+          "startFrame": 2820,
+          "endFrame": 2939,
+          "seconds": 2
+        },
+        {
+          "startFrame": 2940,
+          "endFrame": 2979,
+          "seconds": 0.67
+        },
+        {
+          "startFrame": 2980,
+          "endFrame": 3059,
+          "seconds": 1.33
+        },
+        {
+          "startFrame": 3060,
+          "endFrame": 3179,
+          "seconds": 2
+        },
+        {
+          "startFrame": 3180,
+          "endFrame": 3299,
+          "seconds": 2
+        },
+        {
+          "startFrame": 3300,
+          "endFrame": 3329,
+          "seconds": 0.5
+        },
+        {
+          "startFrame": 3420,
+          "endFrame": 3445,
+          "seconds": 0.43
+        }
+      ],
+      "abruptJumps": [
+        {
+          "frame": 1350,
+          "diff": 54.66
+        },
+        {
+          "frame": 2550,
+          "diff": 51.57
+        },
+        {
+          "frame": 3330,
+          "diff": 88.63
+        }
+      ],
+      "jumpsOver28": 3,
+      "unexpectedJumps": []
+    },
+    "fixChecks": {
+      "thresholds": {
+        "blackBandMean": 16,
+        "minContentCentre": 50,
+        "blobMaxFraction": 0.016,
+        "darkLuma": 58,
+        "skyMinEdgeFraction": 0.012,
+        "skyMinStd": 18,
+        "sampleWidth": 320,
+        "sampleHeight": 180
+      },
+      "partialBlackBand": {
+        "pass": true,
+        "framesChecked": 104,
+        "hits": [],
+        "hitCount": 0,
+        "ranges": [
+          "S96 540.00-547.17",
+          "S98 555.00-562.50",
+          "S99 562.50-569.33",
+          "S100 569.33-576.00",
+          "S101 576.00-582.50",
+          "S102 582.50-589.67",
+          "S103 589.67-595.50",
+          "S104 595.50-600.00"
+        ]
+      },
+      "crowdLayout": {
+        "pass": true,
+        "skipped": true,
+        "error": null,
+        "shots": [],
+        "samplesChecked": 0,
+        "maxWorkers": 0,
+        "sampled": [],
+        "hits": [],
+        "hitCount": 0,
+        "note": "Planned shot templates draw multi-ant actions through shared assets and do not expose crowdAt; no crowd layout assertion for this minute."
+      },
+      "labelSize": {
+        "pass": true,
+        "checked": 32,
+        "minDesignPx": 56,
+        "minAt360EmPx": 10.5,
+        "minAt1080Px": 56,
+        "violations": [],
+        "violationCount": 0,
+        "framesDrawn": 27
+      },
+      "labelLayout": {
+        "pass": true,
+        "checked": 96,
+        "framesChecked": 27,
+        "overflowCount": 0,
+        "overlapCount": 0,
+        "overflow": [],
+        "overlaps": [],
+        "note": "Per sampled frame: every label box stays inside 1920x1080 (5 px margin) and no two labels overlap by more than 25% of the smaller box.",
+        "framesDrawn": 27
+      },
+      "emptySky": {
+        "pass": true,
+        "skipped": true,
+        "reason": "no item-11 times in this minute"
+      },
+      "pass": true
+    }
+  },
+  "issues": [
+    {
+      "severity": "medium",
+      "stage": "picture",
+      "detail": "frozen runs >=0.33s: [{\"startFrame\":173,\"endFrame\":193,\"seconds\":0.35},{\"startFrame\":536,\"endFrame\":599,\"seconds\":1.07},{\"startFrame\":600,\"endFrame\":655,\"seconds\":0.93},{\"startFrame\":836,\"endFrame\":899,\"seconds\":1.07},{\"startFrame\":2550,\"endFrame\":2639,\"seconds\":1.5},{\"startFrame\":2640,\"endFrame\":2699,\"seconds\":1},{\"startFrame\":2700,\"endFrame\":2819,\"seconds\":2},{\"startFrame\":2820,\"endFrame\":2939,\"seconds\":2},{\"startFrame\":2940,\"endFrame\":2979,\"seconds\":0.67},{\"startFrame\":2980,\"endFrame\":3059,\"seconds\":1.33},{\"startFrame\":3060,\"endFrame\":3179,\"seconds\":2},{\"startFrame\":3180,\"endFrame\":3299,\"seconds\":2},{\"startFrame\":3300,\"endFrame\":3329,\"seconds\":0.5},{\"startFrame\":3420,\"endFrame\":3445,\"seconds\":0.43}]"
+    }
+  ],
+  "flags": {},
+  "probe": {
+    "video": {
+      "index": 0,
+      "codec_name": "h264",
+      "profile": "High",
+      "codec_type": "video",
+      "width": 3840,
+      "height": 2160,
+      "pix_fmt": "yuv420p",
+      "level": 52,
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "r_frame_rate": "60/1",
+      "avg_frame_rate": "60/1",
+      "duration": "60.000000",
+      "bit_rate": "9366574",
+      "nb_read_frames": "3600"
+    },
+    "audio": {
+      "index": 1,
+      "codec_name": "aac",
+      "profile": "LC",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "duration": "60.000000",
+      "bit_rate": "203614",
+      "nb_read_frames": "2813"
+    }
+  },
+  "contactSheets": [
+    "qa/M10/contact_00_10.jpg",
+    "qa/M10/contact_10_20.jpg",
+    "qa/M10/contact_20_30.jpg",
+    "qa/M10/contact_30_40.jpg",
+    "qa/M10/contact_40_50.jpg",
+    "qa/M10/contact_50_60.jpg"
+  ],
+  "boundaryFrames": [
+    {
+      "shot": "S96",
+      "label": "first",
+      "frame": 32400,
+      "time": 0,
+      "file": "qa/M10/frames/S96_first_f032400.jpg"
+    },
+    {
+      "shot": "S96",
+      "label": "mid",
+      "frame": 32615,
+      "time": 3.583,
+      "file": "qa/M10/frames/S96_mid_f032615.jpg"
+    },
+    {
+      "shot": "S96",
+      "label": "last",
+      "frame": 32829,
+      "time": 7.15,
+      "file": "qa/M10/frames/S96_last_f032829.jpg"
+    },
+    {
+      "shot": "S97",
+      "label": "first",
+      "frame": 32830,
+      "time": 7.167,
+      "file": "qa/M10/frames/S97_first_f032830.jpg"
+    },
+    {
+      "shot": "S97",
+      "label": "mid",
+      "frame": 33065,
+      "time": 11.083,
+      "file": "qa/M10/frames/S97_mid_f033065.jpg"
+    },
+    {
+      "shot": "S97",
+      "label": "last",
+      "frame": 33299,
+      "time": 14.983,
+      "file": "qa/M10/frames/S97_last_f033299.jpg"
+    },
+    {
+      "shot": "S98",
+      "label": "first",
+      "frame": 33300,
+      "time": 15,
+      "file": "qa/M10/frames/S98_first_f033300.jpg"
+    },
+    {
+      "shot": "S98",
+      "label": "mid",
+      "frame": 33525,
+      "time": 18.75,
+      "file": "qa/M10/frames/S98_mid_f033525.jpg"
+    },
+    {
+      "shot": "S98",
+      "label": "last",
+      "frame": 33749,
+      "time": 22.483,
+      "file": "qa/M10/frames/S98_last_f033749.jpg"
+    },
+    {
+      "shot": "S99",
+      "label": "first",
+      "frame": 33750,
+      "time": 22.5,
+      "file": "qa/M10/frames/S99_first_f033750.jpg"
+    },
+    {
+      "shot": "S99",
+      "label": "mid",
+      "frame": 33955,
+      "time": 25.917,
+      "file": "qa/M10/frames/S99_mid_f033955.jpg"
+    },
+    {
+      "shot": "S99",
+      "label": "last",
+      "frame": 34159,
+      "time": 29.317,
+      "file": "qa/M10/frames/S99_last_f034159.jpg"
+    },
+    {
+      "shot": "S100",
+      "label": "first",
+      "frame": 34160,
+      "time": 29.333,
+      "file": "qa/M10/frames/S100_first_f034160.jpg"
+    },
+    {
+      "shot": "S100",
+      "label": "mid",
+      "frame": 34360,
+      "time": 32.667,
+      "file": "qa/M10/frames/S100_mid_f034360.jpg"
+    },
+    {
+      "shot": "S100",
+      "label": "last",
+      "frame": 34559,
+      "time": 35.983,
+      "file": "qa/M10/frames/S100_last_f034559.jpg"
+    },
+    {
+      "shot": "S101",
+      "label": "first",
+      "frame": 34560,
+      "time": 36,
+      "file": "qa/M10/frames/S101_first_f034560.jpg"
+    },
+    {
+      "shot": "S101",
+      "label": "mid",
+      "frame": 34755,
+      "time": 39.25,
+      "file": "qa/M10/frames/S101_mid_f034755.jpg"
+    },
+    {
+      "shot": "S101",
+      "label": "last",
+      "frame": 34949,
+      "time": 42.483,
+      "file": "qa/M10/frames/S101_last_f034949.jpg"
+    },
+    {
+      "shot": "S102",
+      "label": "first",
+      "frame": 34950,
+      "time": 42.5,
+      "file": "qa/M10/frames/S102_first_f034950.jpg"
+    },
+    {
+      "shot": "S102",
+      "label": "mid",
+      "frame": 35165,
+      "time": 46.083,
+      "file": "qa/M10/frames/S102_mid_f035165.jpg"
+    },
+    {
+      "shot": "S102",
+      "label": "last",
+      "frame": 35379,
+      "time": 49.65,
+      "file": "qa/M10/frames/S102_last_f035379.jpg"
+    },
+    {
+      "shot": "S103",
+      "label": "first",
+      "frame": 35380,
+      "time": 49.667,
+      "file": "qa/M10/frames/S103_first_f035380.jpg"
+    },
+    {
+      "shot": "S103",
+      "label": "mid",
+      "frame": 35555,
+      "time": 52.583,
+      "file": "qa/M10/frames/S103_mid_f035555.jpg"
+    },
+    {
+      "shot": "S103",
+      "label": "last",
+      "frame": 35729,
+      "time": 55.483,
+      "file": "qa/M10/frames/S103_last_f035729.jpg"
+    },
+    {
+      "shot": "S104",
+      "label": "first",
+      "frame": 35730,
+      "time": 55.5,
+      "file": "qa/M10/frames/S104_first_f035730.jpg"
+    },
+    {
+      "shot": "S104",
+      "label": "mid",
+      "frame": 35865,
+      "time": 57.75,
+      "file": "qa/M10/frames/S104_mid_f035865.jpg"
+    },
+    {
+      "shot": "S104",
+      "label": "last",
+      "frame": 35999,
+      "time": 59.983,
+      "file": "qa/M10/frames/S104_last_f035999.jpg"
+    }
+  ],
+  "sha256": "34f5cb0f0854f7bd5d49354a764c82ab8f8dd202367ff5a8e0d4312d31b8a119",
+  "bytes": 71865777,
+  "sceneDetails": [
+    {
+      "shotId": "S96",
+      "pass": true,
+      "fg": 112,
+      "bg": 101
+    },
+    {
+      "shotId": "S97",
+      "pass": true,
+      "fg": 224,
+      "bg": 202
+    },
+    {
+      "shotId": "S98",
+      "pass": true,
+      "fg": 112,
+      "bg": 101
+    },
+    {
+      "shotId": "S99",
+      "pass": true,
+      "fg": 109,
+      "bg": 217
+    },
+    {
+      "shotId": "S100",
+      "pass": true,
+      "fg": 109,
+      "bg": 217
+    },
+    {
+      "shotId": "S101",
+      "pass": true,
+      "fg": 109,
+      "bg": 217
+    },
+    {
+      "shotId": "S102",
+      "pass": true,
+      "fg": 101,
+      "bg": 66
+    },
+    {
+      "shotId": "S103",
+      "pass": true,
+      "fg": 101,
+      "bg": 66
+    },
+    {
+      "shotId": "S104",
+      "pass": true,
+      "fg": 112,
+      "bg": 101
+    }
+  ],
+  "humanReview": {
+    "listenedToFullMinute": "UNVERIFIED (agent cannot listen; automated audio checks only)",
+    "audioCueAlignmentByEye": "REVIEW REQUIRED",
+    "labelLegibilityAt360px": "REVIEW REQUIRED",
+    "contactSheetReview": "REVIEW REQUIRED",
+    "boundaryFramesReview": "REVIEW REQUIRED"
+  },
+  "status": "AUTOMATED_CHECKS_PASS_REVIEW_PENDING"
+}
