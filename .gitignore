@@ -23,6 +23,8 @@ __pycache__/
 !qa/**/*.jpg
 !qa/**/*.jpeg
 !qa/**/*.png
+!previews/**/*.jpg
+!previews/**/*.jpeg
 
 # M01+ public review proxy: audio-free, under 4 MB, committed for GitHub viewing
 !review/*.mp4
