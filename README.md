@@ -26,7 +26,7 @@ src/gate.js             v4 batch gate (M05–M07, M08–M10, M11–M13, M14–M1
 tests/                  gate (19), assets, shotkit, detail tests (node --test)
 ASSET-LIST.md           asset inventory: ID, name, type, description, shots/time, code, status
 docs/ASSET-INDEX.md     how to call every asset (settings, example, used-by)
-previews/assets/        preview sheets (31) and clip contact sheets (9); clips in work/asset_clips/
+previews/assets/        preview sheets (31) and clip contact sheets (8); clips in work/asset_clips/
 docs/                   rules copies, STYLE.md (words), asset_recipes.md, shots.csv (no narration text),
                         transcript/ (no narration quotes), fact-check logs, checkpoint_schema.json
 qa/M01…qa/M16/          QA records per minute; qa/shotkit/ build bench + gate v4 check
