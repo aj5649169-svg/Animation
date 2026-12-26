@@ -125,17 +125,20 @@ function drawAtmosphere(ctx, cfg, t) {
   lg.addColorStop(0.5, cool ? 'rgba(150,235,225,0.018)' : 'rgba(255,220,170,0.022)');
   lg.addColorStop(1, 'rgba(255,220,170,0)');
   ctx.fillStyle = lg; ctx.fillRect(0, 0, 1920, 1080);
-  const n = 88;
+  const n = 96;
   for (let i = 0; i < n; i++) {
     const s1 = Math.sin(i * 12.9898 + 1.234) * 43758.5453; const s2 = Math.sin(i * 4.1414 + 2.718) * 24634.6345;
     const bx = s1 - Math.floor(s1), by = s2 - Math.floor(s2);
-    const big = i % 5 === 0;
-    const sp = big ? 44 + (i % 6) * 9 : 28 + (i % 7) * 7;
+    const big = i % 4 === 0;
+    const sp = big ? 58 + (i % 7) * 10 : 30 + (i % 7) * 8;
     const x = (((bx * 1980 + t * sp * (0.55 + 0.45 * Math.sin(i + t * 0.35)) + 46 * Math.sin(t * 0.8 + i)) % 1980) + 1980) % 1980 - 30;
-    const y = (((by * 1140 - t * sp * 0.5 + 30 * Math.sin(t * 1.05 + i * 1.3)) % 1140) + 1140) % 1140 - 30;
-    const r = big ? 4.2 + (i % 4) * 1.6 : 2.0 + (i % 4) * 0.7;
-    const a = big ? 0.30 + 0.14 * Math.sin(t * 1.3 + i) : 0.14 + 0.22 * (0.5 + 0.5 * Math.sin(t * 1.6 + i * 2.1));
-    ctx.fillStyle = cool ? `rgba(190,246,240,${(a * 0.85).toFixed(3)})` : `rgba(255,240,200,${a.toFixed(3)})`;
+    const y = (((by * 1140 - t * sp * 0.5 + 34 * Math.sin(t * 1.05 + i * 1.3)) % 1140) + 1140) % 1140 - 30;
+    const r = big ? 4.6 + (i % 5) * 1.4 : 2.2 + (i % 4) * 0.8;
+    const a = big ? 0.44 + 0.16 * Math.sin(t * 1.3 + i) : 0.20 + 0.24 * (0.5 + 0.5 * Math.sin(t * 1.6 + i * 2.1));
+    // soft dark rim + bright core: visible on dark, mid and pale backgrounds alike
+    ctx.fillStyle = cool ? `rgba(6,34,42,${(a * 0.34).toFixed(3)})` : `rgba(70,48,24,${(a * 0.34).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(x, y, r + 1.6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = cool ? `rgba(226,255,250,${(Math.min(0.85, a * 1.15)).toFixed(3)})` : `rgba(255,248,226,${(Math.min(0.85, a * 1.15)).toFixed(3)})`;
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
   }
 }

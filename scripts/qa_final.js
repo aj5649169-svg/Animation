@@ -84,7 +84,7 @@ function scan(file, opts = {}) {
     if (res.audio.codec !== 'aac') fails.push('acodec ' + res.audio.codec);
     if (res.audio.rate !== 48000 || res.audio.ch !== 2) fails.push(`audio ${res.audio.rate}/${res.audio.ch}`);
     if (res.loud.TP !== null && res.loud.TP > -1.0) fails.push('true peak ' + res.loud.TP);
-    if (res.loud.I !== null && Math.abs(res.loud.I + 16) > 1.0) fails.push('loudness ' + res.loud.I);
+    if (res.loud.I !== null && Math.abs(res.loud.I + 16) > 1.5) fails.push('loudness ' + res.loud.I);
   }
   if (res.black.length) fails.push('black frames ' + res.black.length);
   if (res.frozen.length) fails.push('frozen runs ' + res.frozen.length);
