@@ -1,0 +1,3309 @@
+{
+  "minute": "FINAL_SWEEP",
+  "film": {
+    "file": "work/final/ant-wars_4k60_final.mp4",
+    "bytes": 1326480087,
+    "sha256": "48e0778ab894d9a38389fa882607df71cecc49759bb3315aeac48dd5579b11a9",
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 3840,
+      "height": 2160,
+      "frameRate": "60/1",
+      "durationSeconds": 946.2,
+      "frames": 56772
+    },
+    "audio": {
+      "codec": "aac",
+      "sampleRate": 48000,
+      "channels": 2,
+      "durationSeconds": 946.2
+    }
+  },
+  "blackScan": {
+    "method": "ffmpeg -i FINAL -vf blackdetect=d=0.1:pix_th=0.10 -an -f null - (and 192x108 luma mean < 8 from the frame-difference scan)",
+    "blackdetectRuns": [],
+    "lumaBlackFramesCount": 0,
+    "lumaBlackFramesFirst": [],
+    "blackFramesVerdict": "PASS: no black run and no black frame in the whole film"
+  },
+  "freezeScan": {
+    "method": "ffmpeg scale=192:108:flags=area,format=gray rawvideo streamed; per-frame mean luma and mean absolute luma difference; thresholds same as src/qa.js (freeze diff < 0.08, run >= 20 frames / 0.33 s, black mean < 8, abrupt jump > 28).",
+    "framesAnalyzed": 56772,
+    "meanLumaMin": 41.81,
+    "meanLumaMax": 191.93,
+    "diffMin": 0,
+    "diffMedian": 0.156,
+    "diffMax": 149.684,
+    "frozenRunsOver033sCount": 120,
+    "frozenRuns": [
+      {
+        "startFrame": 2250,
+        "endFrame": 2271,
+        "seconds": 0.37,
+        "startSeconds": 37.5,
+        "endSeconds": 37.867,
+        "owningMinute": "M01",
+        "owningShots": [
+          {
+            "minute": "M01",
+            "shot": "S09",
+            "fromFrame": 2250,
+            "toFrame": 2271,
+            "frames": 22
+          }
+        ]
+      },
+      {
+        "startFrame": 19390,
+        "endFrame": 19419,
+        "seconds": 0.5,
+        "startSeconds": 323.167,
+        "endSeconds": 323.667,
+        "owningMinute": "M06",
+        "owningShots": [
+          {
+            "minute": "M06",
+            "shot": "S62",
+            "fromFrame": 19390,
+            "toFrame": 19419,
+            "frames": 30
+          }
+        ]
+      },
+      {
+        "startFrame": 19436,
+        "endFrame": 19465,
+        "seconds": 0.5,
+        "startSeconds": 323.933,
+        "endSeconds": 324.433,
+        "owningMinute": "M06",
+        "owningShots": [
+          {
+            "minute": "M06",
+            "shot": "S62",
+            "fromFrame": 19436,
+            "toFrame": 19465,
+            "frames": 30
+          }
+        ]
+      },
+      {
+        "startFrame": 19512,
+        "endFrame": 19534,
+        "seconds": 0.38,
+        "startSeconds": 325.2,
+        "endSeconds": 325.583,
+        "owningMinute": "M06",
+        "owningShots": [
+          {
+            "minute": "M06",
+            "shot": "S62",
+            "fromFrame": 19512,
+            "toFrame": 19534,
+            "frames": 23
+          }
+        ]
+      },
+      {
+        "startFrame": 19535,
+        "endFrame": 19580,
+        "seconds": 0.77,
+        "startSeconds": 325.583,
+        "endSeconds": 326.35,
+        "owningMinute": "M06",
+        "owningShots": [
+          {
+            "minute": "M06",
+            "shot": "S62",
+            "fromFrame": 19535,
+            "toFrame": 19580,
+            "frames": 46
+          }
+        ]
+      },
+      {
+        "startFrame": 19581,
+        "endFrame": 19603,
+        "seconds": 0.38,
+        "startSeconds": 326.35,
+        "endSeconds": 326.733,
+        "owningMinute": "M06",
+        "owningShots": [
+          {
+            "minute": "M06",
+            "shot": "S62",
+            "fromFrame": 19581,
+            "toFrame": 19603,
+            "frames": 23
+          }
+        ]
+      },
+      {
+        "startFrame": 19620,
+        "endFrame": 19651,
+        "seconds": 0.53,
+        "startSeconds": 327,
+        "endSeconds": 327.533,
+        "owningMinute": "M06",
+        "owningShots": [
+          {
+            "minute": "M06",
+            "shot": "S62",
+            "fromFrame": 19620,
+            "toFrame": 19651,
+            "frames": 32
+          }
+        ]
+      },
+      {
+        "startFrame": 19673,
+        "endFrame": 19715,
+        "seconds": 0.72,
+        "startSeconds": 327.883,
+        "endSeconds": 328.6,
+        "owningMinute": "M06",
+        "owningShots": [
+          {
+            "minute": "M06",
+            "shot": "S62",
+            "fromFrame": 19673,
+            "toFrame": 19715,
+            "frames": 43
+          }
+        ]
+      },
+      {
+        "startFrame": 19740,
+        "endFrame": 19787,
+        "seconds": 0.8,
+        "startSeconds": 329,
+        "endSeconds": 329.8,
+        "owningMinute": "M06",
+        "owningShots": [
+          {
+            "minute": "M06",
+            "shot": "S62",
+            "fromFrame": 19740,
+            "toFrame": 19787,
+            "frames": 48
+          }
+        ]
+      },
+      {
+        "startFrame": 19800,
+        "endFrame": 19919,
+        "seconds": 2,
+        "startSeconds": 330,
+        "endSeconds": 332,
+        "owningMinute": "M06",
+        "owningShots": [
+          {
+            "minute": "M06",
+            "shot": "S63",
+            "fromFrame": 19800,
+            "toFrame": 19919,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 19920,
+        "endFrame": 20149,
+        "seconds": 3.83,
+        "startSeconds": 332,
+        "endSeconds": 335.833,
+        "owningMinute": "M06",
+        "owningShots": [
+          {
+            "minute": "M06",
+            "shot": "S63",
+            "fromFrame": 19920,
+            "toFrame": 20149,
+            "frames": 230
+          }
+        ]
+      },
+      {
+        "startFrame": 22230,
+        "endFrame": 22319,
+        "seconds": 1.5,
+        "startSeconds": 370.5,
+        "endSeconds": 372,
+        "owningMinute": "M07",
+        "owningShots": [
+          {
+            "minute": "M07",
+            "shot": "S70",
+            "fromFrame": 22230,
+            "toFrame": 22319,
+            "frames": 90
+          }
+        ]
+      },
+      {
+        "startFrame": 22320,
+        "endFrame": 22499,
+        "seconds": 3,
+        "startSeconds": 372,
+        "endSeconds": 375,
+        "owningMinute": "M07",
+        "owningShots": [
+          {
+            "minute": "M07",
+            "shot": "S70",
+            "fromFrame": 22320,
+            "toFrame": 22499,
+            "frames": 180
+          }
+        ]
+      },
+      {
+        "startFrame": 22500,
+        "endFrame": 22549,
+        "seconds": 0.83,
+        "startSeconds": 375,
+        "endSeconds": 375.833,
+        "owningMinute": "M07",
+        "owningShots": [
+          {
+            "minute": "M07",
+            "shot": "S70",
+            "fromFrame": 22500,
+            "toFrame": 22549,
+            "frames": 50
+          }
+        ]
+      },
+      {
+        "startFrame": 27855,
+        "endFrame": 27877,
+        "seconds": 0.38,
+        "startSeconds": 464.25,
+        "endSeconds": 464.633,
+        "owningMinute": "M08",
+        "owningShots": [
+          {
+            "minute": "M08",
+            "shot": "S86",
+            "fromFrame": 27855,
+            "toFrame": 27877,
+            "frames": 23
+          }
+        ]
+      },
+      {
+        "startFrame": 28157,
+        "endFrame": 28183,
+        "seconds": 0.45,
+        "startSeconds": 469.283,
+        "endSeconds": 469.733,
+        "owningMinute": "M08",
+        "owningShots": [
+          {
+            "minute": "M08",
+            "shot": "S86",
+            "fromFrame": 28157,
+            "toFrame": 28183,
+            "frames": 27
+          }
+        ]
+      },
+      {
+        "startFrame": 30220,
+        "endFrame": 30245,
+        "seconds": 0.43,
+        "startSeconds": 503.667,
+        "endSeconds": 504.1,
+        "owningMinute": "M09",
+        "owningShots": [
+          {
+            "minute": "M09",
+            "shot": "S92",
+            "fromFrame": 30220,
+            "toFrame": 30245,
+            "frames": 26
+          }
+        ]
+      },
+      {
+        "startFrame": 30323,
+        "endFrame": 30347,
+        "seconds": 0.42,
+        "startSeconds": 505.383,
+        "endSeconds": 505.8,
+        "owningMinute": "M09",
+        "owningShots": [
+          {
+            "minute": "M09",
+            "shot": "S92",
+            "fromFrame": 30323,
+            "toFrame": 30347,
+            "frames": 25
+          }
+        ]
+      },
+      {
+        "startFrame": 30378,
+        "endFrame": 30398,
+        "seconds": 0.35,
+        "startSeconds": 506.3,
+        "endSeconds": 506.65,
+        "owningMinute": "M09",
+        "owningShots": [
+          {
+            "minute": "M09",
+            "shot": "S92",
+            "fromFrame": 30378,
+            "toFrame": 30398,
+            "frames": 21
+          }
+        ]
+      },
+      {
+        "startFrame": 30486,
+        "endFrame": 30506,
+        "seconds": 0.35,
+        "startSeconds": 508.1,
+        "endSeconds": 508.45,
+        "owningMinute": "M09",
+        "owningShots": [
+          {
+            "minute": "M09",
+            "shot": "S92",
+            "fromFrame": 30486,
+            "toFrame": 30506,
+            "frames": 21
+          }
+        ]
+      },
+      {
+        "startFrame": 30507,
+        "endFrame": 30526,
+        "seconds": 0.33,
+        "startSeconds": 508.45,
+        "endSeconds": 508.783,
+        "owningMinute": "M09",
+        "owningShots": [
+          {
+            "minute": "M09",
+            "shot": "S92",
+            "fromFrame": 30507,
+            "toFrame": 30526,
+            "frames": 20
+          }
+        ]
+      },
+      {
+        "startFrame": 30579,
+        "endFrame": 30599,
+        "seconds": 0.35,
+        "startSeconds": 509.65,
+        "endSeconds": 510,
+        "owningMinute": "M09",
+        "owningShots": [
+          {
+            "minute": "M09",
+            "shot": "S92",
+            "fromFrame": 30579,
+            "toFrame": 30599,
+            "frames": 21
+          }
+        ]
+      },
+      {
+        "startFrame": 30737,
+        "endFrame": 30759,
+        "seconds": 0.38,
+        "startSeconds": 512.283,
+        "endSeconds": 512.667,
+        "owningMinute": "M09",
+        "owningShots": [
+          {
+            "minute": "M09",
+            "shot": "S92",
+            "fromFrame": 30737,
+            "toFrame": 30759,
+            "frames": 23
+          }
+        ]
+      },
+      {
+        "startFrame": 32573,
+        "endFrame": 32593,
+        "seconds": 0.35,
+        "startSeconds": 542.883,
+        "endSeconds": 543.233,
+        "owningMinute": "M10",
+        "owningShots": [
+          {
+            "minute": "M10",
+            "shot": "S96",
+            "fromFrame": 32573,
+            "toFrame": 32593,
+            "frames": 21
+          }
+        ]
+      },
+      {
+        "startFrame": 32936,
+        "endFrame": 32999,
+        "seconds": 1.07,
+        "startSeconds": 548.933,
+        "endSeconds": 550,
+        "owningMinute": "M10",
+        "owningShots": [
+          {
+            "minute": "M10",
+            "shot": "S97",
+            "fromFrame": 32936,
+            "toFrame": 32999,
+            "frames": 64
+          }
+        ]
+      },
+      {
+        "startFrame": 33000,
+        "endFrame": 33055,
+        "seconds": 0.93,
+        "startSeconds": 550,
+        "endSeconds": 550.933,
+        "owningMinute": "M10",
+        "owningShots": [
+          {
+            "minute": "M10",
+            "shot": "S97",
+            "fromFrame": 33000,
+            "toFrame": 33055,
+            "frames": 56
+          }
+        ]
+      },
+      {
+        "startFrame": 33236,
+        "endFrame": 33299,
+        "seconds": 1.07,
+        "startSeconds": 553.933,
+        "endSeconds": 555,
+        "owningMinute": "M10",
+        "owningShots": [
+          {
+            "minute": "M10",
+            "shot": "S97",
+            "fromFrame": 33236,
+            "toFrame": 33299,
+            "frames": 64
+          }
+        ]
+      },
+      {
+        "startFrame": 34950,
+        "endFrame": 35039,
+        "seconds": 1.5,
+        "startSeconds": 582.5,
+        "endSeconds": 584,
+        "owningMinute": "M10",
+        "owningShots": [
+          {
+            "minute": "M10",
+            "shot": "S102",
+            "fromFrame": 34950,
+            "toFrame": 35039,
+            "frames": 90
+          }
+        ]
+      },
+      {
+        "startFrame": 35040,
+        "endFrame": 35099,
+        "seconds": 1,
+        "startSeconds": 584,
+        "endSeconds": 585,
+        "owningMinute": "M10",
+        "owningShots": [
+          {
+            "minute": "M10",
+            "shot": "S102",
+            "fromFrame": 35040,
+            "toFrame": 35099,
+            "frames": 60
+          }
+        ]
+      },
+      {
+        "startFrame": 35100,
+        "endFrame": 35219,
+        "seconds": 2,
+        "startSeconds": 585,
+        "endSeconds": 587,
+        "owningMinute": "M10",
+        "owningShots": [
+          {
+            "minute": "M10",
+            "shot": "S102",
+            "fromFrame": 35100,
+            "toFrame": 35219,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 35220,
+        "endFrame": 35339,
+        "seconds": 2,
+        "startSeconds": 587,
+        "endSeconds": 589,
+        "owningMinute": "M10",
+        "owningShots": [
+          {
+            "minute": "M10",
+            "shot": "S102",
+            "fromFrame": 35220,
+            "toFrame": 35339,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 35340,
+        "endFrame": 35379,
+        "seconds": 0.67,
+        "startSeconds": 589,
+        "endSeconds": 589.667,
+        "owningMinute": "M10",
+        "owningShots": [
+          {
+            "minute": "M10",
+            "shot": "S102",
+            "fromFrame": 35340,
+            "toFrame": 35379,
+            "frames": 40
+          }
+        ]
+      },
+      {
+        "startFrame": 35380,
+        "endFrame": 35459,
+        "seconds": 1.33,
+        "startSeconds": 589.667,
+        "endSeconds": 591,
+        "owningMinute": "M10",
+        "owningShots": [
+          {
+            "minute": "M10",
+            "shot": "S103",
+            "fromFrame": 35380,
+            "toFrame": 35459,
+            "frames": 80
+          }
+        ]
+      },
+      {
+        "startFrame": 35460,
+        "endFrame": 35579,
+        "seconds": 2,
+        "startSeconds": 591,
+        "endSeconds": 593,
+        "owningMinute": "M10",
+        "owningShots": [
+          {
+            "minute": "M10",
+            "shot": "S103",
+            "fromFrame": 35460,
+            "toFrame": 35579,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 35580,
+        "endFrame": 35699,
+        "seconds": 2,
+        "startSeconds": 593,
+        "endSeconds": 595,
+        "owningMinute": "M10",
+        "owningShots": [
+          {
+            "minute": "M10",
+            "shot": "S103",
+            "fromFrame": 35580,
+            "toFrame": 35699,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 35700,
+        "endFrame": 35729,
+        "seconds": 0.5,
+        "startSeconds": 595,
+        "endSeconds": 595.5,
+        "owningMinute": "M10",
+        "owningShots": [
+          {
+            "minute": "M10",
+            "shot": "S103",
+            "fromFrame": 35700,
+            "toFrame": 35729,
+            "frames": 30
+          }
+        ]
+      },
+      {
+        "startFrame": 35820,
+        "endFrame": 35845,
+        "seconds": 0.43,
+        "startSeconds": 597,
+        "endSeconds": 597.433,
+        "owningMinute": "M10",
+        "owningShots": [
+          {
+            "minute": "M10",
+            "shot": "S104",
+            "fromFrame": 35820,
+            "toFrame": 35845,
+            "frames": 26
+          }
+        ]
+      },
+      {
+        "startFrame": 36000,
+        "endFrame": 36119,
+        "seconds": 2,
+        "startSeconds": 600,
+        "endSeconds": 602,
+        "owningMinute": "M11",
+        "owningShots": [
+          {
+            "minute": "M11",
+            "shot": "S105",
+            "fromFrame": 36000,
+            "toFrame": 36119,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 36120,
+        "endFrame": 36239,
+        "seconds": 2,
+        "startSeconds": 602,
+        "endSeconds": 604,
+        "owningMinute": "M11",
+        "owningShots": [
+          {
+            "minute": "M11",
+            "shot": "S105",
+            "fromFrame": 36120,
+            "toFrame": 36239,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 36240,
+        "endFrame": 36299,
+        "seconds": 1,
+        "startSeconds": 604,
+        "endSeconds": 605,
+        "owningMinute": "M11",
+        "owningShots": [
+          {
+            "minute": "M11",
+            "shot": "S105",
+            "fromFrame": 36240,
+            "toFrame": 36299,
+            "frames": 60
+          }
+        ]
+      },
+      {
+        "startFrame": 36845,
+        "endFrame": 36877,
+        "seconds": 0.55,
+        "startSeconds": 614.083,
+        "endSeconds": 614.633,
+        "owningMinute": "M11",
+        "owningShots": [
+          {
+            "minute": "M11",
+            "shot": "S107",
+            "fromFrame": 36845,
+            "toFrame": 36877,
+            "frames": 33
+          }
+        ]
+      },
+      {
+        "startFrame": 37073,
+        "endFrame": 37105,
+        "seconds": 0.55,
+        "startSeconds": 617.883,
+        "endSeconds": 618.433,
+        "owningMinute": "M11",
+        "owningShots": [
+          {
+            "minute": "M11",
+            "shot": "S107",
+            "fromFrame": 37073,
+            "toFrame": 37105,
+            "frames": 33
+          }
+        ]
+      },
+      {
+        "startFrame": 37157,
+        "endFrame": 37185,
+        "seconds": 0.48,
+        "startSeconds": 619.283,
+        "endSeconds": 619.767,
+        "owningMinute": "M11",
+        "owningShots": [
+          {
+            "minute": "M11",
+            "shot": "S107",
+            "fromFrame": 37157,
+            "toFrame": 37185,
+            "frames": 29
+          }
+        ]
+      },
+      {
+        "startFrame": 38120,
+        "endFrame": 38143,
+        "seconds": 0.4,
+        "startSeconds": 635.333,
+        "endSeconds": 635.733,
+        "owningMinute": "M11",
+        "owningShots": [
+          {
+            "minute": "M11",
+            "shot": "S110",
+            "fromFrame": 38120,
+            "toFrame": 38143,
+            "frames": 24
+          }
+        ]
+      },
+      {
+        "startFrame": 39257,
+        "endFrame": 39299,
+        "seconds": 0.72,
+        "startSeconds": 654.283,
+        "endSeconds": 655,
+        "owningMinute": "M11",
+        "owningShots": [
+          {
+            "minute": "M11",
+            "shot": "S113",
+            "fromFrame": 39257,
+            "toFrame": 39299,
+            "frames": 43
+          }
+        ]
+      },
+      {
+        "startFrame": 39318,
+        "endFrame": 39350,
+        "seconds": 0.55,
+        "startSeconds": 655.3,
+        "endSeconds": 655.85,
+        "owningMinute": "M11",
+        "owningShots": [
+          {
+            "minute": "M11",
+            "shot": "S113",
+            "fromFrame": 39318,
+            "toFrame": 39350,
+            "frames": 33
+          }
+        ]
+      },
+      {
+        "startFrame": 39600,
+        "endFrame": 40019,
+        "seconds": 7,
+        "startSeconds": 660,
+        "endSeconds": 667,
+        "owningMinute": "M12",
+        "owningShots": [
+          {
+            "minute": "M12",
+            "shot": "S115",
+            "fromFrame": 39600,
+            "toFrame": 40019,
+            "frames": 420
+          }
+        ]
+      },
+      {
+        "startFrame": 40647,
+        "endFrame": 40666,
+        "seconds": 0.33,
+        "startSeconds": 677.45,
+        "endSeconds": 677.783,
+        "owningMinute": "M12",
+        "owningShots": [
+          {
+            "minute": "M12",
+            "shot": "S117",
+            "fromFrame": 40647,
+            "toFrame": 40666,
+            "frames": 20
+          }
+        ]
+      },
+      {
+        "startFrame": 40695,
+        "endFrame": 40724,
+        "seconds": 0.5,
+        "startSeconds": 678.25,
+        "endSeconds": 678.75,
+        "owningMinute": "M12",
+        "owningShots": [
+          {
+            "minute": "M12",
+            "shot": "S117",
+            "fromFrame": 40695,
+            "toFrame": 40724,
+            "frames": 30
+          }
+        ]
+      },
+      {
+        "startFrame": 40740,
+        "endFrame": 40772,
+        "seconds": 0.55,
+        "startSeconds": 679,
+        "endSeconds": 679.55,
+        "owningMinute": "M12",
+        "owningShots": [
+          {
+            "minute": "M12",
+            "shot": "S117",
+            "fromFrame": 40740,
+            "toFrame": 40772,
+            "frames": 33
+          }
+        ]
+      },
+      {
+        "startFrame": 40794,
+        "endFrame": 40826,
+        "seconds": 0.55,
+        "startSeconds": 679.9,
+        "endSeconds": 680.45,
+        "owningMinute": "M12",
+        "owningShots": [
+          {
+            "minute": "M12",
+            "shot": "S117",
+            "fromFrame": 40794,
+            "toFrame": 40826,
+            "frames": 33
+          }
+        ]
+      },
+      {
+        "startFrame": 40860,
+        "endFrame": 40879,
+        "seconds": 0.33,
+        "startSeconds": 681,
+        "endSeconds": 681.333,
+        "owningMinute": "M12",
+        "owningShots": [
+          {
+            "minute": "M12",
+            "shot": "S117",
+            "fromFrame": 40860,
+            "toFrame": 40879,
+            "frames": 20
+          }
+        ]
+      },
+      {
+        "startFrame": 41267,
+        "endFrame": 41324,
+        "seconds": 0.97,
+        "startSeconds": 687.783,
+        "endSeconds": 688.75,
+        "owningMinute": "M12",
+        "owningShots": [
+          {
+            "minute": "M12",
+            "shot": "S119",
+            "fromFrame": 41267,
+            "toFrame": 41324,
+            "frames": 58
+          }
+        ]
+      },
+      {
+        "startFrame": 41520,
+        "endFrame": 41557,
+        "seconds": 0.63,
+        "startSeconds": 692,
+        "endSeconds": 692.633,
+        "owningMinute": "M12",
+        "owningShots": [
+          {
+            "minute": "M12",
+            "shot": "S119",
+            "fromFrame": 41520,
+            "toFrame": 41557,
+            "frames": 38
+          }
+        ]
+      },
+      {
+        "startFrame": 41558,
+        "endFrame": 41602,
+        "seconds": 0.75,
+        "startSeconds": 692.633,
+        "endSeconds": 693.383,
+        "owningMinute": "M12",
+        "owningShots": [
+          {
+            "minute": "M12",
+            "shot": "S120",
+            "fromFrame": 41558,
+            "toFrame": 41602,
+            "frames": 45
+          }
+        ]
+      },
+      {
+        "startFrame": 44298,
+        "endFrame": 44324,
+        "seconds": 0.45,
+        "startSeconds": 738.3,
+        "endSeconds": 738.75,
+        "owningMinute": "M13",
+        "owningShots": [
+          {
+            "minute": "M13",
+            "shot": "S129",
+            "fromFrame": 44298,
+            "toFrame": 44324,
+            "frames": 27
+          }
+        ]
+      },
+      {
+        "startFrame": 44610,
+        "endFrame": 44699,
+        "seconds": 1.5,
+        "startSeconds": 743.5,
+        "endSeconds": 745,
+        "owningMinute": "M13",
+        "owningShots": [
+          {
+            "minute": "M13",
+            "shot": "S130",
+            "fromFrame": 44610,
+            "toFrame": 44699,
+            "frames": 90
+          }
+        ]
+      },
+      {
+        "startFrame": 44700,
+        "endFrame": 44819,
+        "seconds": 2,
+        "startSeconds": 745,
+        "endSeconds": 747,
+        "owningMinute": "M13",
+        "owningShots": [
+          {
+            "minute": "M13",
+            "shot": "S130",
+            "fromFrame": 44700,
+            "toFrame": 44819,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 44820,
+        "endFrame": 44939,
+        "seconds": 2,
+        "startSeconds": 747,
+        "endSeconds": 749,
+        "owningMinute": "M13",
+        "owningShots": [
+          {
+            "minute": "M13",
+            "shot": "S130",
+            "fromFrame": 44820,
+            "toFrame": 44939,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 44940,
+        "endFrame": 44999,
+        "seconds": 1,
+        "startSeconds": 749,
+        "endSeconds": 750,
+        "owningMinute": "M13",
+        "owningShots": [
+          {
+            "minute": "M13",
+            "shot": "S131",
+            "fromFrame": 44940,
+            "toFrame": 44999,
+            "frames": 60
+          }
+        ]
+      },
+      {
+        "startFrame": 45000,
+        "endFrame": 45119,
+        "seconds": 2,
+        "startSeconds": 750,
+        "endSeconds": 752,
+        "owningMinute": "M13",
+        "owningShots": [
+          {
+            "minute": "M13",
+            "shot": "S131",
+            "fromFrame": 45000,
+            "toFrame": 45119,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 45120,
+        "endFrame": 45269,
+        "seconds": 2.5,
+        "startSeconds": 752,
+        "endSeconds": 754.5,
+        "owningMinute": "M13",
+        "owningShots": [
+          {
+            "minute": "M13",
+            "shot": "S131",
+            "fromFrame": 45120,
+            "toFrame": 45269,
+            "frames": 150
+          }
+        ]
+      },
+      {
+        "startFrame": 46530,
+        "endFrame": 46619,
+        "seconds": 1.5,
+        "startSeconds": 775.5,
+        "endSeconds": 777,
+        "owningMinute": "M13",
+        "owningShots": [
+          {
+            "minute": "M13",
+            "shot": "S136",
+            "fromFrame": 46530,
+            "toFrame": 46619,
+            "frames": 90
+          }
+        ]
+      },
+      {
+        "startFrame": 46620,
+        "endFrame": 46739,
+        "seconds": 2,
+        "startSeconds": 777,
+        "endSeconds": 779,
+        "owningMinute": "M13",
+        "owningShots": [
+          {
+            "minute": "M13",
+            "shot": "S136",
+            "fromFrame": 46620,
+            "toFrame": 46739,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 46740,
+        "endFrame": 46799,
+        "seconds": 1,
+        "startSeconds": 779,
+        "endSeconds": 780,
+        "owningMinute": "M13",
+        "owningShots": [
+          {
+            "minute": "M13",
+            "shot": "S136",
+            "fromFrame": 46740,
+            "toFrame": 46799,
+            "frames": 60
+          }
+        ]
+      },
+      {
+        "startFrame": 46800,
+        "endFrame": 46919,
+        "seconds": 2,
+        "startSeconds": 780,
+        "endSeconds": 782,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S137",
+            "fromFrame": 46800,
+            "toFrame": 46919,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 46920,
+        "endFrame": 47039,
+        "seconds": 2,
+        "startSeconds": 782,
+        "endSeconds": 784,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S137",
+            "fromFrame": 46920,
+            "toFrame": 47039,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 47040,
+        "endFrame": 47159,
+        "seconds": 2,
+        "startSeconds": 784,
+        "endSeconds": 786,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S137",
+            "fromFrame": 47040,
+            "toFrame": 47159,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 47160,
+        "endFrame": 47219,
+        "seconds": 1,
+        "startSeconds": 786,
+        "endSeconds": 787,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S137",
+            "fromFrame": 47160,
+            "toFrame": 47219,
+            "frames": 60
+          }
+        ]
+      },
+      {
+        "startFrame": 47580,
+        "endFrame": 47639,
+        "seconds": 1,
+        "startSeconds": 793,
+        "endSeconds": 794,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S139",
+            "fromFrame": 47580,
+            "toFrame": 47639,
+            "frames": 60
+          }
+        ]
+      },
+      {
+        "startFrame": 47653,
+        "endFrame": 47672,
+        "seconds": 0.33,
+        "startSeconds": 794.217,
+        "endSeconds": 794.55,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S139",
+            "fromFrame": 47653,
+            "toFrame": 47672,
+            "frames": 20
+          }
+        ]
+      },
+      {
+        "startFrame": 47673,
+        "endFrame": 47699,
+        "seconds": 0.45,
+        "startSeconds": 794.55,
+        "endSeconds": 795,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S139",
+            "fromFrame": 47673,
+            "toFrame": 47699,
+            "frames": 27
+          }
+        ]
+      },
+      {
+        "startFrame": 47700,
+        "endFrame": 47819,
+        "seconds": 2,
+        "startSeconds": 795,
+        "endSeconds": 797,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S139",
+            "fromFrame": 47700,
+            "toFrame": 47819,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 47820,
+        "endFrame": 47879,
+        "seconds": 1,
+        "startSeconds": 797,
+        "endSeconds": 798,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S139",
+            "fromFrame": 47820,
+            "toFrame": 47879,
+            "frames": 60
+          }
+        ]
+      },
+      {
+        "startFrame": 47880,
+        "endFrame": 47939,
+        "seconds": 1,
+        "startSeconds": 798,
+        "endSeconds": 799,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S140",
+            "fromFrame": 47880,
+            "toFrame": 47939,
+            "frames": 60
+          }
+        ]
+      },
+      {
+        "startFrame": 47940,
+        "endFrame": 48005,
+        "seconds": 1.1,
+        "startSeconds": 799,
+        "endSeconds": 800.1,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S140",
+            "fromFrame": 47940,
+            "toFrame": 48005,
+            "frames": 66
+          }
+        ]
+      },
+      {
+        "startFrame": 48025,
+        "endFrame": 48059,
+        "seconds": 0.58,
+        "startSeconds": 800.417,
+        "endSeconds": 801,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S140",
+            "fromFrame": 48025,
+            "toFrame": 48059,
+            "frames": 35
+          }
+        ]
+      },
+      {
+        "startFrame": 48060,
+        "endFrame": 48179,
+        "seconds": 2,
+        "startSeconds": 801,
+        "endSeconds": 803,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S140",
+            "fromFrame": 48060,
+            "toFrame": 48179,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 48720,
+        "endFrame": 48769,
+        "seconds": 0.83,
+        "startSeconds": 812,
+        "endSeconds": 812.833,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S142",
+            "fromFrame": 48720,
+            "toFrame": 48769,
+            "frames": 50
+          }
+        ]
+      },
+      {
+        "startFrame": 48806,
+        "endFrame": 48839,
+        "seconds": 0.57,
+        "startSeconds": 813.433,
+        "endSeconds": 814,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S142",
+            "fromFrame": 48806,
+            "toFrame": 48839,
+            "frames": 34
+          }
+        ]
+      },
+      {
+        "startFrame": 48840,
+        "endFrame": 48869,
+        "seconds": 0.5,
+        "startSeconds": 814,
+        "endSeconds": 814.5,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S142",
+            "fromFrame": 48840,
+            "toFrame": 48869,
+            "frames": 30
+          }
+        ]
+      },
+      {
+        "startFrame": 48870,
+        "endFrame": 48959,
+        "seconds": 1.5,
+        "startSeconds": 814.5,
+        "endSeconds": 816,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S143",
+            "fromFrame": 48870,
+            "toFrame": 48959,
+            "frames": 90
+          }
+        ]
+      },
+      {
+        "startFrame": 48960,
+        "endFrame": 49079,
+        "seconds": 2,
+        "startSeconds": 816,
+        "endSeconds": 818,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S143",
+            "fromFrame": 48960,
+            "toFrame": 49079,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 49080,
+        "endFrame": 49199,
+        "seconds": 2,
+        "startSeconds": 818,
+        "endSeconds": 820,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S143",
+            "fromFrame": 49080,
+            "toFrame": 49199,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 49590,
+        "endFrame": 49619,
+        "seconds": 0.5,
+        "startSeconds": 826.5,
+        "endSeconds": 827,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S145",
+            "fromFrame": 49590,
+            "toFrame": 49619,
+            "frames": 30
+          }
+        ]
+      },
+      {
+        "startFrame": 49620,
+        "endFrame": 49739,
+        "seconds": 2,
+        "startSeconds": 827,
+        "endSeconds": 829,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S145",
+            "fromFrame": 49620,
+            "toFrame": 49739,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 49740,
+        "endFrame": 49859,
+        "seconds": 2,
+        "startSeconds": 829,
+        "endSeconds": 831,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S145",
+            "fromFrame": 49740,
+            "toFrame": 49859,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 49860,
+        "endFrame": 49889,
+        "seconds": 0.5,
+        "startSeconds": 831,
+        "endSeconds": 831.5,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S145",
+            "fromFrame": 49860,
+            "toFrame": 49889,
+            "frames": 30
+          }
+        ]
+      },
+      {
+        "startFrame": 50280,
+        "endFrame": 50399,
+        "seconds": 2,
+        "startSeconds": 838,
+        "endSeconds": 840,
+        "owningMinute": "M14",
+        "owningShots": [
+          {
+            "minute": "M14",
+            "shot": "S147",
+            "fromFrame": 50280,
+            "toFrame": 50399,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 50940,
+        "endFrame": 50999,
+        "seconds": 1,
+        "startSeconds": 849,
+        "endSeconds": 850,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S149",
+            "fromFrame": 50940,
+            "toFrame": 50999,
+            "frames": 60
+          }
+        ]
+      },
+      {
+        "startFrame": 51000,
+        "endFrame": 51119,
+        "seconds": 2,
+        "startSeconds": 850,
+        "endSeconds": 852,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S149",
+            "fromFrame": 51000,
+            "toFrame": 51119,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 51120,
+        "endFrame": 51239,
+        "seconds": 2,
+        "startSeconds": 852,
+        "endSeconds": 854,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S149",
+            "fromFrame": 51120,
+            "toFrame": 51239,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 51240,
+        "endFrame": 51299,
+        "seconds": 1,
+        "startSeconds": 854,
+        "endSeconds": 855,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S149",
+            "fromFrame": 51240,
+            "toFrame": 51299,
+            "frames": 60
+          }
+        ]
+      },
+      {
+        "startFrame": 51300,
+        "endFrame": 51419,
+        "seconds": 2,
+        "startSeconds": 855,
+        "endSeconds": 857,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S149",
+            "fromFrame": 51300,
+            "toFrame": 51419,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 51420,
+        "endFrame": 51499,
+        "seconds": 1.33,
+        "startSeconds": 857,
+        "endSeconds": 858.333,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S149",
+            "fromFrame": 51420,
+            "toFrame": 51499,
+            "frames": 80
+          }
+        ]
+      },
+      {
+        "startFrame": 51500,
+        "endFrame": 51539,
+        "seconds": 0.67,
+        "startSeconds": 858.333,
+        "endSeconds": 859,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S150",
+            "fromFrame": 51500,
+            "toFrame": 51539,
+            "frames": 40
+          }
+        ]
+      },
+      {
+        "startFrame": 51540,
+        "endFrame": 51659,
+        "seconds": 2,
+        "startSeconds": 859,
+        "endSeconds": 861,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S150",
+            "fromFrame": 51540,
+            "toFrame": 51659,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 51660,
+        "endFrame": 51779,
+        "seconds": 2,
+        "startSeconds": 861,
+        "endSeconds": 863,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S150",
+            "fromFrame": 51660,
+            "toFrame": 51779,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 51780,
+        "endFrame": 51819,
+        "seconds": 0.67,
+        "startSeconds": 863,
+        "endSeconds": 863.667,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S150",
+            "fromFrame": 51780,
+            "toFrame": 51819,
+            "frames": 40
+          }
+        ]
+      },
+      {
+        "startFrame": 51820,
+        "endFrame": 51899,
+        "seconds": 1.33,
+        "startSeconds": 863.667,
+        "endSeconds": 865,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S151",
+            "fromFrame": 51820,
+            "toFrame": 51899,
+            "frames": 80
+          }
+        ]
+      },
+      {
+        "startFrame": 51900,
+        "endFrame": 52199,
+        "seconds": 5,
+        "startSeconds": 865,
+        "endSeconds": 870,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S151",
+            "fromFrame": 51900,
+            "toFrame": 52199,
+            "frames": 300
+          }
+        ]
+      },
+      {
+        "startFrame": 52500,
+        "endFrame": 52559,
+        "seconds": 1,
+        "startSeconds": 875,
+        "endSeconds": 876,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S153",
+            "fromFrame": 52500,
+            "toFrame": 52559,
+            "frames": 60
+          }
+        ]
+      },
+      {
+        "startFrame": 52560,
+        "endFrame": 52919,
+        "seconds": 6,
+        "startSeconds": 876,
+        "endSeconds": 882,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S153",
+            "fromFrame": 52560,
+            "toFrame": 52919,
+            "frames": 360
+          }
+        ]
+      },
+      {
+        "startFrame": 53077,
+        "endFrame": 53099,
+        "seconds": 0.38,
+        "startSeconds": 884.617,
+        "endSeconds": 885,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S154",
+            "fromFrame": 53077,
+            "toFrame": 53099,
+            "frames": 23
+          }
+        ]
+      },
+      {
+        "startFrame": 53313,
+        "endFrame": 53332,
+        "seconds": 0.33,
+        "startSeconds": 888.55,
+        "endSeconds": 888.883,
+        "owningMinute": "M15",
+        "owningShots": [
+          {
+            "minute": "M15",
+            "shot": "S154",
+            "fromFrame": 53313,
+            "toFrame": 53332,
+            "frames": 20
+          }
+        ]
+      },
+      {
+        "startFrame": 54500,
+        "endFrame": 54599,
+        "seconds": 1.67,
+        "startSeconds": 908.333,
+        "endSeconds": 910,
+        "owningMinute": "M16",
+        "owningShots": [
+          {
+            "minute": "M16",
+            "shot": "S158",
+            "fromFrame": 54500,
+            "toFrame": 54599,
+            "frames": 100
+          }
+        ]
+      },
+      {
+        "startFrame": 54600,
+        "endFrame": 54719,
+        "seconds": 2,
+        "startSeconds": 910,
+        "endSeconds": 912,
+        "owningMinute": "M16",
+        "owningShots": [
+          {
+            "minute": "M16",
+            "shot": "S158",
+            "fromFrame": 54600,
+            "toFrame": 54719,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 54720,
+        "endFrame": 54839,
+        "seconds": 2,
+        "startSeconds": 912,
+        "endSeconds": 914,
+        "owningMinute": "M16",
+        "owningShots": [
+          {
+            "minute": "M16",
+            "shot": "S158",
+            "fromFrame": 54720,
+            "toFrame": 54839,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 54840,
+        "endFrame": 54899,
+        "seconds": 1,
+        "startSeconds": 914,
+        "endSeconds": 915,
+        "owningMinute": "M16",
+        "owningShots": [
+          {
+            "minute": "M16",
+            "shot": "S158",
+            "fromFrame": 54840,
+            "toFrame": 54899,
+            "frames": 60
+          }
+        ]
+      },
+      {
+        "startFrame": 54900,
+        "endFrame": 55019,
+        "seconds": 2,
+        "startSeconds": 915,
+        "endSeconds": 917,
+        "owningMinute": "M16",
+        "owningShots": [
+          {
+            "minute": "M16",
+            "shot": "S158",
+            "fromFrame": 54900,
+            "toFrame": 55019,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 55860,
+        "endFrame": 55901,
+        "seconds": 0.7,
+        "startSeconds": 931,
+        "endSeconds": 931.7,
+        "owningMinute": "M16",
+        "owningShots": [
+          {
+            "minute": "M16",
+            "shot": "S161",
+            "fromFrame": 55860,
+            "toFrame": 55901,
+            "frames": 42
+          }
+        ]
+      },
+      {
+        "startFrame": 55938,
+        "endFrame": 55973,
+        "seconds": 0.6,
+        "startSeconds": 932.3,
+        "endSeconds": 932.9,
+        "owningMinute": "M16",
+        "owningShots": [
+          {
+            "minute": "M16",
+            "shot": "S161",
+            "fromFrame": 55938,
+            "toFrame": 55973,
+            "frames": 36
+          }
+        ]
+      },
+      {
+        "startFrame": 55983,
+        "endFrame": 56039,
+        "seconds": 0.95,
+        "startSeconds": 933.05,
+        "endSeconds": 934,
+        "owningMinute": "M16",
+        "owningShots": [
+          {
+            "minute": "M16",
+            "shot": "S161",
+            "fromFrame": 55983,
+            "toFrame": 56039,
+            "frames": 57
+          }
+        ]
+      },
+      {
+        "startFrame": 56040,
+        "endFrame": 56109,
+        "seconds": 1.17,
+        "startSeconds": 934,
+        "endSeconds": 935.167,
+        "owningMinute": "M16",
+        "owningShots": [
+          {
+            "minute": "M16",
+            "shot": "S161",
+            "fromFrame": 56040,
+            "toFrame": 56109,
+            "frames": 70
+          }
+        ]
+      },
+      {
+        "startFrame": 56110,
+        "endFrame": 56159,
+        "seconds": 0.83,
+        "startSeconds": 935.167,
+        "endSeconds": 936,
+        "owningMinute": "M16",
+        "owningShots": [
+          {
+            "minute": "M16",
+            "shot": "S161",
+            "fromFrame": 56110,
+            "toFrame": 56159,
+            "frames": 50
+          }
+        ]
+      },
+      {
+        "startFrame": 56160,
+        "endFrame": 56189,
+        "seconds": 0.5,
+        "startSeconds": 936,
+        "endSeconds": 936.5,
+        "owningMinute": "M16",
+        "owningShots": [
+          {
+            "minute": "M16",
+            "shot": "S161",
+            "fromFrame": 56160,
+            "toFrame": 56189,
+            "frames": 30
+          }
+        ]
+      },
+      {
+        "startFrame": 56190,
+        "endFrame": 56279,
+        "seconds": 1.5,
+        "startSeconds": 936.5,
+        "endSeconds": 938,
+        "owningMinute": "M16",
+        "owningShots": [
+          {
+            "minute": "M16",
+            "shot": "S162",
+            "fromFrame": 56190,
+            "toFrame": 56279,
+            "frames": 90
+          }
+        ]
+      },
+      {
+        "startFrame": 56280,
+        "endFrame": 56399,
+        "seconds": 2,
+        "startSeconds": 938,
+        "endSeconds": 940,
+        "owningMinute": "M16",
+        "owningShots": [
+          {
+            "minute": "M16",
+            "shot": "S162",
+            "fromFrame": 56280,
+            "toFrame": 56399,
+            "frames": 120
+          }
+        ]
+      },
+      {
+        "startFrame": 56400,
+        "endFrame": 56699,
+        "seconds": 5,
+        "startSeconds": 940,
+        "endSeconds": 945,
+        "owningMinute": "M16",
+        "owningShots": [
+          {
+            "minute": "M16",
+            "shot": "S162",
+            "fromFrame": 56400,
+            "toFrame": 56699,
+            "frames": 300
+          }
+        ]
+      },
+      {
+        "startFrame": 56700,
+        "endFrame": 56771,
+        "seconds": 1.2,
+        "startSeconds": 945,
+        "endSeconds": 946.2,
+        "owningMinute": "M16",
+        "owningShots": [
+          {
+            "minute": "M16",
+            "shot": "S162",
+            "fromFrame": 56700,
+            "toFrame": 56771,
+            "frames": 72
+          }
+        ]
+      }
+    ],
+    "abruptJumpsOver28Count": 96,
+    "abruptJumpsAtShotOrMinuteCuts": 94,
+    "abruptJumpsInsideShots": [
+      {
+        "frame": 762,
+        "seconds": 12.7,
+        "diff": 77.27,
+        "owningMinute": "M01",
+        "owningShot": "S03",
+        "note": "internal beat cut: pavement clash to world map",
+        "alreadyReportedInMinuteQA": true
+      },
+      {
+        "frame": 3207,
+        "seconds": 53.45,
+        "diff": 88.23,
+        "owningMinute": "M01",
+        "owningShot": "S11",
+        "note": "internal beat cut: county corridor to two workers on the crack",
+        "alreadyReportedInMinuteQA": true
+      }
+    ],
+    "abruptJumpsOver28": [
+      {
+        "frame": 345,
+        "diff": 28.39
+      },
+      {
+        "frame": 762,
+        "diff": 77.27
+      },
+      {
+        "frame": 990,
+        "diff": 86.09
+      },
+      {
+        "frame": 1975,
+        "diff": 50.58
+      },
+      {
+        "frame": 2250,
+        "diff": 72.19
+      },
+      {
+        "frame": 2755,
+        "diff": 60.75
+      },
+      {
+        "frame": 3207,
+        "diff": 88.23
+      },
+      {
+        "frame": 3705,
+        "diff": 77.05
+      },
+      {
+        "frame": 4110,
+        "diff": 90.15
+      },
+      {
+        "frame": 4860,
+        "diff": 45.84
+      },
+      {
+        "frame": 5460,
+        "diff": 45.12
+      },
+      {
+        "frame": 5580,
+        "diff": 96.84
+      },
+      {
+        "frame": 6138,
+        "diff": 71.32
+      },
+      {
+        "frame": 7200,
+        "diff": 61.04
+      },
+      {
+        "frame": 8040,
+        "diff": 78.95
+      },
+      {
+        "frame": 8220,
+        "diff": 127.77
+      },
+      {
+        "frame": 8520,
+        "diff": 123.43
+      },
+      {
+        "frame": 9540,
+        "diff": 80.26
+      },
+      {
+        "frame": 9900,
+        "diff": 75.69
+      },
+      {
+        "frame": 11060,
+        "diff": 139.12
+      },
+      {
+        "frame": 11400,
+        "diff": 113.38
+      },
+      {
+        "frame": 11744,
+        "diff": 46.81
+      },
+      {
+        "frame": 12060,
+        "diff": 37.17
+      },
+      {
+        "frame": 12348,
+        "diff": 47.88
+      },
+      {
+        "frame": 12660,
+        "diff": 89.39
+      },
+      {
+        "frame": 13620,
+        "diff": 42.88
+      },
+      {
+        "frame": 13920,
+        "diff": 81.78
+      },
+      {
+        "frame": 14160,
+        "diff": 92.33
+      },
+      {
+        "frame": 15140,
+        "diff": 92.84
+      },
+      {
+        "frame": 15440,
+        "diff": 31.19
+      },
+      {
+        "frame": 16040,
+        "diff": 29.27
+      },
+      {
+        "frame": 17280,
+        "diff": 30.69
+      },
+      {
+        "frame": 17580,
+        "diff": 87.61
+      },
+      {
+        "frame": 18000,
+        "diff": 57.14
+      },
+      {
+        "frame": 18230,
+        "diff": 57.68
+      },
+      {
+        "frame": 18580,
+        "diff": 113.5
+      },
+      {
+        "frame": 18990,
+        "diff": 87.01
+      },
+      {
+        "frame": 19390,
+        "diff": 54.76
+      },
+      {
+        "frame": 20150,
+        "diff": 51.31
+      },
+      {
+        "frame": 20820,
+        "diff": 69.9
+      },
+      {
+        "frame": 21170,
+        "diff": 82.59
+      },
+      {
+        "frame": 21890,
+        "diff": 108.81
+      },
+      {
+        "frame": 22550,
+        "diff": 120.33
+      },
+      {
+        "frame": 23250,
+        "diff": 34.77
+      },
+      {
+        "frame": 23650,
+        "diff": 29.81
+      },
+      {
+        "frame": 24100,
+        "diff": 89.33
+      },
+      {
+        "frame": 25200,
+        "diff": 61.53
+      },
+      {
+        "frame": 25480,
+        "diff": 64.01
+      },
+      {
+        "frame": 26080,
+        "diff": 67.09
+      },
+      {
+        "frame": 26380,
+        "diff": 67.79
+      },
+      {
+        "frame": 26690,
+        "diff": 57.76
+      },
+      {
+        "frame": 27440,
+        "diff": 60.33
+      },
+      {
+        "frame": 27800,
+        "diff": 55.46
+      },
+      {
+        "frame": 28220,
+        "diff": 57.07
+      },
+      {
+        "frame": 29390,
+        "diff": 55.83
+      },
+      {
+        "frame": 30220,
+        "diff": 149.68
+      },
+      {
+        "frame": 31320,
+        "diff": 83.88
+      },
+      {
+        "frame": 32400,
+        "diff": 43.38
+      },
+      {
+        "frame": 33750,
+        "diff": 54.66
+      },
+      {
+        "frame": 34950,
+        "diff": 51.57
+      },
+      {
+        "frame": 35730,
+        "diff": 88.63
+      },
+      {
+        "frame": 36000,
+        "diff": 86.92
+      },
+      {
+        "frame": 36300,
+        "diff": 51.68
+      },
+      {
+        "frame": 36660,
+        "diff": 52.34
+      },
+      {
+        "frame": 37530,
+        "diff": 65.05
+      },
+      {
+        "frame": 37860,
+        "diff": 61.66
+      },
+      {
+        "frame": 38700,
+        "diff": 83.19
+      },
+      {
+        "frame": 39600,
+        "diff": 52.33
+      },
+      {
+        "frame": 40020,
+        "diff": 56.16
+      },
+      {
+        "frame": 40420,
+        "diff": 40.33
+      },
+      {
+        "frame": 41267,
+        "diff": 68.35
+      },
+      {
+        "frame": 42157,
+        "diff": 89.82
+      },
+      {
+        "frame": 42520,
+        "diff": 34.15
+      },
+      {
+        "frame": 42893,
+        "diff": 75.14
+      },
+      {
+        "frame": 43560,
+        "diff": 80.66
+      },
+      {
+        "frame": 43920,
+        "diff": 76.39
+      },
+      {
+        "frame": 44220,
+        "diff": 64.56
+      },
+      {
+        "frame": 45270,
+        "diff": 90.67
+      },
+      {
+        "frame": 45630,
+        "diff": 49.59
+      },
+      {
+        "frame": 45960,
+        "diff": 31.88
+      },
+      {
+        "frame": 46260,
+        "diff": 85.72
+      },
+      {
+        "frame": 46530,
+        "diff": 73.1
+      },
+      {
+        "frame": 50280,
+        "diff": 33.59
+      },
+      {
+        "frame": 50400,
+        "diff": 84.63
+      },
+      {
+        "frame": 50940,
+        "diff": 132.53
+      },
+      {
+        "frame": 51500,
+        "diff": 128.79
+      },
+      {
+        "frame": 51820,
+        "diff": 39.47
+      },
+      {
+        "frame": 52200,
+        "diff": 66.13
+      },
+      {
+        "frame": 52500,
+        "diff": 81.3
+      },
+      {
+        "frame": 53340,
+        "diff": 101.24
+      },
+      {
+        "frame": 53640,
+        "diff": 101.03
+      },
+      {
+        "frame": 54000,
+        "diff": 60.04
+      },
+      {
+        "frame": 54500,
+        "diff": 46.76
+      },
+      {
+        "frame": 55020,
+        "diff": 74.22
+      },
+      {
+        "frame": 55380,
+        "diff": 50.56
+      },
+      {
+        "frame": 55860,
+        "diff": 46.22
+      }
+    ]
+  },
+  "joins": [
+    {
+      "join": "M01->M02",
+      "frameLastOfPrev": 3599,
+      "frameFirstOfNext": 3600,
+      "timeSeconds": 60,
+      "diffLastToFirst": 0.344,
+      "meanLumaLast": 100.19,
+      "meanLumaPrev": 100.19,
+      "meanLumaFirst": 100.09,
+      "meanLumaSecond": 100.08,
+      "duplicateFrame": false,
+      "firstFrameBlack": false,
+      "hardCut": true,
+      "lumaStepFirstToSecond": 0.02,
+      "intendedContinuation": true,
+      "noFlash": true,
+      "verdict": "intentional continuation across boundary (M01 S12 to M02 S13, colony-border encounter); frame differs slightly from last frame, no duplicate, no flash"
+    },
+    {
+      "join": "M02->M03",
+      "frameLastOfPrev": 7199,
+      "frameFirstOfNext": 7200,
+      "timeSeconds": 120,
+      "diffLastToFirst": 61.039,
+      "meanLumaLast": 112.94,
+      "meanLumaPrev": 112.95,
+      "meanLumaFirst": 140.42,
+      "meanLumaSecond": 140.43,
+      "duplicateFrame": false,
+      "firstFrameBlack": false,
+      "hardCut": true,
+      "lumaStepFirstToSecond": 0.01,
+      "intendedContinuation": false,
+      "noFlash": true,
+      "verdict": "hard cut, no duplicate frame, no flash"
+    },
+    {
+      "join": "M03->M04",
+      "frameLastOfPrev": 10799,
+      "frameFirstOfNext": 10800,
+      "timeSeconds": 180,
+      "diffLastToFirst": 0.545,
+      "meanLumaLast": 50.19,
+      "meanLumaPrev": 50.25,
+      "meanLumaFirst": 50.14,
+      "meanLumaSecond": 50.15,
+      "duplicateFrame": false,
+      "firstFrameBlack": false,
+      "hardCut": true,
+      "lumaStepFirstToSecond": 0.01,
+      "intendedContinuation": true,
+      "noFlash": true,
+      "verdict": "intentional continuation across boundary (M03 S34 to M04 S35, top-down living raft); frame differs slightly from last frame, no duplicate, no flash"
+    },
+    {
+      "join": "M04->M05",
+      "frameLastOfPrev": 14399,
+      "frameFirstOfNext": 14400,
+      "timeSeconds": 240,
+      "diffLastToFirst": 7.019,
+      "meanLumaLast": 131.62,
+      "meanLumaPrev": 131.68,
+      "meanLumaFirst": 135.85,
+      "meanLumaSecond": 135.86,
+      "duplicateFrame": false,
+      "firstFrameBlack": false,
+      "hardCut": true,
+      "lumaStepFirstToSecond": 0.01,
+      "intendedContinuation": false,
+      "noFlash": true,
+      "verdict": "hard cut, no duplicate frame, no flash"
+    },
+    {
+      "join": "M05->M06",
+      "frameLastOfPrev": 17999,
+      "frameFirstOfNext": 18000,
+      "timeSeconds": 300,
+      "diffLastToFirst": 57.138,
+      "meanLumaLast": 66.78,
+      "meanLumaPrev": 66.79,
+      "meanLumaFirst": 82.47,
+      "meanLumaSecond": 82.52,
+      "duplicateFrame": false,
+      "firstFrameBlack": false,
+      "hardCut": true,
+      "lumaStepFirstToSecond": 0.05,
+      "intendedContinuation": false,
+      "noFlash": true,
+      "verdict": "hard cut, no duplicate frame, no flash"
+    },
+    {
+      "join": "M06->M07",
+      "frameLastOfPrev": 21599,
+      "frameFirstOfNext": 21600,
+      "timeSeconds": 360,
+      "diffLastToFirst": 15.126,
+      "meanLumaLast": 150.85,
+      "meanLumaPrev": 150.88,
+      "meanLumaFirst": 155.54,
+      "meanLumaSecond": 155.53,
+      "duplicateFrame": false,
+      "firstFrameBlack": false,
+      "hardCut": true,
+      "lumaStepFirstToSecond": 0.01,
+      "intendedContinuation": false,
+      "noFlash": true,
+      "verdict": "hard cut, no duplicate frame, no flash"
+    },
+    {
+      "join": "M07->M08",
+      "frameLastOfPrev": 25199,
+      "frameFirstOfNext": 25200,
+      "timeSeconds": 420,
+      "diffLastToFirst": 61.527,
+      "meanLumaLast": 102.33,
+      "meanLumaPrev": 102.37,
+      "meanLumaFirst": 129.98,
+      "meanLumaSecond": 129.99,
+      "duplicateFrame": false,
+      "firstFrameBlack": false,
+      "hardCut": true,
+      "lumaStepFirstToSecond": 0.01,
+      "intendedContinuation": false,
+      "noFlash": true,
+      "verdict": "hard cut, no duplicate frame, no flash"
+    },
+    {
+      "join": "M08->M09",
+      "frameLastOfPrev": 28799,
+      "frameFirstOfNext": 28800,
+      "timeSeconds": 480,
+      "diffLastToFirst": 15.637,
+      "meanLumaLast": 105.84,
+      "meanLumaPrev": 105.87,
+      "meanLumaFirst": 103.62,
+      "meanLumaSecond": 103.63,
+      "duplicateFrame": false,
+      "firstFrameBlack": false,
+      "hardCut": true,
+      "lumaStepFirstToSecond": 0,
+      "intendedContinuation": false,
+      "noFlash": true,
+      "verdict": "hard cut, no duplicate frame, no flash"
+    },
+    {
+      "join": "M09->M10",
+      "frameLastOfPrev": 32399,
+      "frameFirstOfNext": 32400,
+      "timeSeconds": 540,
+      "diffLastToFirst": 43.379,
+      "meanLumaLast": 91.41,
+      "meanLumaPrev": 91.46,
+      "meanLumaFirst": 55.21,
+      "meanLumaSecond": 55.21,
+      "duplicateFrame": false,
+      "firstFrameBlack": false,
+      "hardCut": true,
+      "lumaStepFirstToSecond": 0.01,
+      "intendedContinuation": false,
+      "noFlash": true,
+      "verdict": "hard cut, no duplicate frame, no flash"
+    },
+    {
+      "join": "M10->M11",
+      "frameLastOfPrev": 35999,
+      "frameFirstOfNext": 36000,
+      "timeSeconds": 600,
+      "diffLastToFirst": 86.919,
+      "meanLumaLast": 54.93,
+      "meanLumaPrev": 54.96,
+      "meanLumaFirst": 134.79,
+      "meanLumaSecond": 134.79,
+      "duplicateFrame": false,
+      "firstFrameBlack": false,
+      "hardCut": true,
+      "lumaStepFirstToSecond": 0,
+      "intendedContinuation": false,
+      "noFlash": true,
+      "verdict": "hard cut, no duplicate frame, no flash"
+    },
+    {
+      "join": "M11->M12",
+      "frameLastOfPrev": 39599,
+      "frameFirstOfNext": 39600,
+      "timeSeconds": 660,
+      "diffLastToFirst": 52.329,
+      "meanLumaLast": 50.92,
+      "meanLumaPrev": 50.93,
+      "meanLumaFirst": 93.68,
+      "meanLumaSecond": 93.68,
+      "duplicateFrame": false,
+      "firstFrameBlack": false,
+      "hardCut": true,
+      "lumaStepFirstToSecond": 0,
+      "intendedContinuation": false,
+      "noFlash": true,
+      "verdict": "hard cut, no duplicate frame, no flash"
+    },
+    {
+      "join": "M12->M13",
+      "frameLastOfPrev": 43199,
+      "frameFirstOfNext": 43200,
+      "timeSeconds": 720,
+      "diffLastToFirst": 3.564,
+      "meanLumaLast": 100.93,
+      "meanLumaPrev": 100.9,
+      "meanLumaFirst": 100.25,
+      "meanLumaSecond": 100.23,
+      "duplicateFrame": false,
+      "firstFrameBlack": false,
+      "hardCut": true,
+      "lumaStepFirstToSecond": 0.02,
+      "intendedContinuation": false,
+      "noFlash": true,
+      "verdict": "hard cut, no duplicate frame, no flash"
+    },
+    {
+      "join": "M13->M14",
+      "frameLastOfPrev": 46799,
+      "frameFirstOfNext": 46800,
+      "timeSeconds": 780,
+      "diffLastToFirst": 8.236,
+      "meanLumaLast": 137.93,
+      "meanLumaPrev": 137.93,
+      "meanLumaFirst": 137.63,
+      "meanLumaSecond": 137.63,
+      "duplicateFrame": false,
+      "firstFrameBlack": false,
+      "hardCut": true,
+      "lumaStepFirstToSecond": 0,
+      "intendedContinuation": false,
+      "noFlash": true,
+      "verdict": "hard cut, no duplicate frame, no flash"
+    },
+    {
+      "join": "M14->M15",
+      "frameLastOfPrev": 50399,
+      "frameFirstOfNext": 50400,
+      "timeSeconds": 840,
+      "diffLastToFirst": 84.627,
+      "meanLumaLast": 137.57,
+      "meanLumaPrev": 137.57,
+      "meanLumaFirst": 55.51,
+      "meanLumaSecond": 55.51,
+      "duplicateFrame": false,
+      "firstFrameBlack": false,
+      "hardCut": true,
+      "lumaStepFirstToSecond": 0,
+      "intendedContinuation": false,
+      "noFlash": true,
+      "verdict": "hard cut, no duplicate frame, no flash"
+    },
+    {
+      "join": "M15->M16",
+      "frameLastOfPrev": 53999,
+      "frameFirstOfNext": 54000,
+      "timeSeconds": 900,
+      "diffLastToFirst": 60.04,
+      "meanLumaLast": 52.7,
+      "meanLumaPrev": 52.7,
+      "meanLumaFirst": 103.87,
+      "meanLumaSecond": 103.87,
+      "duplicateFrame": false,
+      "firstFrameBlack": false,
+      "hardCut": true,
+      "lumaStepFirstToSecond": 0.01,
+      "intendedContinuation": false,
+      "noFlash": true,
+      "verdict": "hard cut, no duplicate frame, no flash"
+    }
+  ],
+  "frameBudget": {
+    "source": "work/final/ant-wars_4k60_final.mp4",
+    "packets": 56772,
+    "keyframes": 505,
+    "uniquePts": 56772,
+    "duplicatePtsCount": 0,
+    "badStepCount": 0,
+    "minStep": 0.016666,
+    "maxStep": 0.016667,
+    "maxDeviationFrom1_60": 0.000001,
+    "firstPts": 0,
+    "lastPts": 946.183333,
+    "expectedFrames": 56772,
+    "joins": [
+      {
+        "join": "M01->M02",
+        "frameIndex": 3600,
+        "lastPtsBeforeJoin": 59.983333,
+        "firstPtsAfterJoin": 60,
+        "step": 0.016667,
+        "droppedFrame": false,
+        "duplicatePts": false
+      },
+      {
+        "join": "M02->M03",
+        "frameIndex": 7200,
+        "lastPtsBeforeJoin": 119.983333,
+        "firstPtsAfterJoin": 120,
+        "step": 0.016667,
+        "droppedFrame": false,
+        "duplicatePts": false
+      },
+      {
+        "join": "M03->M04",
+        "frameIndex": 10800,
+        "lastPtsBeforeJoin": 179.983333,
+        "firstPtsAfterJoin": 180,
+        "step": 0.016667,
+        "droppedFrame": false,
+        "duplicatePts": false
+      },
+      {
+        "join": "M04->M05",
+        "frameIndex": 14400,
+        "lastPtsBeforeJoin": 239.983333,
+        "firstPtsAfterJoin": 240,
+        "step": 0.016667,
+        "droppedFrame": false,
+        "duplicatePts": false
+      },
+      {
+        "join": "M05->M06",
+        "frameIndex": 18000,
+        "lastPtsBeforeJoin": 299.983333,
+        "firstPtsAfterJoin": 300,
+        "step": 0.016667,
+        "droppedFrame": false,
+        "duplicatePts": false
+      },
+      {
+        "join": "M06->M07",
+        "frameIndex": 21600,
+        "lastPtsBeforeJoin": 359.983333,
+        "firstPtsAfterJoin": 360,
+        "step": 0.016667,
+        "droppedFrame": false,
+        "duplicatePts": false
+      },
+      {
+        "join": "M07->M08",
+        "frameIndex": 25200,
+        "lastPtsBeforeJoin": 419.983333,
+        "firstPtsAfterJoin": 420,
+        "step": 0.016667,
+        "droppedFrame": false,
+        "duplicatePts": false
+      },
+      {
+        "join": "M08->M09",
+        "frameIndex": 28800,
+        "lastPtsBeforeJoin": 479.983333,
+        "firstPtsAfterJoin": 480,
+        "step": 0.016667,
+        "droppedFrame": false,
+        "duplicatePts": false
+      },
+      {
+        "join": "M09->M10",
+        "frameIndex": 32400,
+        "lastPtsBeforeJoin": 539.983333,
+        "firstPtsAfterJoin": 540,
+        "step": 0.016667,
+        "droppedFrame": false,
+        "duplicatePts": false
+      },
+      {
+        "join": "M10->M11",
+        "frameIndex": 36000,
+        "lastPtsBeforeJoin": 599.983333,
+        "firstPtsAfterJoin": 600,
+        "step": 0.016667,
+        "droppedFrame": false,
+        "duplicatePts": false
+      },
+      {
+        "join": "M11->M12",
+        "frameIndex": 39600,
+        "lastPtsBeforeJoin": 659.983333,
+        "firstPtsAfterJoin": 660,
+        "step": 0.016667,
+        "droppedFrame": false,
+        "duplicatePts": false
+      },
+      {
+        "join": "M12->M13",
+        "frameIndex": 43200,
+        "lastPtsBeforeJoin": 719.983333,
+        "firstPtsAfterJoin": 720,
+        "step": 0.016667,
+        "droppedFrame": false,
+        "duplicatePts": false
+      },
+      {
+        "join": "M13->M14",
+        "frameIndex": 46800,
+        "lastPtsBeforeJoin": 779.983333,
+        "firstPtsAfterJoin": 780,
+        "step": 0.016667,
+        "droppedFrame": false,
+        "duplicatePts": false
+      },
+      {
+        "join": "M14->M15",
+        "frameIndex": 50400,
+        "lastPtsBeforeJoin": 839.983333,
+        "firstPtsAfterJoin": 840,
+        "step": 0.016667,
+        "droppedFrame": false,
+        "duplicatePts": false
+      },
+      {
+        "join": "M15->M16",
+        "frameIndex": 54000,
+        "lastPtsBeforeJoin": 899.983333,
+        "firstPtsAfterJoin": 900,
+        "step": 0.016667,
+        "droppedFrame": false,
+        "duplicatePts": false
+      }
+    ]
+  },
+  "audioSweep": {
+    "method": "ffmpeg ebur128=peak=true (integrated loudness, LRA, true peak), silencedetect=noise=-50dB:d=1.0, last 10 s ebur128 + volumedetect",
+    "integratedLufs": -16.5,
+    "loudnessRangeLu": 3.9,
+    "truePeakDbfs": 0.6,
+    "silenceGapsOver1s": [],
+    "silenceThreshold": "noise=-50dB, d=1.0",
+    "last10s": {
+      "windowSeconds": "936.2-946.2",
+      "integratedLufs": -14.4,
+      "lra": 5,
+      "truePeakDbfs": 0,
+      "meanVolumeDb": -18.8,
+      "maxVolumeDb": 0,
+      "samples": 961792
+    },
+    "audioDurationSeconds": 946.2,
+    "videoDurationSeconds": 946.2,
+    "truePeakNote": "Integrated true peak is above 0 dBFS; decoded AAC may contain inter-sample overs. Automated measurement only; human listen needed."
+  },
+  "narrationBoundaries": {
+    "source": "private/transcript/transcript_small.json (faster-whisper small.en word timestamps; machine ASR, not human-verified; words not committed)",
+    "transcriptDurationSeconds": 946.16675,
+    "wordCount": 2608,
+    "splitJoinCount": 14,
+    "boundaries": [
+      {
+        "boundary": "M01->M02",
+        "filmTimeSeconds": 60,
+        "narrationTimeAtBoundarySeconds": 60,
+        "wordSplitAcrossJoin": true,
+        "spanningWord": {
+          "index": 158,
+          "start": 59.91,
+          "end": 60.39,
+          "startBeforeBoundary": 0.09,
+          "endAfterBoundary": 0.39
+        },
+        "lastWordEndingBefore": {
+          "index": 157,
+          "endSeconds": 59.91,
+          "gapBeforeBoundarySeconds": 0.09
+        },
+        "nextWordStartingAfter": {
+          "index": 159,
+          "startSeconds": 61.51,
+          "gapAfterBoundarySeconds": 1.51
+        },
+        "gapCrossingBoundarySeconds": 1.6
+      },
+      {
+        "boundary": "M02->M03",
+        "filmTimeSeconds": 120,
+        "narrationTimeAtBoundarySeconds": 120,
+        "wordSplitAcrossJoin": true,
+        "spanningWord": {
+          "index": 327,
+          "start": 119.73,
+          "end": 120.15,
+          "startBeforeBoundary": 0.27,
+          "endAfterBoundary": 0.15
+        },
+        "lastWordEndingBefore": {
+          "index": 326,
+          "endSeconds": 119.15,
+          "gapBeforeBoundarySeconds": 0.85
+        },
+        "nextWordStartingAfter": {
+          "index": 328,
+          "startSeconds": 120.47,
+          "gapAfterBoundarySeconds": 0.47
+        },
+        "gapCrossingBoundarySeconds": 1.32
+      },
+      {
+        "boundary": "M03->M04",
+        "filmTimeSeconds": 180,
+        "narrationTimeAtBoundarySeconds": 180,
+        "wordSplitAcrossJoin": true,
+        "spanningWord": {
+          "index": 492,
+          "start": 179.57,
+          "end": 180.37,
+          "startBeforeBoundary": 0.43,
+          "endAfterBoundary": 0.37
+        },
+        "lastWordEndingBefore": {
+          "index": 491,
+          "endSeconds": 179.57,
+          "gapBeforeBoundarySeconds": 0.43
+        },
+        "nextWordStartingAfter": {
+          "index": 493,
+          "startSeconds": 180.37,
+          "gapAfterBoundarySeconds": 0.37
+        },
+        "gapCrossingBoundarySeconds": 0.8
+      },
+      {
+        "boundary": "M04->M05",
+        "filmTimeSeconds": 240,
+        "narrationTimeAtBoundarySeconds": 240,
+        "wordSplitAcrossJoin": true,
+        "spanningWord": {
+          "index": 656,
+          "start": 239.53,
+          "end": 240.13,
+          "startBeforeBoundary": 0.47,
+          "endAfterBoundary": 0.13
+        },
+        "lastWordEndingBefore": {
+          "index": 655,
+          "endSeconds": 239.53,
+          "gapBeforeBoundarySeconds": 0.47
+        },
+        "nextWordStartingAfter": {
+          "index": 657,
+          "startSeconds": 240.13,
+          "gapAfterBoundarySeconds": 0.13
+        },
+        "gapCrossingBoundarySeconds": 0.6
+      },
+      {
+        "boundary": "M05->M06",
+        "filmTimeSeconds": 300,
+        "narrationTimeAtBoundarySeconds": 300,
+        "wordSplitAcrossJoin": false,
+        "spanningWord": null,
+        "lastWordEndingBefore": {
+          "index": 829,
+          "endSeconds": 299.84,
+          "gapBeforeBoundarySeconds": 0.16
+        },
+        "nextWordStartingAfter": {
+          "index": 830,
+          "startSeconds": 300.26,
+          "gapAfterBoundarySeconds": 0.26
+        },
+        "gapCrossingBoundarySeconds": 0.42
+      },
+      {
+        "boundary": "M06->M07",
+        "filmTimeSeconds": 360,
+        "narrationTimeAtBoundarySeconds": 360,
+        "wordSplitAcrossJoin": true,
+        "spanningWord": {
+          "index": 974,
+          "start": 359.92,
+          "end": 360.28,
+          "startBeforeBoundary": 0.08,
+          "endAfterBoundary": 0.28
+        },
+        "lastWordEndingBefore": {
+          "index": 973,
+          "endSeconds": 359.92,
+          "gapBeforeBoundarySeconds": 0.08
+        },
+        "nextWordStartingAfter": {
+          "index": 975,
+          "startSeconds": 360.28,
+          "gapAfterBoundarySeconds": 0.28
+        },
+        "gapCrossingBoundarySeconds": 0.36
+      },
+      {
+        "boundary": "M07->M08",
+        "filmTimeSeconds": 420,
+        "narrationTimeAtBoundarySeconds": 420,
+        "wordSplitAcrossJoin": true,
+        "spanningWord": {
+          "index": 1142,
+          "start": 419.96,
+          "end": 420.2,
+          "startBeforeBoundary": 0.04,
+          "endAfterBoundary": 0.2
+        },
+        "lastWordEndingBefore": {
+          "index": 1141,
+          "endSeconds": 419.44,
+          "gapBeforeBoundarySeconds": 0.56
+        },
+        "nextWordStartingAfter": {
+          "index": 1143,
+          "startSeconds": 420.2,
+          "gapAfterBoundarySeconds": 0.2
+        },
+        "gapCrossingBoundarySeconds": 0.76
+      },
+      {
+        "boundary": "M08->M09",
+        "filmTimeSeconds": 480,
+        "narrationTimeAtBoundarySeconds": 480,
+        "wordSplitAcrossJoin": true,
+        "spanningWord": {
+          "index": 1303,
+          "start": 479.62,
+          "end": 480.06,
+          "startBeforeBoundary": 0.38,
+          "endAfterBoundary": 0.06
+        },
+        "lastWordEndingBefore": {
+          "index": 1302,
+          "endSeconds": 479.62,
+          "gapBeforeBoundarySeconds": 0.38
+        },
+        "nextWordStartingAfter": {
+          "index": 1304,
+          "startSeconds": 480.22,
+          "gapAfterBoundarySeconds": 0.22
+        },
+        "gapCrossingBoundarySeconds": 0.6
+      },
+      {
+        "boundary": "M09->M10",
+        "filmTimeSeconds": 540,
+        "narrationTimeAtBoundarySeconds": 540,
+        "wordSplitAcrossJoin": true,
+        "spanningWord": {
+          "index": 1498,
+          "start": 539.7,
+          "end": 540.06,
+          "startBeforeBoundary": 0.3,
+          "endAfterBoundary": 0.06
+        },
+        "lastWordEndingBefore": {
+          "index": 1497,
+          "endSeconds": 539.7,
+          "gapBeforeBoundarySeconds": 0.3
+        },
+        "nextWordStartingAfter": {
+          "index": 1499,
+          "startSeconds": 540.06,
+          "gapAfterBoundarySeconds": 0.06
+        },
+        "gapCrossingBoundarySeconds": 0.36
+      },
+      {
+        "boundary": "M10->M11",
+        "filmTimeSeconds": 600,
+        "narrationTimeAtBoundarySeconds": 600,
+        "wordSplitAcrossJoin": true,
+        "spanningWord": {
+          "index": 1660,
+          "start": 599.98,
+          "end": 600.4,
+          "startBeforeBoundary": 0.02,
+          "endAfterBoundary": 0.4
+        },
+        "lastWordEndingBefore": {
+          "index": 1659,
+          "endSeconds": 599.98,
+          "gapBeforeBoundarySeconds": 0.02
+        },
+        "nextWordStartingAfter": {
+          "index": 1661,
+          "startSeconds": 600.98,
+          "gapAfterBoundarySeconds": 0.98
+        },
+        "gapCrossingBoundarySeconds": 1
+      },
+      {
+        "boundary": "M11->M12",
+        "filmTimeSeconds": 660,
+        "narrationTimeAtBoundarySeconds": 660,
+        "wordSplitAcrossJoin": true,
+        "spanningWord": {
+          "index": 1842,
+          "start": 659.76,
+          "end": 660.22,
+          "startBeforeBoundary": 0.24,
+          "endAfterBoundary": 0.22
+        },
+        "lastWordEndingBefore": {
+          "index": 1841,
+          "endSeconds": 659.76,
+          "gapBeforeBoundarySeconds": 0.24
+        },
+        "nextWordStartingAfter": {
+          "index": 1843,
+          "startSeconds": 660.22,
+          "gapAfterBoundarySeconds": 0.22
+        },
+        "gapCrossingBoundarySeconds": 0.46
+      },
+      {
+        "boundary": "M12->M13",
+        "filmTimeSeconds": 720,
+        "narrationTimeAtBoundarySeconds": 720,
+        "wordSplitAcrossJoin": true,
+        "spanningWord": {
+          "index": 1990,
+          "start": 719.46,
+          "end": 720.34,
+          "startBeforeBoundary": 0.54,
+          "endAfterBoundary": 0.34
+        },
+        "lastWordEndingBefore": {
+          "index": 1989,
+          "endSeconds": 719.46,
+          "gapBeforeBoundarySeconds": 0.54
+        },
+        "nextWordStartingAfter": {
+          "index": 1991,
+          "startSeconds": 720.34,
+          "gapAfterBoundarySeconds": 0.34
+        },
+        "gapCrossingBoundarySeconds": 0.88
+      },
+      {
+        "boundary": "M13->M14",
+        "filmTimeSeconds": 780,
+        "narrationTimeAtBoundarySeconds": 780,
+        "wordSplitAcrossJoin": true,
+        "spanningWord": {
+          "index": 2147,
+          "start": 779.86,
+          "end": 780.22,
+          "startBeforeBoundary": 0.14,
+          "endAfterBoundary": 0.22
+        },
+        "lastWordEndingBefore": {
+          "index": 2146,
+          "endSeconds": 779.86,
+          "gapBeforeBoundarySeconds": 0.14
+        },
+        "nextWordStartingAfter": {
+          "index": 2148,
+          "startSeconds": 780.22,
+          "gapAfterBoundarySeconds": 0.22
+        },
+        "gapCrossingBoundarySeconds": 0.36
+      },
+      {
+        "boundary": "M14->M15",
+        "filmTimeSeconds": 840,
+        "narrationTimeAtBoundarySeconds": 840,
+        "wordSplitAcrossJoin": true,
+        "spanningWord": {
+          "index": 2309,
+          "start": 839.84,
+          "end": 840.08,
+          "startBeforeBoundary": 0.16,
+          "endAfterBoundary": 0.08
+        },
+        "lastWordEndingBefore": {
+          "index": 2308,
+          "endSeconds": 839.84,
+          "gapBeforeBoundarySeconds": 0.16
+        },
+        "nextWordStartingAfter": {
+          "index": 2310,
+          "startSeconds": 840.08,
+          "gapAfterBoundarySeconds": 0.08
+        },
+        "gapCrossingBoundarySeconds": 0.24
+      },
+      {
+        "boundary": "M15->M16",
+        "filmTimeSeconds": 900,
+        "narrationTimeAtBoundarySeconds": 900,
+        "wordSplitAcrossJoin": true,
+        "spanningWord": {
+          "index": 2462,
+          "start": 899.97,
+          "end": 900.43,
+          "startBeforeBoundary": 0.03,
+          "endAfterBoundary": 0.43
+        },
+        "lastWordEndingBefore": {
+          "index": 2461,
+          "endSeconds": 899.97,
+          "gapBeforeBoundarySeconds": 0.03
+        },
+        "nextWordStartingAfter": {
+          "index": 2463,
+          "startSeconds": 900.43,
+          "gapAfterBoundarySeconds": 0.43
+        },
+        "gapCrossingBoundarySeconds": 0.46
+      }
+    ]
+  },
+  "checks": {
+    "noBlackdetectRuns": true,
+    "noLumaBlackFrames": true,
+    "joinsCleanNoDuplicateNoFlash": true,
+    "joinsReadAsIntended": true,
+    "framesExactly56772": true,
+    "uniquePts56772": true,
+    "noDroppedFrameAtJoins": true,
+    "audioFullyPresent": true,
+    "noSilenceOver1s": true,
+    "last10sNotSilent": true
+  },
+  "pass": true,
+  "note": "All values measured on work/final/ant-wars_4k60_final.mp4. Narration words are not committed; narration boundary flags use machine ASR word timestamps from the private transcript and are not human-verified. The film stays off-repo."
+}

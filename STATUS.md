@@ -333,3 +333,14 @@ python3 scripts/make_checkpoint.py --minute M03 --commit <commit A SHA> --status
   --visual-reviewer "agent frame review of rendered master (not human playback)" --defect-json '[]'
 node --test tests/gate.test.mjs
 ```
+
+## Whole-film sweep (2026-12-26 IST, supervisor Buffy) — PASS
+
+- Target: final film `work/final/ant-wars_4k60_final.mp4`, sha256 `48e0778ab894d9a38389fa882607df71cecc49759bb3315aeac48dd5579b11a9`, 1,326,480,087 B, 56,772 frames, 946.2 s. No picture change; film stays off-repo.
+- Evidence: `qa/final/FINAL_SWEEP.md`, `qa/final/final_sweep.json`; scripts `scripts/final_sweep_scan.js`, `scripts/final_sweep_report.js`.
+- Black: 0 blackdetect runs, 0 luma black frames. Freeze: 120 runs over 0.33 s listed with frame range, seconds, minute and shot; 96 abrupt jumps (94 at shot/minute cuts, 2 internal beat cuts in accepted M01 S03/S11).
+- Joins: 15 clean (no duplicate, no black, no flash); 13 hard cuts, 2 intentional continuations (M01->M02, M03->M04).
+- Audio: I -16.5 LUFS, LRA 3.9 LU, true peak +0.6 dBFS; 0 silence gaps >1.0 s at -50 dB; last 10 s I -14.4 LUFS, mean -18.8 dB, max 0 dB, end not cut. Narration timeline equals film time at all 15 boundaries; ASR word timestamps span 14/15 boundaries (M05->M06 pause 0.42 s); no word text committed. Audio listening still UNVERIFIED.
+- Frame budget: 56,772 packets = 56,772 unique PTS, 0 duplicates, 0 bad steps; no dropped frame at the 15 joins.
+- Automated sweep PASS. Open human-only items: sound listen, complete visual review, private owner delivery (not attempted; Drive connector refuses MP4 >5 MB; owner destination decision pending).
+- 50/50 tests pass.
