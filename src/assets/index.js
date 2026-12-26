@@ -17,6 +17,14 @@ require('./overlays/overlays');
 require('./effects/effects');
 require('./camera/camera');
 require('./templates/templates');
+// Final 1080p rebuild library (368 new named assets)
+require('./final/actors');
+require('./final/nature');
+require('./final/setassets');
+require('./final/props');
+require('./final/mapassets');
+require('./final/overlays');
+require('./final/effects');
 
 const { defineAsset, getAsset, hasAsset, listAssets, assetsByType, drawAsset, manifest } = registry;
 
