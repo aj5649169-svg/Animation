@@ -1,0 +1,200 @@
+{
+  "minute": "M16",
+  "status": "PASS",
+  "frames": [
+    54000,
+    56772
+  ],
+  "inputHashes": {
+    "narration.mp3": "ec2bdcd0fb0edd76326888655119a6529b9097359e257b16212fc261b19741fa",
+    "visual_direction.png": "66197a47d872c95245e06b3cbb6975fa0edaad583bd3c4e7ba0e735faf953f78",
+    "RULES.txt": "b579839daf17515d870f26fd53496f6f5238d49744f483009b2f5783e4aacb84",
+    "RULES-v4.txt": "65d1ef6e2ecfddaad08b19fcc662e32a6b683923fb071bf543a639409e7acca9",
+    "00-START-HERE.txt": "2de42d140a396a378d392c9461e78d0cae6d66d47045511638e2650ef1870035",
+    "Freebuff-Launch.txt": "779f42cbf18032d051e1b90440fdde8fc4aced652ae43f324907e5706dd23f90"
+  },
+  "outputHash": "8cb4bf5bd4969fe59a720e17ce61cb920b6b6556b65a90938e617657fa4539ff",
+  "outputBytes": 52934327,
+  "outputFile": "out/M16/M16.mp4",
+  "videoLink": null,
+  "master": {
+    "sha256": "8cb4bf5bd4969fe59a720e17ce61cb920b6b6556b65a90938e617657fa4539ff",
+    "bytes": 52934327,
+    "frames": 2772,
+    "durationSeconds": 46.2,
+    "probe": {
+      "video": {
+        "codec_name": "h264",
+        "profile": "High",
+        "level": 52,
+        "width": 3840,
+        "height": 2160,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "60/1",
+        "avg_frame_rate": "60/1",
+        "nb_read_frames": "2772",
+        "duration": "46.200000",
+        "bit_rate": "8957898",
+        "color_space": "bt709",
+        "color_primaries": "bt709",
+        "color_transfer": "bt709"
+      },
+      "audio": {
+        "codec_name": "aac",
+        "profile": "LC",
+        "sample_rate": "48000",
+        "channels": 2,
+        "duration": "46.200000",
+        "bit_rate": "196233"
+      }
+    },
+    "fullDecodeExit": 0,
+    "fullDecodePass": true,
+    "ptsMonotonic": true,
+    "ptsPass": true,
+    "blackFrames": 0,
+    "videoBitrate": 8957898,
+    "audioBitrate": 196233,
+    "avDriftFrames": 0,
+    "qaJson": {
+      "path": "qa/M16/qa_automated.json",
+      "sha256": "290b8ed6ed778facba209b2f1a7e361b8edf5b38cb576be9d2b048c3e8faa9aa"
+    },
+    "note": "4K master stays local and private (contains private narration audio); its hash and ffprobe/decode evidence are the record. Proxy evidence is review/<M>_proxy.json; the preview video stays on the build machine and in Drive."
+  },
+  "reviewProxy": {
+    "format": "proxy-json",
+    "path": "review/M16_proxy.json",
+    "jsonSha256": "a58003ecf6e88d603ded640d2738bce3103cd0669aa1c3846f58a3f77817b4c2",
+    "fileName": "M16_review_1280x720_30fps.mp4",
+    "sha256": "7ad1cc753460e0c0fe07cecccc7be52ece832df67363707f935271783b2979d2",
+    "bytes": 7255030,
+    "durationSeconds": 46.2,
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "avgFps": "30/1",
+    "frames": 1386,
+    "video": {
+      "index": 0,
+      "codec_name": "h264",
+      "profile": "High",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "duration": "46.200000",
+      "bit_rate": "1253614",
+      "nb_read_frames": "1386"
+    },
+    "audio": [],
+    "audioStreams": 0,
+    "decode": {
+      "cmd": "ffmpeg -v error -xerror -i FILE -f null -",
+      "exitCode": 0,
+      "stderr": "",
+      "pass": true
+    },
+    "localPath": "/workspace/chats/edbb036182061c99e74f92f1/work/proxies/M16_review_1280x720_30fps.mp4",
+    "driveFolderId": "1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ",
+    "driveFolderName": "Review",
+    "fixedRangePreviews": [
+      {
+        "item": 10,
+        "label": "S161 closing question card draws both lines inside the frame",
+        "startSeconds": 932,
+        "endSeconds": 935,
+        "fileName": "M16_01_item10_932.0-935.0s_1280x720_30fps.mp4",
+        "localPath": "/workspace/chats/edbb036182061c99e74f92f1/work/fix_previews/M16_01_item10_932.0-935.0s_1280x720_30fps.mp4",
+        "bytes": 372898,
+        "sha256": "f8a6c07a20cbdea9bcd01ca7ad26b0bb8c6246633476bfddb4456b9f8eeda0bc",
+        "durationSeconds": 3,
+        "width": 1280,
+        "height": 720,
+        "fps": "30/1",
+        "avgFps": "30/1",
+        "frames": 90,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "duration": "3.000000",
+          "bit_rate": "991072",
+          "nb_read_frames": "90"
+        },
+        "audio": [],
+        "audioStreams": 0,
+        "decode": {
+          "cmd": "ffmpeg -v error -xerror -i FILE -f null -",
+          "exitCode": 0,
+          "stderr": "",
+          "pass": true
+        }
+      }
+    ],
+    "note": "RULES v4: proxy evidence JSON committed; the audio-free 1280x720 30 fps preview stays on the build machine and in Drive, never in the public repo."
+  },
+  "driveBundle": [],
+  "driveBundleSource": null,
+  "qaReport": {
+    "path": "qa/M16/QA_M16.md",
+    "bytes": 10633,
+    "sha256": "66c0714072e5f76f29741ab2e78e61934b3633df2cc3eae71a8a218566af4a40"
+  },
+  "evidenceLinks": [],
+  "sceneCounts": [
+    {
+      "shotId": "S157",
+      "pass": true,
+      "fg": 109,
+      "bg": 217
+    },
+    {
+      "shotId": "S158",
+      "pass": true,
+      "fg": 101,
+      "bg": 66
+    },
+    {
+      "shotId": "S159",
+      "pass": true,
+      "fg": 129,
+      "bg": 332
+    },
+    {
+      "shotId": "S160",
+      "pass": true,
+      "fg": 150,
+      "bg": 187
+    },
+    {
+      "shotId": "S161",
+      "pass": true,
+      "fg": 112,
+      "bg": 101
+    },
+    {
+      "shotId": "S162",
+      "pass": true,
+      "fg": 112,
+      "bg": 101
+    }
+  ],
+  "reviewers": {
+    "audio": "UNVERIFIED (automated stream/decode checks only; needs a human listen)",
+    "visual": "agent frame review of re-rendered master previews and fixed-range clips (not human playback)"
+  },
+  "openDefects": [],
+  "verifiedCommit": "0484891602579b87c1e7f49f9e01a4a31b29567f",
+  "verifiedRemote": "https://github.com/aj5649169-svg/Animation/tree/debunker/ant-wars",
+  "verifiedAt": "2026-12-26T00:19:37Z",
+  "qaAutomatedStatus": "AUTOMATED_CHECKS_PASS_REVIEW_PENDING"
+}
