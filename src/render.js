@@ -185,7 +185,7 @@ async function renderMinute(opts) {
     const audioStart = range.start / FPS;
     run('ffmpeg', ['-y', '-v', 'error', '-i', videoOnly, '-ss', String(audioStart), '-t', String(dur), '-i', audio,
       '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2',
-      '-t', String(dur), '-movflags', '+faststart', finalOut]);
+      '-af', 'apad', '-t', String(dur), '-movflags', '+faststart', finalOut]);
   } else {
     fs.copyFileSync(videoOnly, finalOut);
   }

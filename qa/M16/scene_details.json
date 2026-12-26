@@ -1,0 +1,228 @@
+{
+  "minute": "M16",
+  "fps": 60,
+  "shots": [
+    {
+      "shotId": "S157",
+      "startFrame": 54000,
+      "endFrame": 54500,
+      "start": 900,
+      "end": 908.333,
+      "title": "Independent of common sense: a world war that never ends, soldiers never surrender in the dirt beneath us",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 109,
+          "families": {
+            "shale_edges": 34,
+            "crack_grass": 21,
+            "seed_husks": 14,
+            "foreground_blades": 8,
+            "gravel_chips": 16,
+            "root_fibres": 16
+          }
+        },
+        "background": {
+          "total": 217,
+          "families": {
+            "fence_slats": 16,
+            "grass_blades_bg": 56,
+            "hedge_leaves": 30,
+            "slab_seams": 4,
+            "concrete_aggregate": 54,
+            "hairline_cracks": 16,
+            "sediment_contours": 18,
+            "distant_workers": 23
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S158",
+      "startFrame": 54500,
+      "endFrame": 55020,
+      "start": 908.333,
+      "end": 917,
+      "title": "Beneath our feet: watch your step on a California sidewalk",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 101,
+          "families": {
+            "crack_spine": 1,
+            "hairline_cracks": 18,
+            "weeds": 21,
+            "mineral_chips": 30,
+            "leaf_litter": 22,
+            "damp_stains": 8,
+            "landmark_pebble": 1
+          }
+        },
+        "background": {
+          "total": 66,
+          "families": {
+            "concrete_grain": 1,
+            "slab_seams": 5,
+            "aggregate_patches": 16,
+            "upper_hairlines": 12,
+            "seam_moss": 10,
+            "gum_spots": 8,
+            "slab_stains": 8,
+            "seam_weeds": 6
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S159",
+      "startFrame": 55020,
+      "endFrame": 55380,
+      "start": 917,
+      "end": 923,
+      "title": "Do not wander into an active 30-mile insect war zone: regional map with the front marked",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 129,
+          "families": {
+            "route_lines": 14,
+            "survey_crosses": 34,
+            "border_ticks": 18,
+            "frame_ticks": 24,
+            "route_nodes": 14,
+            "frame_ticks_bottom": 24,
+            "compass_rose": 1
+          }
+        },
+        "background": {
+          "total": 332,
+          "families": {
+            "ocean_engraving": 30,
+            "relief_hatching": 52,
+            "mountain_glyphs": 70,
+            "river_lines": 13,
+            "forest_glyphs": 45,
+            "contour_lines": 39,
+            "coastal_stipple": 65,
+            "city_dots": 18
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S160",
+      "startFrame": 55380,
+      "endFrame": 55860,
+      "start": 923,
+      "end": 931,
+      "title": "Return to the opening yard in reverse: hose, dew drop, puddle, calm garden",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 150,
+          "families": {
+            "water_beads": 1,
+            "gravel_chips": 18,
+            "seed_husks": 10,
+            "foreground_grass": 18,
+            "root_fibres": 16,
+            "leaf_veins": 40,
+            "leaf_rim_teeth": 26,
+            "dew_beads": 21
+          }
+        },
+        "background": {
+          "total": 187,
+          "families": {
+            "fence_boards": 19,
+            "hedge_leaves": 46,
+            "grass_blades": 62,
+            "grass_plumes": 18,
+            "clover_leaflets": 20,
+            "mulch_chips": 22
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S161",
+      "startFrame": 55860,
+      "endFrame": 56190,
+      "start": 931,
+      "end": 936.5,
+      "title": "Closing question card: what turns neighbours into enemies?",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "shotId": "S162",
+      "startFrame": 56190,
+      "endFrame": 56772,
+      "start": 936.5,
+      "end": 946.2,
+      "title": "DEBUNKER stamp end card with a worker trail crossing the frame",
+      "details": {
+        "rule": "RULES v4 s.8",
+        "minPerLayer": 60,
+        "targetPerLayer": 100,
+        "foreground": {
+          "total": 112,
+          "families": {
+            "corner_brackets": 12,
+            "frame_ticks": 24,
+            "orbit_dots": 20,
+            "scale_ticks": 40,
+            "ring_ticks": 16
+          }
+        },
+        "background": {
+          "total": 101,
+          "families": {
+            "grain": 1,
+            "light_rays": 12,
+            "star_dust": 60,
+            "dust_bands": 12,
+            "contour_arcs": 16
+          }
+        },
+        "pass": true
+      }
+    }
+  ]
+}

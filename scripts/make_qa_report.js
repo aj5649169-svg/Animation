@@ -4,6 +4,7 @@
 // qa_automated.json, render_manifest.json and review/<M>_proxy.json (proxy + fixed-range previews).
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');
 
 const SHOTS = {
@@ -109,6 +110,11 @@ const FROZEN_NOTES = {
   M09: {
     S92: 'short 0.33–0.43 s lulls within the S92 scaled-map push-in (1.00→1.06); the picture changes from start to end and is not a static hold.',
   },
+  M16: {
+    S158: 'slow push-in 1.00→1.05 on the top-down sidewalk with the worker front line and fallen figure; start-to-end frames differ (mean pixel diff 4.57); real camera motion, not a hold.',
+    S161: 'slow push-in 1.00→1.03 on the closing question card; start-to-end frames differ (diff 4.35); the per-frame luma change is small because the card is flat, so the shot is real camera motion, not a still.',
+    S162: 'DEBUNKER end card with a worker trail: frames 2190–2459 have the trail crossing the frame (start-to-end diffs 0.34–0.40; real action motion), and frames 2460–2771 hold the final card with the trail parked (start-to-end diff 0.11; frames match, deliberate end-card hold).',
+  },
   M15: {
     S149: 'slow map push-in 1.00→1.05 over the human-war map with the aims icon list; start-to-end frames differ (mean pixel diff 6.71); real camera motion, not a hold.',
     S150: 'slow push-in 1.00→1.04 on the win → treaty → war ends diagram with the treaty prop and timeline; start-to-end frames differ (diff 4.95); real camera motion.',
@@ -163,6 +169,12 @@ function main() {
   const qa = JSON.parse(fs.readFileSync(path.join(qaDir, 'qa_automated.json'), 'utf8'));
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'out', minute, 'render_manifest.json'), 'utf8'));
   const final = manifest.final;
+  const masterPath = path.join(ROOT, 'out', minute, `${minute}.mp4`);
+  if (fs.existsSync(masterPath)) {
+    // Always report the true master hash on disk (a re-mux changes it).
+    final.sha256 = crypto.createHash('sha256').update(fs.readFileSync(masterPath)).digest('hex');
+    final.bytes = fs.statSync(masterPath).size;
+  }
   const proxy = JSON.parse(fs.readFileSync(path.join(ROOT, 'review', `${minute}_proxy.json`), 'utf8'));
   const det = JSON.parse(fs.readFileSync(path.join(qaDir, 'scene_details.json'), 'utf8'));
   const fc = qa.checks.fixChecks || {};
