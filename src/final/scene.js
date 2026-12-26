@@ -117,6 +117,29 @@ function sceneInfo(ctx, shot, t, lt, p) {
   throw new Error('unknown scene kind ' + kind + ' for ' + id);
 }
 
+function drawAtmosphere(ctx, cfg, t) {
+  const cool = cfg.kind === 'map' || cfg.kind === 'diagram' || cfg.kind === 'specimen' || cfg.kind === 'endcard';
+  const sx = 960 + Math.sin(t * 0.42) * 300;
+  const lg = ctx.createRadialGradient(sx, 360, 30, sx, 360, 1300);
+  lg.addColorStop(0, cool ? 'rgba(150,235,225,0.05)' : 'rgba(255,236,190,0.06)');
+  lg.addColorStop(0.5, cool ? 'rgba(150,235,225,0.018)' : 'rgba(255,220,170,0.022)');
+  lg.addColorStop(1, 'rgba(255,220,170,0)');
+  ctx.fillStyle = lg; ctx.fillRect(0, 0, 1920, 1080);
+  const n = 88;
+  for (let i = 0; i < n; i++) {
+    const s1 = Math.sin(i * 12.9898 + 1.234) * 43758.5453; const s2 = Math.sin(i * 4.1414 + 2.718) * 24634.6345;
+    const bx = s1 - Math.floor(s1), by = s2 - Math.floor(s2);
+    const big = i % 5 === 0;
+    const sp = big ? 44 + (i % 6) * 9 : 28 + (i % 7) * 7;
+    const x = (((bx * 1980 + t * sp * (0.55 + 0.45 * Math.sin(i + t * 0.35)) + 46 * Math.sin(t * 0.8 + i)) % 1980) + 1980) % 1980 - 30;
+    const y = (((by * 1140 - t * sp * 0.5 + 30 * Math.sin(t * 1.05 + i * 1.3)) % 1140) + 1140) % 1140 - 30;
+    const r = big ? 4.2 + (i % 4) * 1.6 : 2.0 + (i % 4) * 0.7;
+    const a = big ? 0.30 + 0.14 * Math.sin(t * 1.3 + i) : 0.14 + 0.22 * (0.5 + 0.5 * Math.sin(t * 1.6 + i * 2.1));
+    ctx.fillStyle = cool ? `rgba(190,246,240,${(a * 0.85).toFixed(3)})` : `rgba(255,240,200,${a.toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
 // Draw one complete frame (scene + measured labels) into ctx.
 function renderFrame(ctx, frame, opts = {}) {
   const shot = plan.shotAtFrame(frame);
@@ -137,6 +160,12 @@ function renderFrame(ctx, frame, opts = {}) {
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0;
     ctx.setLineDash([]);
   }
+  // Global atmosphere pass: breathing light and drifting motes keep every shot alive
+  // (depth + lighting; also prevents frozen runs in calm establishing shots).
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  drawAtmosphere(ctx, shot.cfg, t);
+  ctx.restore();
   // labels are drawn in a clean transform so camera pushes never move text
   const specs = buildSpecs(shot, t, info);
   let labelRes;
