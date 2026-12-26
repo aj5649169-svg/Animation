@@ -212,3 +212,10 @@ Files to read before starting M05 render: `qa/M05/STATUS.txt`, `src/scenes/m05_s
 - M12 PASS: verified commit c9db56b, checkpoint 3bb5e06; QA 81 labels 0/0; preview S115; S115 deliberate still split-screen hold (7 s), S117/S119/S120 short lulls with motion.
 - M13 PASS: verified commit 82a6924; QA 97 labels 0/0; preview S126; S131 deliberate still split-screen hold, S129/S130/S136 short lulls or slow push.
 - Audio UNVERIFIED until a human listens. Drive upload of M05+ bundles once at the end. Next: M14-M16.
+
+## Batch M14-M16 and final assembly (2026-12-26 IST, supervisor Buffy)
+- M14 PASS: master sha256 b98bc102..., 48,591,766 B, 3600 frames, 3840x2160 60/1; proxy sha256 d681cdc9... 1280x720 30/1 1800 frames 0 audio; labels 84, 0/0; verified commit 0edc1c84, checkpoint a8ecfcf0. Frozen: S137-S146 real push/track/action (diffs 5.20-11.63), S147 deliberate still split hold (0.07).
+- M15 PASS: master sha256 73c1794f..., 63,583,405 B, 3600 frames; proxy sha256 4482d80a...; labels 106, 0/0; verified commit 43605f05, checkpoint f0f58ce9. Frozen: S149/S150/S151/S154 real motion (S151 0.36 from moving workers), S153 deliberate still split hold (0.10).
+- M16 PASS: master sha256 8cb4bf5b..., 52,934,327 B, 2772 frames, 46.2 s; proxy sha256 7ad1cc75... 1386 frames; labels 37, 0/0; verified commit 04848916, checkpoint 619b56e9. Audio mux fix -af apad; M16 re-muxed only, drift 0. Frozen: S158/S161 real slow pushes, S162 trail moving 2190-2459 then deliberate parked end-card hold 2460-2771.
+- Per-run frozen notes now print measured frames/seconds and owning local frame range; S115/S131 not regenerated as instructed.
+- Final assembly: work/final/ant-wars_4k60_final.mp4 sha256 48e0778ab894d9a38389fa882607df71cecc49759bb3315aeac48dd5579b11a9, 1,326,480,087 B, 3840x2160 60/1, 56,772 decoded frames, 946.2 s, AAC 946.2 s from narration.mp3, drift 0 s, full decode clean, 15 joins exact 1/60 s. qa/final evidence committed; film stays off-repo. Audio UNVERIFIED until a human listens; Drive upload M05-M16 once at the end.

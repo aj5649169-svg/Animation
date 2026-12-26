@@ -1,0 +1,280 @@
+{
+  "minute": "FINAL",
+  "film": {
+    "file": "work/final/ant-wars_4k60_final.mp4",
+    "bytes": 1326480087,
+    "sha256": "48e0778ab894d9a38389fa882607df71cecc49759bb3315aeac48dd5579b11a9",
+    "width": 3840,
+    "height": 2160,
+    "frameRate": "60/1",
+    "frames": 56772,
+    "videoDuration": 946.2,
+    "audioCodec": "aac",
+    "audioDuration": 946.2,
+    "audioStreams": 1,
+    "videoStreams": 1
+  },
+  "audioSource": {
+    "file": "private/input/narration.mp3",
+    "sha256": "ec2bdcd0fb0edd76326888655119a6529b9097359e257b16212fc261b19741fa"
+  },
+  "inputs": [
+    {
+      "minute": "M01",
+      "file": "out/M01/M01_video_only.mp4",
+      "bytes": 109515492,
+      "sha256": "fc84959a685a2f0a6c041d1eace64ec471ae2ed2b9c833621d024057d9719ac5"
+    },
+    {
+      "minute": "M02",
+      "file": "out/M02/M02_video_only.mp4",
+      "bytes": 130445112,
+      "sha256": "8e2f0830c1a97ec1e143087256ccd7c4c822a640414c6a3e0a5cb8630fea8fd1"
+    },
+    {
+      "minute": "M03",
+      "file": "out/M03/M03_video_only.mp4",
+      "bytes": 100473603,
+      "sha256": "2e056b73a64fd69a952a68feee8407eaace24c020458fee2a63fb72df22f1330"
+    },
+    {
+      "minute": "M04",
+      "file": "out/M04/M04_video_only.mp4",
+      "bytes": 105435590,
+      "sha256": "a4157b25ed4a64e088e2daddf708b0caf364a26b78aad3919fa784fd027adbef"
+    },
+    {
+      "minute": "M05",
+      "file": "out/M05/M05_video_only.mp4",
+      "bytes": 87953168,
+      "sha256": "3862bd8a0b9d6e2d8af1b128893810f7920542daac8fe70581abde41e46a6c93"
+    },
+    {
+      "minute": "M06",
+      "file": "out/M06/M06_video_only.mp4",
+      "bytes": 59366942,
+      "sha256": "78e63ebfdb88a3c1a9435578b698eec06c12217b00ddee96854cd3a933194c96"
+    },
+    {
+      "minute": "M07",
+      "file": "out/M07/M07_video_only.mp4",
+      "bytes": 96892587,
+      "sha256": "ebf4f6aa863f60f421e96c447d6ff2abefde206d91f70499ca0b8e60273ca152"
+    },
+    {
+      "minute": "M08",
+      "file": "out/M08/M08_video_only.mp4",
+      "bytes": 92840708,
+      "sha256": "944d669f393ade4cb86bbed5938e8359ba7d5c46b899a79a730b2802f619df5c"
+    },
+    {
+      "minute": "M09",
+      "file": "out/M09/M09_video_only.mp4",
+      "bytes": 95935784,
+      "sha256": "9313a2d0ad8042321f739dae10e7253f5a79a33b87041e2c2dc7028196b4a31a"
+    },
+    {
+      "minute": "M10",
+      "file": "out/M10/M10_video_only.mp4",
+      "bytes": 70285204,
+      "sha256": "16c66e34f88a6edd05d936e516fa7d5b7b691929d53e10e37eb93fd4644a3b4a"
+    },
+    {
+      "minute": "M11",
+      "file": "out/M11/M11_video_only.mp4",
+      "bytes": 56862337,
+      "sha256": "8eaae5804aa708fd7f3992ea42fe9b2161b4057945cdeaac28880763628894e8"
+    },
+    {
+      "minute": "M12",
+      "file": "out/M12/M12_video_only.mp4",
+      "bytes": 55452294,
+      "sha256": "a8ba934f1d6e83bddbc194c7b0890bf98b877b487e3694341656fa01afe0d812"
+    },
+    {
+      "minute": "M13",
+      "file": "out/M13/M13_video_only.mp4",
+      "bytes": 79593744,
+      "sha256": "559ca8ec7fe2b07e43d4824ff6b98a0b555695f8267439b5c88273dd7ab8e82b"
+    },
+    {
+      "minute": "M14",
+      "file": "out/M14/M14_video_only.mp4",
+      "bytes": 47026709,
+      "sha256": "a1a142471b9dbf73b8e0dd46c3678d0f400e1d183bb9c9e45a8e6393b510279d"
+    },
+    {
+      "minute": "M15",
+      "file": "out/M15/M15_video_only.mp4",
+      "bytes": 62029548,
+      "sha256": "d1e3e579deb57dba831bf028e2accbe1f136ce28d055d43f8dfeb2c92b572788"
+    },
+    {
+      "minute": "M16",
+      "file": "out/M16/M16_video_only.mp4",
+      "bytes": 51759554,
+      "sha256": "e0e7d5d58a41d9593654159f4ca1e060dcb706b2eea545cf1a854171e82e050b"
+    }
+  ],
+  "joins": [
+    {
+      "frame": 3600,
+      "fromMinute": "M01",
+      "toMinute": "M02",
+      "ptsBefore": 59.983333,
+      "ptsAfter": 60,
+      "step": 0.016667,
+      "ok": true
+    },
+    {
+      "frame": 7200,
+      "fromMinute": "M02",
+      "toMinute": "M03",
+      "ptsBefore": 119.983333,
+      "ptsAfter": 120,
+      "step": 0.016667,
+      "ok": true
+    },
+    {
+      "frame": 10800,
+      "fromMinute": "M03",
+      "toMinute": "M04",
+      "ptsBefore": 179.983333,
+      "ptsAfter": 180,
+      "step": 0.016667,
+      "ok": true
+    },
+    {
+      "frame": 14400,
+      "fromMinute": "M04",
+      "toMinute": "M05",
+      "ptsBefore": 239.983333,
+      "ptsAfter": 240,
+      "step": 0.016667,
+      "ok": true
+    },
+    {
+      "frame": 18000,
+      "fromMinute": "M05",
+      "toMinute": "M06",
+      "ptsBefore": 299.983333,
+      "ptsAfter": 300,
+      "step": 0.016667,
+      "ok": true
+    },
+    {
+      "frame": 21600,
+      "fromMinute": "M06",
+      "toMinute": "M07",
+      "ptsBefore": 359.983333,
+      "ptsAfter": 360,
+      "step": 0.016667,
+      "ok": true
+    },
+    {
+      "frame": 25200,
+      "fromMinute": "M07",
+      "toMinute": "M08",
+      "ptsBefore": 419.983333,
+      "ptsAfter": 420,
+      "step": 0.016667,
+      "ok": true
+    },
+    {
+      "frame": 28800,
+      "fromMinute": "M08",
+      "toMinute": "M09",
+      "ptsBefore": 479.983333,
+      "ptsAfter": 480,
+      "step": 0.016667,
+      "ok": true
+    },
+    {
+      "frame": 32400,
+      "fromMinute": "M09",
+      "toMinute": "M10",
+      "ptsBefore": 539.983333,
+      "ptsAfter": 540,
+      "step": 0.016667,
+      "ok": true
+    },
+    {
+      "frame": 36000,
+      "fromMinute": "M10",
+      "toMinute": "M11",
+      "ptsBefore": 599.983333,
+      "ptsAfter": 600,
+      "step": 0.016667,
+      "ok": true
+    },
+    {
+      "frame": 39600,
+      "fromMinute": "M11",
+      "toMinute": "M12",
+      "ptsBefore": 659.983333,
+      "ptsAfter": 660,
+      "step": 0.016667,
+      "ok": true
+    },
+    {
+      "frame": 43200,
+      "fromMinute": "M12",
+      "toMinute": "M13",
+      "ptsBefore": 719.983333,
+      "ptsAfter": 720,
+      "step": 0.016667,
+      "ok": true
+    },
+    {
+      "frame": 46800,
+      "fromMinute": "M13",
+      "toMinute": "M14",
+      "ptsBefore": 779.983333,
+      "ptsAfter": 780,
+      "step": 0.016667,
+      "ok": true
+    },
+    {
+      "frame": 50400,
+      "fromMinute": "M14",
+      "toMinute": "M15",
+      "ptsBefore": 839.983333,
+      "ptsAfter": 840,
+      "step": 0.016667,
+      "ok": true
+    },
+    {
+      "frame": 54000,
+      "fromMinute": "M15",
+      "toMinute": "M16",
+      "ptsBefore": 899.983333,
+      "ptsAfter": 900,
+      "step": 0.016667,
+      "ok": true
+    }
+  ],
+  "checks": {
+    "width_3840": true,
+    "fps_60_1": true,
+    "frames_56772_decoded": true,
+    "duration_946_2": true,
+    "audio_present": true,
+    "full_decode_clean": true,
+    "pts_all_steps_one_sixtieth": true,
+    "all_joins_continuous": true,
+    "audio_within_one_frame": true
+  },
+  "pass": true,
+  "contactSheets": [
+    "contact_00.jpg",
+    "contact_01.jpg",
+    "contact_02.jpg",
+    "contact_03.jpg",
+    "contact_04.jpg",
+    "contact_05.jpg",
+    "contact_ending.jpg"
+  ],
+  "note": "The film stays on the build machine. This report and the contact sheets are the committed assembly evidence.",
+  "audioReview": "UNVERIFIED (automated stream/decode checks only; needs a human listen)",
+  "ptsNote": "Packet PTS values are listed in decode order, so they were sorted by PTS before checking the 1/60 s step. All 56771 steps and all 15 joins are exact."
+}
