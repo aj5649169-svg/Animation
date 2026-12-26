@@ -80,7 +80,7 @@ E. Log each issue with severity, frames, cause, fix and retest. Fix all known de
 F. Save QA evidence to the private Drive review folder, push source and QA report, verify the SHA and record the checkpoint: minute, frames, input hashes, output hash, evidence links, counts, reviewers, open defects, commit, PASS/FAIL/BLOCKED. Uploading 4K masters to Drive is not required when the upload limit blocks it; record size and hash and keep them safe.
 If you cannot listen to audio, mark it UNVERIFIED. A minute may pass with only that item open, but the film cannot be delivered until the supervisor has listened to it.
 
-10. Privacy and repository state. The owner has decided the repository stays public. Do not make it private. While it is public: no new video files and no narration text may be pushed. Remove narration lines from docs/shots.csv (shot ids, times and your own short descriptions only). Do not commit credentials, private audio or transcripts. PASS proxy evidence is recorded as review/<M>_proxy.json with the file hash and ffprobe facts; the proxy video itself stays on the build machine and in Drive, never in the public repo. For M05-M16 a minute PASSES when it has review/<M>_proxy.json with full proxy facts, a committed qa/<M>/QA_<M>.md whose hash matches the master, committed contact sheets, defects [], and the gate checks pass. Drive upload of the QA bundle for these minutes happens once at the end, not per minute. M01-M04 keep their Drive QA bundle records.
+10. Privacy and repository state. The owner has decided the repository stays public. Do not make it private. While it is public: no new video files and no narration text may be pushed. Exception: the owner authorized public repo delivery of this film on 2026-12-26; delivery/ film files for this film are allowed, while the narration MP3 and narration text stay out of the repo. Remove narration lines from docs/shots.csv (shot ids, times and your own short descriptions only). Do not commit credentials, private audio or transcripts. PASS proxy evidence is recorded as review/<M>_proxy.json with the file hash and ffprobe facts; the proxy video itself stays on the build machine and in Drive, never in the public repo. For M05-M16 a minute PASSES when it has review/<M>_proxy.json with full proxy facts, a committed qa/<M>/QA_<M>.md whose hash matches the master, committed contact sheets, defects [], and the gate checks pass. Drive upload of the QA bundle for these minutes happens once at the end, not per minute. M01-M04 keep their Drive QA bundle records.
 Use https://github.com/aj5649169-svg/Animation, branch debunker/ant-wars. Never force push, merge to main or overwrite unrelated changes. Track AGENTS.md, README.md, dependencies, source, assets, ASSET-LIST.md, shot data, tests, STATUS.md and qa/M01-M16. Keep README and STATUS current.
 
 11. TOOLS
@@ -109,8 +109,10 @@ When all 16 minutes pass: assemble in order, mux the audio once, verify 56,772 d
 - **Git**: branch `debunker/ant-wars` only; commit footer `🤖 Generated with Freebuff` /
   `Co-Authored-By: Freebuff <noreply@freebuff.com>`; commit with
   `git -c user.name="Freebuff" -c user.email="noreply@freebuff.com" commit`.
-- **Privacy**: while the repository is public, do not add new videos or narration text. The existing
-  M01-M04 `review/*.mp4` proxies stay as they are. PASS evidence is `review/<M>_proxy.json`;
-  M05-M16 need no per-minute Drive bundle (supervisor Buffy, 2026-12-26).
+- **Privacy**: while the repository is public, do not add new videos or narration text. The owner
+  authorized public repo delivery of this film on 2026-12-26, so `delivery/` film files for this film
+  are allowed; the narration MP3 and narration text stay out. The existing M01-M04 `review/*.mp4`
+  proxies stay as they are. PASS evidence is `review/<M>_proxy.json`; M05-M16 need no per-minute
+  Drive bundle (supervisor Buffy, 2026-12-26).
 - **Services**: do not run `npx convex login/dev`. Ignore Debug/Release APK workflows. Leave Gmail,
   CircleCI and Codemagic alone. Never fake tests, renders, uploads or completion.

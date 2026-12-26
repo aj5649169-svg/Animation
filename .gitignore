@@ -29,3 +29,6 @@ __pycache__/
 # M01+ public review proxy: audio-free, under 4 MB, committed for GitHub viewing
 !review/*.mp4
 !review/*.json
+
+# Owner-authorized public delivery of this film (2026-12-26); narration audio/text stay out
+!delivery/*.mp4
