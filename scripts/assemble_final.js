@@ -28,6 +28,10 @@ function run(cmd, args, opts = {}) {
 function sha256(p) {
   return crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 }
+function streamHash(file, map) {
+  const out = run('ffmpeg', ['-v', 'error', '-i', file, '-map', map, '-c', 'copy', '-f', 'streamhash', '-hash', 'sha256', '-']).stdout.trim();
+  return out.split('=').pop();
+}
 function probeJson(args) {
   const r = run('ffprobe', ['-v', 'error', ...args, '-of', 'json']);
   return JSON.parse(r.stdout);
@@ -40,7 +44,10 @@ const inputs = [];
 for (const m of MINUTES) {
   const p = path.join(ROOT, 'out', m, `${m}_video_only.mp4`);
   if (!fs.existsSync(p)) throw new Error(`missing video-only master: ${p}`);
-  inputs.push({ minute: m, file: `out/${m}/${m}_video_only.mp4`, bytes: fs.statSync(p).size, sha256: sha256(p) });
+  const master = path.join(ROOT, 'out', m, `${m}.mp4`);
+  const videoStreamHash = streamHash(p, '0:v');
+  const masterVideoStreamHash = fs.existsSync(master) ? streamHash(master, '0:v') : null;
+  inputs.push({ minute: m, file: `out/${m}/${m}_video_only.mp4`, bytes: fs.statSync(p).size, sha256: sha256(p), videoStreamHash, masterVideoStreamHash, equal: videoStreamHash === masterVideoStreamHash });
 }
 const listFile = path.join(OUT, 'concat_list.txt');
 fs.writeFileSync(listFile, inputs.map((i) => `file '${path.join(ROOT, i.file).replace(/'/g, "'\\''")}'`).join('\n') + '\n');
@@ -94,6 +101,7 @@ const checks = {
   pts_all_steps_one_sixtieth: badPts === 0,
   all_joins_continuous: joinChecks.every((j) => j.ok),
   audio_within_one_frame: Math.abs(audioDrift) <= 1 / 30,
+  video_stream_hash_matches_pass_master: inputs.every((i) => i.equal),
 };
 const pass = Object.values(checks).every(Boolean);
 
@@ -124,7 +132,7 @@ await sheet([945.85, 945.95, 946.02, 946.08, 946.13, 946.17], 3, 2, 'contact_end
 const report = {
   minute: 'FINAL',
   film: { file: 'work/final/ant-wars_4k60_final.mp4', bytes: fs.statSync(FINAL).size, sha256: sha256(FINAL), width: Number(vs.width), height: Number(vs.height), frameRate: vs.r_frame_rate, frames: decodedFrames, videoDuration: +videoDuration.toFixed(4), audioCodec: as.codec_name, audioDuration: +audioDuration.toFixed(4), audioStreams: info.streams.filter((s) => s.codec_type === 'audio').length, videoStreams: info.streams.filter((s) => s.codec_type === 'video').length },
-  audioSource: { file: 'private/input/narration.mp3', sha256: sha256(AUDIO) },
+  audioSource: { file: 'private/input/narration.mp3', driveFileId: '1zkHK0iLffOYPUmPd5QIliJ4DhZL34vvO', size: fs.statSync(AUDIO).size, md5: crypto.createHash('md5').update(fs.readFileSync(AUDIO)).digest('hex'), sha256: sha256(AUDIO), read: 'One input, read whole from 0 to 946.2 s at its original length; no cut, loop or concat.' },
   inputs,
   joins: joinChecks,
   checks,

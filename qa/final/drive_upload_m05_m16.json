@@ -1,0 +1,348 @@
+{
+  "account": "googledrive_els-rain",
+  "folderId": "1CGSI_HZW7Lgwtg_cEA_rwsmktz1TqMyZ",
+  "folderName": "Review",
+  "uploadedAt": "2026-12-26T00:47Z",
+  "method": "GOOGLEDRIVE_UPLOAD_FROM_URL from the public raw.githubusercontent.com commit e31f2d4 files (text and JSON only, no binaries)",
+  "files": [
+    {
+      "name": "M05_QA_M05.md",
+      "localPath": "qa/M05/QA_M05.md",
+      "bytes": 4738,
+      "sha256": "fba65d7dd145d744d99c40ccc4f09fe8f90a7673830c6470980d5d040c1b919d",
+      "driveMimeType": "text/markdown"
+    },
+    {
+      "name": "M05_qa_automated.json",
+      "localPath": "qa/M05/qa_automated.json",
+      "bytes": 10993,
+      "sha256": "ec15b9d18f8d8d4de58814c267f9b68b06dc8d286e251d487edeecbabe37addb",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M05_scene_details.json",
+      "localPath": "qa/M05/scene_details.json",
+      "bytes": 18806,
+      "sha256": "6bd4bd6282e566ea639c5b8b46bf634bb10507d502681a9bc679e6d3cce65908",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M05_checkpoint.json",
+      "localPath": "qa/M05/checkpoint.json",
+      "bytes": 6658,
+      "sha256": "1930893dc8d85952f8c7e46ff1f3ced20647368d053eae147bd489bfb51f5862",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M06_QA_M06.md",
+      "localPath": "qa/M06/QA_M06.md",
+      "bytes": 8855,
+      "sha256": "17d629f0d864b2c1f20f8a1d895d7a2dcae426a17d404195e34913d2307df017",
+      "driveMimeType": "text/markdown"
+    },
+    {
+      "name": "M06_qa_automated.json",
+      "localPath": "qa/M06/qa_automated.json",
+      "bytes": 12448,
+      "sha256": "48a0d2f3a1c65055f2bf28b0cd30dd85df6274fbfc00df150e7e1ffd051e6d8a",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M06_scene_details.json",
+      "localPath": "qa/M06/scene_details.json",
+      "bytes": 10198,
+      "sha256": "5d6ac5c99494f9e665f31a5eda1487fd631084a82f4257dbf8ce5c181dbc58eb",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M06_checkpoint.json",
+      "localPath": "qa/M06/checkpoint.json",
+      "bytes": 6503,
+      "sha256": "586a0228e489014253ccae8406b9e1b68dae1a3935339662588100190af2d5e3",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M07_QA_M07.md",
+      "localPath": "qa/M07/QA_M07.md",
+      "bytes": 5950,
+      "sha256": "00324049c02731763e09e95b28b9c2a39a0d480995bc06686ea9e51c6fbe084a",
+      "driveMimeType": "text/markdown"
+    },
+    {
+      "name": "M07_qa_automated.json",
+      "localPath": "qa/M07/qa_automated.json",
+      "bytes": 11176,
+      "sha256": "294c280c9e3e2dd71af895eeb892b8e8b8608ffe1954a00f04dd2b3681bc3b7a",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M07_scene_details.json",
+      "localPath": "qa/M07/scene_details.json",
+      "bytes": 10790,
+      "sha256": "506d5952ffdeec7bbd2d587eebbe6d5fc9f7634a2bad4b230bce1b697a0a86a0",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M07_checkpoint.json",
+      "localPath": "qa/M07/checkpoint.json",
+      "bytes": 6506,
+      "sha256": "0e5e2140ff17267ad88cae67afede0fed0cf8e4544259e70fccb4e10d5481d97",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M08_QA_M08.md",
+      "localPath": "qa/M08/QA_M08.md",
+      "bytes": 5570,
+      "sha256": "15bc73b225604a20172119c34b297f900e4355ff09702a3fdee8cd375f16969c",
+      "driveMimeType": "text/markdown"
+    },
+    {
+      "name": "M08_qa_automated.json",
+      "localPath": "qa/M08/qa_automated.json",
+      "bytes": 11204,
+      "sha256": "00e46b90357633cfb23e85a2f583855d6180f33881bdb7f486604bcef8ee0e86",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M08_scene_details.json",
+      "localPath": "qa/M08/scene_details.json",
+      "bytes": 10699,
+      "sha256": "520e0d460a7dc32f7aecaa3b14fd642ff5d00071f49229d0b8e43ed7532150ca",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M08_checkpoint.json",
+      "localPath": "qa/M08/checkpoint.json",
+      "bytes": 6523,
+      "sha256": "6bae3e2463862e95488b157b00bc9540c02b7ce3d683a9312daf1f93adf91a26",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M09_QA_M09.md",
+      "localPath": "qa/M09/QA_M09.md",
+      "bytes": 6910,
+      "sha256": "30bc2f70001e1fd0db09f15d3e806d66b2dca34b098ba4ed8b637db0795cf24f",
+      "driveMimeType": "text/markdown"
+    },
+    {
+      "name": "M09_qa_automated.json",
+      "localPath": "qa/M09/qa_automated.json",
+      "bytes": 10566,
+      "sha256": "9530ce94d06f1f703f31f69eabc55b13735f26e7951925a1422ea22feb3642e1",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M09_scene_details.json",
+      "localPath": "qa/M09/scene_details.json",
+      "bytes": 8121,
+      "sha256": "805930ebd5b0a4ee9eeb4947c8d6e49f469c89fd0d71a69ca6e5ff55a933be86",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M09_checkpoint.json",
+      "localPath": "qa/M09/checkpoint.json",
+      "bytes": 6337,
+      "sha256": "251cef963fbdc681c5147cf4673f597d6055656a4b3f9dcb86af93ae887bab5f",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M10_QA_M10.md",
+      "localPath": "qa/M10/QA_M10.md",
+      "bytes": 9536,
+      "sha256": "f2a774b239e00c9a0a0b2f8035d3b2f0d3a762f525aef5ffbe7010e4e7c72f46",
+      "driveMimeType": "text/markdown"
+    },
+    {
+      "name": "M10_qa_automated.json",
+      "localPath": "qa/M10/qa_automated.json",
+      "bytes": 12241,
+      "sha256": "369ffa6d79fc70af9614e7f95b79e86aad9fa799b2151b4f2c6f05c21a8da920",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M10_scene_details.json",
+      "localPath": "qa/M10/scene_details.json",
+      "bytes": 8472,
+      "sha256": "15ef297c31555a4af20b64eb8185b75c0351251d8d82f32b8c9fb56e54a0caff",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M10_checkpoint.json",
+      "localPath": "qa/M10/checkpoint.json",
+      "bytes": 8896,
+      "sha256": "7de9c7d485c3697c2155e558ab45f9fdc51a11d022d805670c8d1adb0e27529c",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M11_QA_M11.md",
+      "localPath": "qa/M11/QA_M11.md",
+      "bytes": 7784,
+      "sha256": "c91bc17c3f296672c2345efced5c7e894d940545467f4484eead46ca1cc0cb8e",
+      "driveMimeType": "text/markdown"
+    },
+    {
+      "name": "M11_qa_automated.json",
+      "localPath": "qa/M11/qa_automated.json",
+      "bytes": 12189,
+      "sha256": "684822af1d88cd465db8e32b37d6055ff423eb115db75930b48793d957749cb9",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M11_scene_details.json",
+      "localPath": "qa/M11/scene_details.json",
+      "bytes": 9988,
+      "sha256": "8b2cd178d5475c4576fce1d0831038f9f895484ffdcaadaf5384be4d0482401c",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M11_checkpoint.json",
+      "localPath": "qa/M11/checkpoint.json",
+      "bytes": 7719,
+      "sha256": "9667b5efea9a2bc4f1a87e49078d3a3672cfc0d8eaa5540db4755ff6ea4f7da8",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M12_QA_M12.md",
+      "localPath": "qa/M12/QA_M12.md",
+      "bytes": 7467,
+      "sha256": "3667cb5cf426ba7fbae7a7d7c7d5dba3f5a85f3201a23857930915eb99a13d38",
+      "driveMimeType": "text/markdown"
+    },
+    {
+      "name": "M12_qa_automated.json",
+      "localPath": "qa/M12/qa_automated.json",
+      "bytes": 12226,
+      "sha256": "4f0e62a6bd6b020b70bd6f384d51f60ba8d243b8b1b48c1575c1486be35fe246",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M12_scene_details.json",
+      "localPath": "qa/M12/scene_details.json",
+      "bytes": 10439,
+      "sha256": "058e38d777ea3e764b867c76f9a7b8897bacec212944ae57ad4c208d946bf4d7",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M12_checkpoint.json",
+      "localPath": "qa/M12/checkpoint.json",
+      "bytes": 6504,
+      "sha256": "7544b66dfbcf690ca645d498083adf0343176dcdbc262f91a5083b42562230be",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M13_QA_M13.md",
+      "localPath": "qa/M13/QA_M13.md",
+      "bytes": 7924,
+      "sha256": "95d1b7a9aabbfae907c3333ff7e3cd3b694b73551bb5e81a42f8a4a352dd09c7",
+      "driveMimeType": "text/markdown"
+    },
+    {
+      "name": "M13_qa_automated.json",
+      "localPath": "qa/M13/qa_automated.json",
+      "bytes": 13112,
+      "sha256": "5b1966e345f0b0e8fb9dcec24cafa33a27ba459d5d388ab5a3e7e2d1fa91f139",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M13_scene_details.json",
+      "localPath": "qa/M13/scene_details.json",
+      "bytes": 10953,
+      "sha256": "c98e9673e4913378d3fc2f1098ade361d8fc282e7a3b9ec2ee9aca85d2d5146e",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M13_checkpoint.json",
+      "localPath": "qa/M13/checkpoint.json",
+      "bytes": 6595,
+      "sha256": "69db55f8235c78b630766876cdb43a1c03e3d6780dc88f7e142f3784563608dd",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M14_QA_M14.md",
+      "localPath": "qa/M14/QA_M14.md",
+      "bytes": 13029,
+      "sha256": "31a7dfa7795f298a71ef7a18b78e9aec0b9541ff0e86c7c776d80320ce67f37b",
+      "driveMimeType": "text/markdown"
+    },
+    {
+      "name": "M14_qa_automated.json",
+      "localPath": "qa/M14/qa_automated.json",
+      "bytes": 14785,
+      "sha256": "fecf16e77fa7facc31336c7abbd1d5fc164abab3985aa9ecfdb3af28a5bf56e7",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M14_scene_details.json",
+      "localPath": "qa/M14/scene_details.json",
+      "bytes": 10474,
+      "sha256": "89416d437f50f2b572e60e8e3319abccbf5e63a26f50ba529fdd362d9087d85c",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M14_checkpoint.json",
+      "localPath": "qa/M14/checkpoint.json",
+      "bytes": 7774,
+      "sha256": "c36b7e769ceb3f15d7bea45f79c6667d542ea60ea5c44de3be6a45bb466e8137",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M15_QA_M15.md",
+      "localPath": "qa/M15/QA_M15.md",
+      "bytes": 10684,
+      "sha256": "7cd6c1d41205bd83cd48981e4402aaf2026901beb5fb242a64bb4534c79f332c",
+      "driveMimeType": "text/markdown"
+    },
+    {
+      "name": "M15_qa_automated.json",
+      "localPath": "qa/M15/qa_automated.json",
+      "bytes": 12797,
+      "sha256": "1c2baa5bf3593ef44d5825db7c7e9e15706f3395b9cefe1cdf5b527d50b74a55",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M15_scene_details.json",
+      "localPath": "qa/M15/scene_details.json",
+      "bytes": 9036,
+      "sha256": "bb6762b0f97a9f9d4b8225f39440a6272db4535ce8c6f0982e0ef16b3dc65af4",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M15_checkpoint.json",
+      "localPath": "qa/M15/checkpoint.json",
+      "bytes": 7621,
+      "sha256": "2480170759ccc79225a62748c207118ff9542a3ad21c1e92aa567a8fe7d00cb9",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M16_QA_M16.md",
+      "localPath": "qa/M16/QA_M16.md",
+      "bytes": 10633,
+      "sha256": "66c0714072e5f76f29741ab2e78e61934b3633df2cc3eae71a8a218566af4a40",
+      "driveMimeType": "text/markdown"
+    },
+    {
+      "name": "M16_qa_automated.json",
+      "localPath": "qa/M16/qa_automated.json",
+      "bytes": 10703,
+      "sha256": "290b8ed6ed778facba209b2f1a7e361b8edf5b38cb576be9d2b048c3e8faa9aa",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M16_scene_details.json",
+      "localPath": "qa/M16/scene_details.json",
+      "bytes": 5816,
+      "sha256": "9dee85e5a3b61350f7ffdd6393794fa6f1105d3d9915a30c7d1bd6c0fe9ebcab",
+      "driveMimeType": "application/json"
+    },
+    {
+      "name": "M16_checkpoint.json",
+      "localPath": "qa/M16/checkpoint.json",
+      "bytes": 6140,
+      "sha256": "2cb43a085134816116b1a4245c394b3365fe8cc04a726fa50caf90d08e1ac030",
+      "driveMimeType": "application/json"
+    }
+  ],
+  "total": 48,
+  "refused": [],
+  "note": "All 48 files returned Drive ids and metadata; the folder listing confirms every M05-M16 QA text/JSON file is present with matching size."
+}

@@ -219,3 +219,9 @@ Files to read before starting M05 render: `qa/M05/STATUS.txt`, `src/scenes/m05_s
 - M16 PASS: master sha256 8cb4bf5b..., 52,934,327 B, 2772 frames, 46.2 s; proxy sha256 7ad1cc75... 1386 frames; labels 37, 0/0; verified commit 04848916, checkpoint 619b56e9. Audio mux fix -af apad; M16 re-muxed only, drift 0. Frozen: S158/S161 real slow pushes, S162 trail moving 2190-2459 then deliberate parked end-card hold 2460-2771.
 - Per-run frozen notes now print measured frames/seconds and owning local frame range; S115/S131 not regenerated as instructed.
 - Final assembly: work/final/ant-wars_4k60_final.mp4 sha256 48e0778ab894d9a38389fa882607df71cecc49759bb3315aeac48dd5579b11a9, 1,326,480,087 B, 3840x2160 60/1, 56,772 decoded frames, 946.2 s, AAC 946.2 s from narration.mp3, drift 0 s, full decode clean, 15 joins exact 1/60 s. qa/final evidence committed; film stays off-repo. Audio UNVERIFIED until a human listens; Drive upload M05-M16 once at the end.
+
+## Assembly evidence gap closed and Drive upload (2026-12-26 IST, supervisor Buffy)
+- Per-minute video stream hash equality: ffmpeg `-map 0:v -c copy -f streamhash -hash sha256` on PASS master out/<M>/<M>.mp4 equals out/<M>/<M>_video_only.mp4 for all M01-M16; `videoStreamHash`, `masterVideoStreamHash`, `equal: true` added to qa/final/assembly_report.json inputs. No difference, no rebuild.
+- Narration verified as owner Drive file 1zkHK0iLffOYPUmPd5QIliJ4DhZL34vvO (01 - Swarm Theory - Narration Reference.mp3), 15,812,105 B, MD5 8c5ed9ad81af7bb46935802ba9f129cd, sha256 ec2bdcd0..., mp3 48 kHz stereo, duration 946.200 s (90,832,006 decoded samples = 946.1667 s). Read once whole from 0; tail 940.0-946.2 s mean -20.3 dB / max -2.2 dB, film tail matches, end not silent.
+- Drive M05-M16 QA text/JSON batch: 48 files uploaded (QA report, qa_automated, scene_details, checkpoint for M05-M16), 0 refusals; manifest qa/final/drive_upload_m05_m16.json.
+- Audio UNVERIFIED until a human listens. Film stays off-repo.

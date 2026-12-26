@@ -16,104 +16,172 @@
   },
   "audioSource": {
     "file": "private/input/narration.mp3",
-    "sha256": "ec2bdcd0fb0edd76326888655119a6529b9097359e257b16212fc261b19741fa"
+    "driveFileId": "1zkHK0iLffOYPUmPd5QIliJ4DhZL34vvO",
+    "driveFileName": "01 - Swarm Theory - Narration Reference.mp3",
+    "driveMimeType": "audio/mpeg",
+    "size": 15812105,
+    "md5": "8c5ed9ad81af7bb46935802ba9f129cd",
+    "sha256": "ec2bdcd0fb0edd76326888655119a6529b9097359e257b16212fc261b19741fa",
+    "containerDurationSeconds": 946.2,
+    "streamDurationSeconds": 946.2,
+    "codec": "mp3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "decodedSamples": 90832006,
+    "decodedDurationSeconds": 946.1667,
+    "read": "One input, read whole from 0 to 946.2 s at its original length; no cut, loop or concat.",
+    "endNotSilent": {
+      "windowSeconds": "940.0-946.2",
+      "meanVolumeDb": -20.3,
+      "maxVolumeDb": -2.2,
+      "samples": 592006,
+      "note": "The film audio over 940.0-946.2 s has the same mean and peak level (-20.3 / -2.2 dB), so the ending carries narration, not silence."
+    }
   },
   "inputs": [
     {
       "minute": "M01",
       "file": "out/M01/M01_video_only.mp4",
       "bytes": 109515492,
-      "sha256": "fc84959a685a2f0a6c041d1eace64ec471ae2ed2b9c833621d024057d9719ac5"
+      "sha256": "fc84959a685a2f0a6c041d1eace64ec471ae2ed2b9c833621d024057d9719ac5",
+      "videoStreamHash": "8fc1dc124706e878a556a97ede17d87fe356af02a743f5ee5d7458f6a39155fd",
+      "masterVideoStreamHash": "8fc1dc124706e878a556a97ede17d87fe356af02a743f5ee5d7458f6a39155fd",
+      "equal": true
     },
     {
       "minute": "M02",
       "file": "out/M02/M02_video_only.mp4",
       "bytes": 130445112,
-      "sha256": "8e2f0830c1a97ec1e143087256ccd7c4c822a640414c6a3e0a5cb8630fea8fd1"
+      "sha256": "8e2f0830c1a97ec1e143087256ccd7c4c822a640414c6a3e0a5cb8630fea8fd1",
+      "videoStreamHash": "e51dcc79700514f9a43feec48c9e2bc3b0e7d5fe6ee639264eaf6ebbab15be09",
+      "masterVideoStreamHash": "e51dcc79700514f9a43feec48c9e2bc3b0e7d5fe6ee639264eaf6ebbab15be09",
+      "equal": true
     },
     {
       "minute": "M03",
       "file": "out/M03/M03_video_only.mp4",
       "bytes": 100473603,
-      "sha256": "2e056b73a64fd69a952a68feee8407eaace24c020458fee2a63fb72df22f1330"
+      "sha256": "2e056b73a64fd69a952a68feee8407eaace24c020458fee2a63fb72df22f1330",
+      "videoStreamHash": "5b9394e941459a4039cbbd2e6577162e906d2bb95feab1704d57e24a6e353c6c",
+      "masterVideoStreamHash": "5b9394e941459a4039cbbd2e6577162e906d2bb95feab1704d57e24a6e353c6c",
+      "equal": true
     },
     {
       "minute": "M04",
       "file": "out/M04/M04_video_only.mp4",
       "bytes": 105435590,
-      "sha256": "a4157b25ed4a64e088e2daddf708b0caf364a26b78aad3919fa784fd027adbef"
+      "sha256": "a4157b25ed4a64e088e2daddf708b0caf364a26b78aad3919fa784fd027adbef",
+      "videoStreamHash": "1d2b2ebe8cc14dd6e26c585fa5541fad2fd7eab79e752e0006cd77385207ca3e",
+      "masterVideoStreamHash": "1d2b2ebe8cc14dd6e26c585fa5541fad2fd7eab79e752e0006cd77385207ca3e",
+      "equal": true
     },
     {
       "minute": "M05",
       "file": "out/M05/M05_video_only.mp4",
       "bytes": 87953168,
-      "sha256": "3862bd8a0b9d6e2d8af1b128893810f7920542daac8fe70581abde41e46a6c93"
+      "sha256": "3862bd8a0b9d6e2d8af1b128893810f7920542daac8fe70581abde41e46a6c93",
+      "videoStreamHash": "3547103aaecd04a35106d91fc47d627cfb36fded8ea3f6045f312a81258ec1e7",
+      "masterVideoStreamHash": "3547103aaecd04a35106d91fc47d627cfb36fded8ea3f6045f312a81258ec1e7",
+      "equal": true
     },
     {
       "minute": "M06",
       "file": "out/M06/M06_video_only.mp4",
       "bytes": 59366942,
-      "sha256": "78e63ebfdb88a3c1a9435578b698eec06c12217b00ddee96854cd3a933194c96"
+      "sha256": "78e63ebfdb88a3c1a9435578b698eec06c12217b00ddee96854cd3a933194c96",
+      "videoStreamHash": "81a4ff462e7636dc8190e78f170e630726ee49e56532e9506f44402858b380ed",
+      "masterVideoStreamHash": "81a4ff462e7636dc8190e78f170e630726ee49e56532e9506f44402858b380ed",
+      "equal": true
     },
     {
       "minute": "M07",
       "file": "out/M07/M07_video_only.mp4",
       "bytes": 96892587,
-      "sha256": "ebf4f6aa863f60f421e96c447d6ff2abefde206d91f70499ca0b8e60273ca152"
+      "sha256": "ebf4f6aa863f60f421e96c447d6ff2abefde206d91f70499ca0b8e60273ca152",
+      "videoStreamHash": "ee8ea31ec234bbfe19915cf87901b543dae9053495534a492d2423807242b038",
+      "masterVideoStreamHash": "ee8ea31ec234bbfe19915cf87901b543dae9053495534a492d2423807242b038",
+      "equal": true
     },
     {
       "minute": "M08",
       "file": "out/M08/M08_video_only.mp4",
       "bytes": 92840708,
-      "sha256": "944d669f393ade4cb86bbed5938e8359ba7d5c46b899a79a730b2802f619df5c"
+      "sha256": "944d669f393ade4cb86bbed5938e8359ba7d5c46b899a79a730b2802f619df5c",
+      "videoStreamHash": "ed0b41ef1f146ab1b6b0a81c7df76a503d8cb5e77c5cfcbd261e7b58cb94d72f",
+      "masterVideoStreamHash": "ed0b41ef1f146ab1b6b0a81c7df76a503d8cb5e77c5cfcbd261e7b58cb94d72f",
+      "equal": true
     },
     {
       "minute": "M09",
       "file": "out/M09/M09_video_only.mp4",
       "bytes": 95935784,
-      "sha256": "9313a2d0ad8042321f739dae10e7253f5a79a33b87041e2c2dc7028196b4a31a"
+      "sha256": "9313a2d0ad8042321f739dae10e7253f5a79a33b87041e2c2dc7028196b4a31a",
+      "videoStreamHash": "31d8cc19f3fc00562314545c52d9f907d74d362936f2c50161274e61f5e8318b",
+      "masterVideoStreamHash": "31d8cc19f3fc00562314545c52d9f907d74d362936f2c50161274e61f5e8318b",
+      "equal": true
     },
     {
       "minute": "M10",
       "file": "out/M10/M10_video_only.mp4",
       "bytes": 70285204,
-      "sha256": "16c66e34f88a6edd05d936e516fa7d5b7b691929d53e10e37eb93fd4644a3b4a"
+      "sha256": "16c66e34f88a6edd05d936e516fa7d5b7b691929d53e10e37eb93fd4644a3b4a",
+      "videoStreamHash": "556b4f88a4504e8c4981f755b03b33277b15f65f6064ea8aba22c4a8f42c7942",
+      "masterVideoStreamHash": "556b4f88a4504e8c4981f755b03b33277b15f65f6064ea8aba22c4a8f42c7942",
+      "equal": true
     },
     {
       "minute": "M11",
       "file": "out/M11/M11_video_only.mp4",
       "bytes": 56862337,
-      "sha256": "8eaae5804aa708fd7f3992ea42fe9b2161b4057945cdeaac28880763628894e8"
+      "sha256": "8eaae5804aa708fd7f3992ea42fe9b2161b4057945cdeaac28880763628894e8",
+      "videoStreamHash": "ce76173105d826966db7b9b6735dfdaa3e044ed7e023b79294f2562d7b9fed8b",
+      "masterVideoStreamHash": "ce76173105d826966db7b9b6735dfdaa3e044ed7e023b79294f2562d7b9fed8b",
+      "equal": true
     },
     {
       "minute": "M12",
       "file": "out/M12/M12_video_only.mp4",
       "bytes": 55452294,
-      "sha256": "a8ba934f1d6e83bddbc194c7b0890bf98b877b487e3694341656fa01afe0d812"
+      "sha256": "a8ba934f1d6e83bddbc194c7b0890bf98b877b487e3694341656fa01afe0d812",
+      "videoStreamHash": "d53497c67ab23d502457feb163ba168beba20d1252d7c76e6ec09d6973c9a023",
+      "masterVideoStreamHash": "d53497c67ab23d502457feb163ba168beba20d1252d7c76e6ec09d6973c9a023",
+      "equal": true
     },
     {
       "minute": "M13",
       "file": "out/M13/M13_video_only.mp4",
       "bytes": 79593744,
-      "sha256": "559ca8ec7fe2b07e43d4824ff6b98a0b555695f8267439b5c88273dd7ab8e82b"
+      "sha256": "559ca8ec7fe2b07e43d4824ff6b98a0b555695f8267439b5c88273dd7ab8e82b",
+      "videoStreamHash": "c9f44c03168d556636fbe0cbdc1b754c3cc00f58546616abfa070b9ed258fc04",
+      "masterVideoStreamHash": "c9f44c03168d556636fbe0cbdc1b754c3cc00f58546616abfa070b9ed258fc04",
+      "equal": true
     },
     {
       "minute": "M14",
       "file": "out/M14/M14_video_only.mp4",
       "bytes": 47026709,
-      "sha256": "a1a142471b9dbf73b8e0dd46c3678d0f400e1d183bb9c9e45a8e6393b510279d"
+      "sha256": "a1a142471b9dbf73b8e0dd46c3678d0f400e1d183bb9c9e45a8e6393b510279d",
+      "videoStreamHash": "266a8709c2428fb4082e7137392ceec1cc24bc23ebb187145229fa5d97ad6dc4",
+      "masterVideoStreamHash": "266a8709c2428fb4082e7137392ceec1cc24bc23ebb187145229fa5d97ad6dc4",
+      "equal": true
     },
     {
       "minute": "M15",
       "file": "out/M15/M15_video_only.mp4",
       "bytes": 62029548,
-      "sha256": "d1e3e579deb57dba831bf028e2accbe1f136ce28d055d43f8dfeb2c92b572788"
+      "sha256": "d1e3e579deb57dba831bf028e2accbe1f136ce28d055d43f8dfeb2c92b572788",
+      "videoStreamHash": "0d3c54748f15388d9aeff1d524f1ebb47df722bfd78884ed485ceea43ee9a4fc",
+      "masterVideoStreamHash": "0d3c54748f15388d9aeff1d524f1ebb47df722bfd78884ed485ceea43ee9a4fc",
+      "equal": true
     },
     {
       "minute": "M16",
       "file": "out/M16/M16_video_only.mp4",
       "bytes": 51759554,
-      "sha256": "e0e7d5d58a41d9593654159f4ca1e060dcb706b2eea545cf1a854171e82e050b"
+      "sha256": "e0e7d5d58a41d9593654159f4ca1e060dcb706b2eea545cf1a854171e82e050b",
+      "videoStreamHash": "508400c163201730156b8954328f11bff2c0007fc2e790d06049c7fde7f53a52",
+      "masterVideoStreamHash": "508400c163201730156b8954328f11bff2c0007fc2e790d06049c7fde7f53a52",
+      "equal": true
     }
   ],
   "joins": [
@@ -262,7 +330,11 @@
     "full_decode_clean": true,
     "pts_all_steps_one_sixtieth": true,
     "all_joins_continuous": true,
-    "audio_within_one_frame": true
+    "audio_within_one_frame": true,
+    "video_stream_hash_matches_pass_master": true,
+    "narration_owner_file_15812105_md5": true,
+    "narration_duration_at_least_946_2": true,
+    "narration_ending_not_silent": true
   },
   "pass": true,
   "contactSheets": [
@@ -276,5 +348,6 @@
   ],
   "note": "The film stays on the build machine. This report and the contact sheets are the committed assembly evidence.",
   "audioReview": "UNVERIFIED (automated stream/decode checks only; needs a human listen)",
-  "ptsNote": "Packet PTS values are listed in decode order, so they were sorted by PTS before checking the 1/60 s step. All 56771 steps and all 15 joins are exact."
+  "ptsNote": "Packet PTS values are listed in decode order, so they were sorted by PTS before checking the 1/60 s step. All 56771 steps and all 15 joins are exact.",
+  "videoStreamHashMethod": "ffmpeg -v error -i <file> -map 0:v -c copy -f streamhash -hash sha256 - for the PASS master (out/<M>/<M>.mp4) and the file used in inputs (out/<M>/<M>_video_only.mp4)."
 }
